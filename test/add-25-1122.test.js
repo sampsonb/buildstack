@@ -39,10 +39,10 @@ const ADDED = [
 ]
 
 test('2026-11-22 catalog add: 23 tools, 201 total, unique contiguous ranks, src matches data', () => {
-  assert.equal(tools.length, 216)
+  assert.equal(tools.length, 218)
   assert.equal(srcJson, dataJson)
   assert.ok(tools.every((t, i) => t.rank === i + 1))
-  assert.equal(new Set(tools.map((t) => t.slug)).size, 216)
+  assert.equal(new Set(tools.map((t) => t.slug)).size, 218)
   assert.equal(/[\u2013\u2014]/.test(srcJson), false)
   assert.equal(tools.filter((t) => t.rankReason).every((t) => t.rank <= 30), true)
   assert.equal(tools[29].rank, 30)
@@ -74,7 +74,7 @@ test('2026-11-22 added tools have official urls, honest flags, and checked price
       assert.equal(t.priceChecked, undefined, slug)
     }
   }
-  assert.equal(tools.filter((t) => t.priceChecked && t.pricingUrl).length, 129)
+  assert.equal(tools.filter((t) => t.priceChecked && t.pricingUrl).length, 133)
 })
 
 test('2026-11-22 added tools sit in the intended bands, with neighbors in order', () => {
@@ -86,9 +86,11 @@ test('2026-11-22 added tools sit in the intended bands, with neighbors in order'
   assert.equal(by.sciground.rank, by.paperpal.rank + 1)
   assert.equal(by.playground.rank, by['adobe-firefly'].rank + 1)
   assert.equal(by.getimg.rank, by.playground.rank + 1)
-  assert.equal(by.magnific.rank, by.getimg.rank + 1)
+  assert.equal(by.openart.rank, by.getimg.rank + 1)
+  assert.equal(by.magnific.rank, by.openart.rank + 1)
   assert.equal(by.picsart.rank, by['adobe-express'].rank + 1)
-  assert.equal(by.photoroom.rank, by.picsart.rank + 1)
+  assert.equal(by.pixlr.rank, by.picsart.rank + 1)
+  assert.equal(by.photoroom.rank, by.pixlr.rank + 1)
   assert.equal(by.invideo.rank, by.descript.rank + 1)
   assert.equal(by.veed.rank, by.invideo.rank + 1)
   assert.equal(by.pictory.rank, by.captions.rank + 1)
@@ -135,10 +137,10 @@ test('rank changelog leads with the 23-tool add, and new tool pages and counts w
     assert.ok(log.html.includes(`<a href="/tool/${slug}">${t.name}</a>, now #${t.rank} overall`), slug)
   }
   const llms = (await get('/llms.txt')).html
-  assert.ok(llms.includes('Tools: 216'))
+  assert.ok(llms.includes('Tools: 218'))
   const home = await get('/')
   assert.equal(home.status, 200)
-  assert.ok(home.html.includes('216') || home.html.replace(/<[^>]+>/g, ' ').includes('216'))
+  assert.ok(home.html.includes('218') || home.html.replace(/<[^>]+>/g, ' ').includes('218'))
   for (const slug of ['invideo', 'hyperframes', 'remotion', 'warp', 'jenni', 'researchrabbit']) {
     const page = await get(`/tool/${slug}`)
     assert.equal(page.status, 200, slug)

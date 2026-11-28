@@ -336,6 +336,12 @@ const PRICE_CHANGES = [
     note: 'Took effect at 12:00 Beijing time (UTC+8) on November 18, 2026. The standalone Search and Fetch APIs still cost $0.75 per 1,000 requests.',
     source: 'https://api-docs.deepseek.com/quick_start/pricing/',
     archived: 'https://web.archive.org/web/20261116200941/https://api-docs.deepseek.com/quick_start/pricing/' },
+  { date: '2026-11-28', slug: 'higgsfield', tool: 'Higgsfield',
+    item: 'Starter and Plus monthly plans',
+    oldPrice: 'Starter $15 a month with 200 credits; Plus $49 a month with 1,000 credits',
+    newPrice: 'Starter $19 a month with 270 credits; Plus $59 a month with 1,200 credits',
+    note: 'We last matched the old prices on November 20, 2026. On November 26 the pricing page showed $19 and $59 as the regular prices next to Black Friday discounts, and on November 28 its monthly view listed Starter at $19 and said Plus renews at $59. Higgsfield has not published an exact effective date. Ultra ($129 a month, 3,000 credits), Team ($79 per seat), and Scale ($215 per seat) did not change.',
+    source: 'https://higgsfield.ai/pricing' },
 ]
 const PRICE_RECHECK = { date: '2026-11-26', pages: 99 }
 const PRICE_PATH = '/price-changes'
@@ -2376,7 +2382,7 @@ function vsPriceTable(a, b) {
   const free = (t) => typeof t.freeTier === 'boolean' ? (t.freeTier ? 'Yes' : 'None listed') : 'Not confirmed'
   const checked = (t) => t.pricingUrl && t.priceChecked ? esc(fmtDate(t.priceChecked)) : 'Not yet checked'
   const src = (t) => t.pricingUrl ? pricingLink(t, `${t.name} pricing`) : 'No official pricing page linked'
-  const tr = (t) => `<tr><th scope="row"><a href="/tool/${esc(t.slug)}">${esc(t.name)}</a></th><td>${free(t)}</td><td>${esc(t.priceFrom || 'See pricing')}</td><td>${src(t)}</td><td>${checked(t)}</td></tr>`
+  const tr = (t) => `<tr><th scope="row"><a href="/tool/${esc(t.slug)}">${esc(t.name)}</a></th><td>${free(t)}</td><td>${esc(t.priceFrom || 'See pricing')}${priceChangeLink(t)}</td><td>${src(t)}</td><td>${checked(t)}</td></tr>`
   return `<div class="panel prose" id="prices" style="overflow-x:auto">
     <table class="plans">
       <thead><tr><th scope="col">Tool</th><th scope="col">Free plan</th><th scope="col">Starts at</th><th scope="col">Official source</th><th scope="col">Price checked</th></tr></thead>
@@ -2419,6 +2425,14 @@ function vsFaq(a, b) {
 // Price-change permalinks, monthly roll-ups, and RSS (traffic plan move 1, 2026-11-21).
 function priceChangePath(x) {
   return `${PRICE_PATH}/${x.id}`
+}
+// Newest logged price change for a tool, linked from price lists and vs price tables (2026-11-28).
+function latestPriceChange(t) {
+  return priceChanges().find((x) => x.slug === t.slug) || null
+}
+function priceChangeLink(t) {
+  const x = latestPriceChange(t)
+  return x ? `<br><a class="muted" style="font-size:.85rem" href="${priceChangePath(x)}">Price change logged ${esc(fmtDate(x.date))}</a>` : ''
 }
 function priceMonths() {
   const seen = []
@@ -2626,7 +2640,7 @@ function priceListBody(l, list, all) {
   const lead = top
     ? `<div class="price-lead"><p>Top ranked: <a href="/tool/${esc(top.slug)}">${esc(top.name)}</a> (#${top.rank}), ${esc(top.priceFrom)}${hasFreePlan(top) ? ', free plan' : ''}, checked ${esc(fmtDate(top.priceChecked))}.</p><p>${all.length} checked ${all.length === 1 ? 'tool matches' : 'tools match'}${all.length > list.length ? `; this page shows the top ${list.length} by rank` : ''}. ${pricingLink(top, `Official ${top.name} pricing page`)}.</p></div>`
     : '<div class="price-lead"><p>No checked tools match this list today.</p></div>'
-  const rows = list.map((t) => `<tr><td>#${t.rank}</td><td><a href="/tool/${esc(t.slug)}">${esc(t.name)}</a></td><td><a href="/category/${esc(t.category)}">${esc(CATEGORIES[t.category] ? CATEGORIES[t.category].label : t.category)}</a></td><td>${hasFreePlan(t) ? 'Yes' : 'No'}</td><td>${esc(t.priceFrom)}</td><td>${esc(fmtDate(t.priceChecked))}</td><td>${pricingLink(t, 'Official pricing')}</td></tr>`).join('\n        ')
+  const rows = list.map((t) => `<tr><td>#${t.rank}</td><td><a href="/tool/${esc(t.slug)}">${esc(t.name)}</a></td><td><a href="/category/${esc(t.category)}">${esc(CATEGORIES[t.category] ? CATEGORIES[t.category].label : t.category)}</a></td><td>${hasFreePlan(t) ? 'Yes' : 'No'}</td><td>${esc(t.priceFrom)}${priceChangeLink(t)}</td><td>${esc(fmtDate(t.priceChecked))}</td><td>${pricingLink(t, 'Official pricing')}</td></tr>`).join('\n        ')
   return `${lead}
   <section class="section">
     <h2>${esc(l.name)}, by rank</h2>

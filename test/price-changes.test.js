@@ -20,7 +20,7 @@ test('price changes page lists dated entries with old, new and official source',
   const ld = [...text.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]))
   const art = ld.flatMap((x) => x['@graph'] || [x]).find((x) => x['@type'] === 'Article')
   assert.equal(art.author.name, 'Sampson Brueher')
-  assert.equal(art.dateModified, '2026-11-26')
+  assert.equal(art.dateModified, '2026-11-28')
 })
 
 test('every logged change points at a listed tool and an official https source, with no future dates', () => {
@@ -29,13 +29,13 @@ test('every logged change points at a listed tool and an official https source, 
   const dates = [...block.matchAll(/date: '(\d{4}-\d{2}-\d{2})'/g)].map((m) => m[1])
   assert.ok(slugs.length >= 1 && slugs.length === dates.length)
   for (const s of slugs) assert.ok(tools.some((t) => t.slug === s), s)
-  for (const d of dates) assert.ok(d <= '2026-11-20', d)
+  for (const d of dates) assert.ok(d <= '2026-11-28', d)
   for (const m of block.matchAll(/source: '([^']+)'/g)) assert.match(m[1], /^https:\/\//)
 })
 
 test('price changes page is in the sitemap with its own date, llms files, home, methodology and tool page', async () => {
   const sm = (await get('/sitemap.xml')).text
-  assert.match(sm, /<loc>https:\/\/buildstack\.tier11\.com\/price-changes<\/loc><lastmod>2026-11-26<\/lastmod>/)
+  assert.match(sm, /<loc>https:\/\/buildstack\.tier11\.com\/price-changes<\/loc><lastmod>2026-11-28<\/lastmod>/)
   assert.ok((await get('/llms.txt')).text.includes('https://buildstack.tier11.com/price-changes'))
   assert.ok((await get('/llms-full.txt')).text.includes('2026-11-18, DeepSeek:'))
   assert.ok((await get('/')).text.includes('href="/price-changes"'))

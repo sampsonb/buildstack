@@ -52,11 +52,11 @@ test('vs pages with a smaller tool lead with a dated price table', async () => {
   assert.ok(!html.includes('\u2014'))
 })
 
-test('a pair with an unchecked tool shows the table but keeps the old title', async () => {
+test('runway-vs-kling earns the dated title once Kling is checked (Nov 28)', async () => {
   const { html } = await get('/vs/runway-vs-kling')
   assert.ok(html.includes('id="prices"'))
-  assert.ok(html.includes('Not yet checked'))
-  assert.match(html, /<title>Runway vs Kling[^<]*\(2026\): Ranks, Pricing, Which to Pick/)
+  assert.ok(!html.includes('Not yet checked'))
+  assert.match(html, /<title>Runway vs Kling[^<]* Pricing, Checked Nov 2\d, 2026: Free Plans, Starting Prices/)
 })
 
 test('giant vs giant pages have no price table', async () => {

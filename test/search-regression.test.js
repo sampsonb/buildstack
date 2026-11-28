@@ -27,7 +27,7 @@ export const CASES = [
   { q: 'phone calls', expect: ['retell-ai', 'bland-ai', 'call-e'], alt: ['vapi', 'phonic-1'], not6: ['nod', 'liquid-lfm3', 'alpie-seed', 'harness-autonomous', 'granola'] },
   { q: 'make a presentation', expect: ['gamma', 'canva', 'chatgpt-work'], alt: ['adobe-express', 'microsoft-copilot'], first: 'gamma', not6: ['make', 'synthesia'] },
   { q: 'summarize a pdf', expect: ['acrobat-ai-assistant', 'chatpdf', 'chatgpt'], alt: ['notebooklm', 'gemini', 'claude'], not3: ['scholarcy', 'scispace'] },
-  { q: 'remove background from a photo', expect: ['photoroom', 'canva'], alt: ['chatgpt-images', 'adobe-firefly', 'mai-image-2-7'], not6: ['seedream-5-5', 'claude-duet'] },
+  { q: 'remove background from a photo', expect: ['photoroom', 'canva'], alt: ['chatgpt-images', 'adobe-firefly', 'mai-image-2-7', 'pixlr'], not6: ['seedream-5-5', 'claude-duet'] },
   { q: 'build a website without code', expect: ['lovable', 'bolt', 'v0'], alt: ['wix-studio-two', 'gamma'], not6: ['opencode-browse', 'inkling-2-small', 'alpie-seed', 'problembot'] },
   { q: 'translate a document', expect: ['deepl-translator', 'google-translate'], alt: ['claude', 'chatgpt'], first: 'deepl-translator', not6: ['gamma', 'heygen', 'synthesia'] },
   { q: 'customer support chatbot for my website', expect: ['chatbase', 'tidio', 'intercom-fin'], alt: ['zendesk-ai', 'voiceflow'], first: 'chatbase', not6: ['nod', 'firecrawl', 'perplexity-comet', 'joveo-tandem', 'phonic-1', 'deepl-voice'] },
