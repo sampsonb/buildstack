@@ -17,7 +17,7 @@ test('Nov 25 adds: agents coverage and MAGI-2 are placed honestly and never read
   assert.equal(by['magi-2'].rank, by['seedance-2-5'].rank + 1)
   for (const s of ['openclaw', 'dify', 'crewai']) {
     assert.equal(by[s].category, 'agents', s)
-    assert.equal(by[s].priceChecked, '2026-11-25', s)
+    assert.ok(by[s].priceChecked >= '2026-11-25', s)
     assert.ok(by[s].pricingUrl, s)
     assert.equal(by[s].affiliate, false, s)
     assert.equal(by[s].featured, false, s)

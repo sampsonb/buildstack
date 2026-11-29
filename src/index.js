@@ -2845,7 +2845,8 @@ app.get('/vs/:pair', (c) => {
       ${faq.map((f, i) => `<h3 style="color:var(--text);font-size:1.02rem;${i ? '' : 'margin-top:0'}">${esc(f.q)}</h3>
       <p>${esc(f.a)}</p>`).join('')}
     </div>
-  </section>`
+  </section>
+  ${subscribePanel(`vs-${a.slug}-vs-${b.slug}`)}`
   return c.html(layout({
     title, description, path, body,
     jsonLd: {
