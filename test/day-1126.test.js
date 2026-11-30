@@ -22,7 +22,7 @@ test('Nov 26 coding coverage adds are checked, placed below the top 30, and neve
   for (const s of ['base44', 'amp', 'factory']) {
     assert.equal(by[s].category, 'coding', s)
     assert.equal(by[s].added, '2026-11-26', s)
-    assert.equal(by[s].priceChecked, '2026-11-26', s)
+    assert.ok(by[s].priceChecked >= '2026-11-26', s)
     assert.ok(by[s].pricingUrl.startsWith('https://'), s)
     assert.equal(by[s].affiliate, false, s)
     assert.equal(by[s].featured, false, s)

@@ -39,10 +39,10 @@ const ADDED = [
 ]
 
 test('2026-11-22 catalog add: 23 tools, 201 total, unique contiguous ranks, src matches data', () => {
-  assert.equal(tools.length, 221)
+  assert.equal(tools.length, 224)
   assert.equal(srcJson, dataJson)
   assert.ok(tools.every((t, i) => t.rank === i + 1))
-  assert.equal(new Set(tools.map((t) => t.slug)).size, 221)
+  assert.equal(new Set(tools.map((t) => t.slug)).size, 224)
   assert.equal(/[\u2013\u2014]/.test(srcJson), false)
   assert.equal(tools.filter((t) => t.rankReason).every((t) => t.rank <= 30), true)
   assert.equal(tools[29].rank, 30)
@@ -74,7 +74,7 @@ test('2026-11-22 added tools have official urls, honest flags, and checked price
       assert.equal(t.priceChecked, undefined, slug)
     }
   }
-  assert.equal(tools.filter((t) => t.priceChecked && t.pricingUrl).length, 136)
+  assert.equal(tools.filter((t) => t.priceChecked && t.pricingUrl).length, 139)
 })
 
 test('2026-11-22 added tools sit in the intended bands, with neighbors in order', () => {
@@ -95,7 +95,8 @@ test('2026-11-22 added tools sit in the intended bands, with neighbors in order'
   assert.equal(by.invideo.rank, by.descript.rank + 1)
   assert.equal(by.veed.rank, by.invideo.rank + 1)
   assert.equal(by.pictory.rank, by.captions.rank + 1)
-  assert.equal(by.riverside.rank, by.pictory.rank + 1)
+  assert.equal(by.vyond.rank, by.pictory.rank + 1)
+  assert.equal(by.riverside.rank, by.vyond.rank + 1)
   assert.equal(by.hyperframes.rank, by.kino.rank + 1)
   assert.equal(by.remotion.rank, by.hyperframes.rank + 1)
   assert.equal(by.sora.rank, by.remotion.rank + 1)
@@ -138,10 +139,10 @@ test('rank changelog leads with the 23-tool add, and new tool pages and counts w
     assert.ok(log.html.includes(`<a href="/tool/${slug}">${t.name}</a>, now #${t.rank} overall`), slug)
   }
   const llms = (await get('/llms.txt')).html
-  assert.ok(llms.includes('Tools: 221'))
+  assert.ok(llms.includes('Tools: 224'))
   const home = await get('/')
   assert.equal(home.status, 200)
-  assert.ok(home.html.includes('221') || home.html.replace(/<[^>]+>/g, ' ').includes('221'))
+  assert.ok(home.html.includes('224') || home.html.replace(/<[^>]+>/g, ' ').includes('224'))
   for (const slug of ['invideo', 'hyperframes', 'remotion', 'warp', 'jenni', 'researchrabbit']) {
     const page = await get(`/tool/${slug}`)
     assert.equal(page.status, 200, slug)

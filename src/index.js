@@ -327,7 +327,9 @@ const SECTION_DATES = {
 // pricing page or announcement count, each with the date it took effect, the old and new price, and
 // the official source (plus an archived copy of the old page when we have one). Launch prices of new
 // models, limited-time discounts, and corrections of our own notes are not price changes.
-// PRICE_RECHECK records the last day we compared our checked prices with every linked pricing page.
+// PRICE_RECHECK is generated from tools.json (traffic plan item 5, 2026-11-30), so the log, llms.txt,
+// and tool pages always agree: date is the latest priceChecked on a listing with an official pricing
+// page, pages is how many listings were matched that day, checked and total are the site-wide counts.
 const PRICE_CHANGES = [
   { date: '2026-11-18', slug: 'deepseek', tool: 'DeepSeek',
     item: 'API: web search and web fetch calls the model makes during a request',
@@ -343,7 +345,12 @@ const PRICE_CHANGES = [
     note: 'We last matched the old prices on November 20, 2026. On November 26 the pricing page showed $19 and $59 as the regular prices next to Black Friday discounts, and on November 28 its monthly view listed Starter at $19 and said Plus renews at $59. Higgsfield has not published an exact effective date. Ultra ($129 a month, 3,000 credits), Team ($79 per seat), and Scale ($215 per seat) did not change.',
     source: 'https://higgsfield.ai/pricing' },
 ]
-const PRICE_RECHECK = { date: '2026-11-26', pages: 99 }
+const PRICE_RECHECK = {
+  get date() { return maxDate(tools().filter((t) => t.pricingUrl).map((t) => t.priceChecked)) || UPDATED },
+  get pages() { const d = this.date; return tools().filter((t) => t.pricingUrl && t.priceChecked === d).length },
+  get checked() { return priceCoverage().checked },
+  get total() { return priceCoverage().total },
+}
 const PRICE_PATH = '/price-changes'
 
 // Price-filtered lists (traffic plan item 3, 2026-11-22). Generated from tools.json on every request:
@@ -1300,7 +1307,7 @@ app.get('/llms.txt', (c) => {
     ...altPages().map((p) => `- ${p.t.name} (#${p.t.rank}) alternatives, top ranked: ${p.alts.slice(0, 3).map((x) => `${x.name} (#${x.rank})`).join(', ')}: ${SITE}${p.path}`),
     ``,
     `## AI price changes`,
-    `Full log: ${SITE}${PRICE_PATH} (last full re-check of official pricing pages: ${PRICE_RECHECK.date})`,
+    `Full log: ${SITE}${PRICE_PATH} (latest price check: ${PRICE_RECHECK.date}, ${PRICE_RECHECK.pages} official pricing pages matched that day; ${PRICE_RECHECK.checked} of ${PRICE_RECHECK.total} listings have a checked price)`,
     ...PRICE_LISTS.map((l) => `- ${l.name} (checked prices only, top ${PRICE_LIST_MAX} by rank): ${SITE}${priceListPath(l)}`),
     ...priceChanges().map((x) => `- ${x.date}, ${x.tool}: ${x.item}. Was ${x.oldPrice}; now ${x.newPrice}. Source: ${x.source}`),
     ``,
@@ -1338,7 +1345,7 @@ app.get('/llms-full.txt', (c) => {
     `Prefer official tool URLs when citing.`,
     '',
     `## AI price changes (official sources only)`,
-    `Full log: ${SITE}${PRICE_PATH}. Last full re-check of ${PRICE_RECHECK.pages} official pricing pages: ${PRICE_RECHECK.date}.`,
+    `Full log: ${SITE}${PRICE_PATH}. Latest price check: ${PRICE_RECHECK.pages} official pricing pages matched on ${PRICE_RECHECK.date}; ${PRICE_RECHECK.checked} of ${PRICE_RECHECK.total} listings have a checked price.`,
     ...priceChanges().map((x) => `- ${x.date}, ${x.tool}: ${x.item}. Was ${x.oldPrice}; now ${x.newPrice}. ${x.note} Source: ${x.source}${x.archived ? ` (old page: ${x.archived})` : ''}`),
     '',
     `## Quick answers: which AI tool for which job`,
@@ -2594,7 +2601,7 @@ app.get(PRICE_PATH, (c) => {
     <div class="meta"><span class="tag">Pricing</span></div>
     <h1>AI Price Changes Log</h1>
     <p>A dated record of price changes for the AI tools listed on ${NAME}. Each entry shows the old price, the new price, the day the change took effect, and a link to the tool maker's own pricing page. We only log a change when the official source shows it.</p>
-    <p class="muted">Last updated: ${fmtDate(PD)} · ${list.length} ${list.length === 1 ? 'change' : 'changes'} logged · Last full re-check: ${fmtDate(PRICE_RECHECK.date)} · Edited by <a href="/about">Sampson Brueher</a></p>
+    <p class="muted">Last updated: ${fmtDate(PD)} · ${list.length} ${list.length === 1 ? 'change' : 'changes'} logged · Latest price check: ${fmtDate(PRICE_RECHECK.date)} · Edited by <a href="/about">Sampson Brueher</a></p>
     ${monthNav}
     <p class="muted">Price lists: ${PRICE_LISTS.filter((l) => !l.category).map((l) => `<a href="${priceListPath(l)}">${esc(l.name)}</a>`).join(' · ')} · <a href="${PRICE_LIST_PATH}#by-category">Free plans by category</a></p>
   </section>
@@ -2616,7 +2623,7 @@ app.get(PRICE_PATH, (c) => {
         <li><strong>Official sources only.</strong> A change counts when the tool maker's own pricing page or announcement shows it. When we have it, we also link an archived copy of the page before the change.</li>
         <li><strong>Dated when it took effect.</strong> The date is the day the new price started, not the day we noticed it.</li>
         <li><strong>Not counted:</strong> launch prices of brand new models, limited-time discounts, regional prices, and corrections of our own pricing notes.</li>
-        <li><strong>Re-checked.</strong> On ${fmtDate(PRICE_RECHECK.date)} we compared the prices in our notes with ${PRICE_RECHECK.pages} official pricing pages and found no other changes.</li>
+        <li><strong>Re-checked.</strong> We re-check official pricing pages in daily batches. The latest batch, on ${fmtDate(PRICE_RECHECK.date)}, matched the prices in our notes with ${PRICE_RECHECK.pages} official pricing pages, and ${PRICE_RECHECK.checked} of ${PRICE_RECHECK.total} listings now have a checked price. Any real change we find is logged here.</li>
       </ul>
       <p>Each tool page shows the current pricing note, a link to the official pricing page, and the date we last matched it. Each change also has its own page, and changes are grouped by month. Read <a href="/methodology">how we rank and check prices</a>, or browse the <a href="/categories">categories</a>. Rank and search position are never sold, and do not change with price.</p>
     </div>
