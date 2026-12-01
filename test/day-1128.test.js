@@ -15,7 +15,7 @@ test('Nov 28 images coverage adds are checked, honest, and never read affiliate'
   for (const s of ['openart', 'pixlr']) {
     assert.equal(by[s].category, 'images', s)
     assert.equal(by[s].added, '2026-11-28', s)
-    assert.equal(by[s].priceChecked, '2026-11-28', s)
+    assert.ok(by[s].priceChecked >= '2026-11-28', s)
     assert.ok(by[s].pricingUrl.startsWith('https://'), s)
     assert.equal(by[s].affiliate, false, s)
     assert.equal(by[s].featured, false, s)

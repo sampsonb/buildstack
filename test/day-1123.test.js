@@ -20,7 +20,8 @@ test('voice adds: Read AI, Rev, Cartesia are checked, honest and in voice', () =
   }
   assert.equal(by['read-ai'].rank, by.tldv.rank + 1)
   assert.equal(by.rev.rank, by.notta.rank + 1)
-  assert.equal(by.cartesia.rank, by.deepgram.rank + 1)
+  assert.equal(by.speechmatics.rank, by.deepgram.rank + 1)
+  assert.equal(by.cartesia.rank, by.speechmatics.rank + 1)
 })
 
 test('Netlify: coding, after Junie (still rolling out), free plan, checked prices', () => {
@@ -87,5 +88,5 @@ test('Granola note: older notes stored, Business billed monthly, Enterprise from
 
 test('price re-check of Nov 26 is reflected on the log', async () => {
   const { html } = await get('/price-changes')
-  assert.match(html, /Latest price check: Nov \d{1,2}, 2026/)
+  assert.match(html, /Latest price check: (Nov|Dec) \d{1,2}, 2026/)
 })

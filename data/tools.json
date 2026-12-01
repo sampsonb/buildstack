@@ -113,10 +113,10 @@
     "rankReason": "Google's assistant for multimodal research, with Gmail help on Google AI Plus and Docs help on Google AI Pro. Free plan to start.",
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-21",
+    "updated": "2026-12-01",
     "added": "2026-10-15",
     "tagline": "Google's multimodal AI across web and Workspace",
-    "description": "Gemini is Google's AI assistant with deep Google ecosystem ties, multimodal understanding, and strong research workflows. On November 10, 2026, Google released Gemini 4 Carbon, its strongest model, built for long, multi-step work such as complex coding and debugging, dense document analysis, and scientific research; it uses more tokens than Gemini 4 Argon to reason and verify, while Argon remains Google's pick for most everyday work. Carbon is rolling out to Google AI Ultra subscribers in the Gemini app, AI Mode in Search, and Google Antigravity, and it is on the Gemini API paid tier at an introductory $2 per million input tokens and $10 per million output tokens until November 30, 2026, then $4 and $20. On November 11, 2026, Google also introduced the Gemini Decisions API, powered by its new Gemini Decision 1 model, which answers up to 1,000 yes or no, multiple-choice, and rubric-scoring questions about one text, image, audio, video, or PDF input in a single pass, at $0.10 per million input tokens with no output tokens billed. On November 12, 2026, Google released Gemini 4 Hydrogen, a fast model for everyday coding and agent work and its upgrade from Gemini 3.8 Flash. It is rolling out to everyone in the Gemini app model menu and in Google Search, free Gemini app users get it through automatic model selection, and the Gemini API price is $1.50 per million input tokens and $7.50 per million output tokens, flat across its 1 million token context window.",
+    "description": "Gemini is Google's AI assistant with deep Google ecosystem ties, multimodal understanding, and strong research workflows. On November 10, 2026, Google released Gemini 4 Carbon, its strongest model, built for long, multi-step work such as complex coding and debugging, dense document analysis, and scientific research; it uses more tokens than Gemini 4 Argon to reason and verify, while Argon remains Google's pick for most everyday work. Carbon is rolling out to Google AI Ultra subscribers in the Gemini app, AI Mode in Search, and Google Antigravity, and it is on the Gemini API paid tier at $4 per million input tokens and $20 per million output tokens since December 1, 2026, after an introductory $2 and $10 that ended November 30. On November 11, 2026, Google also introduced the Gemini Decisions API, powered by its new Gemini Decision 1 model, which answers up to 1,000 yes or no, multiple-choice, and rubric-scoring questions about one text, image, audio, video, or PDF input in a single pass, at $0.10 per million input tokens with no output tokens billed. On November 12, 2026, Google released Gemini 4 Hydrogen, a fast model for everyday coding and agent work and its upgrade from Gemini 3.8 Flash. It is rolling out to everyone in the Gemini app model menu and in Google Search, free Gemini app users get it through automatic model selection, and the Gemini API price is $1.50 per million input tokens and $7.50 per million output tokens, flat across its 1 million token context window.",
     "bestFor": [
       "Google Workspace workflows",
       "multimodal research",
@@ -154,7 +154,7 @@
     "freeTier": true,
     "priceFrom": "from $10/mo",
     "pricingUrl": "https://github.com/features/copilot/plans",
-    "priceChecked": "2026-11-21",
+    "priceChecked": "2026-12-01",
     "freePlan": true,
     "byoModel": false
   },
@@ -376,7 +376,7 @@
     "rankReason": "Google's free coding agent across an app, CLI, IDE extensions, and SDK, with weekly limits on the free plan.",
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-21",
+    "updated": "2026-12-01",
     "added": "2026-10-16",
     "tagline": "Google's agentic coding platform across App, CLI, IDE, and SDK",
     "description": "Google Antigravity is an agentic coding platform for building with AI agents across an app, CLI, IDE, and SDK. Aimed at developers who want agent-driven workflows inside Google's AI stack. Since November 10, 2026, Google AI Ultra subscribers can use Gemini 4 Carbon, Google's strongest model, in Antigravity, and Google is previewing /swarm, which turns one prompt into a coordinated team of agents working in parallel isolated workspaces that you can track in real time. On November 12, 2026, Google added Gemini 4 Hydrogen for paid Google AI Pro and Ultra subscribers and introduced Orchestrator, which switches between models such as Carbon and Hydrogen within one session; Google says Orchestrator reached near-Carbon task success on Terminal-Bench 4.0 while using 24% less quota and finishing 19% faster on average. On November 13, 2026, Google added Dynamic Workflows: type /run-workflow and the agent writes a short Python script that runs many agents in parallel or one after another, shows you the script to approve before it runs, and can save it for reuse. Dynamic Workflows are available on Google AI Pro and Ultra plans in the Antigravity app and CLI.",
@@ -385,15 +385,15 @@
       "IDE and CLI agent workflows",
       "building with Google AI agents"
     ],
-    "pricingNote": "Free for individuals with rate limits; Google AI Pro and Ultra unlock more capacity. Google marks the free plan's Claude and GPT-OSS models for removal Nov 30, 2026.",
+    "pricingNote": "Free for individuals with rate limits; Google AI Pro and Ultra unlock more capacity. Since December 1, 2026 the free plan lists only Gemini 4 Hydrogen; its Claude and GPT-OSS models were marked for removal on November 30, and Claude models now come with Google AI Pro and Ultra.",
     "strength": "Google's agentic coding platform across an app, CLI, IDE, and SDK.",
-    "watchOut": "The free individual plan has rate limits; Google AI Pro and Ultra unlock more capacity. The free plan's Claude and GPT-OSS models are marked for removal on Nov 30, 2026.",
+    "watchOut": "The free individual plan has rate limits; Google AI Pro and Ultra unlock more capacity. Since December 1, 2026 the free plan includes only Gemini 4 Hydrogen, with no Claude or GPT-OSS models.",
     "freeTier": true,
     "priceFrom": "Free",
     "pricingUrl": "https://antigravity.google/pricing",
     "freePlan": true,
     "byoModel": false,
-    "priceChecked": "2026-11-21"
+    "priceChecked": "2026-12-01"
   },
   {
     "slug": "grok",
@@ -621,10 +621,10 @@
     "rankReason": "An agentic IDE for managing several coding agents in one place, with a free plan.",
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-21",
+    "updated": "2026-12-01",
     "added": "2026-10-15",
     "tagline": "Cognition's agentic IDE and agent command center, formerly Windsurf",
-    "description": "Devin Desktop is the new name for Windsurf, Cognition's AI IDE. It keeps the full Windsurf IDE with Supercomplete tab predictions, and adds an agent command center for running and reviewing many agents, locally or in Devin Cloud, using the Agent Client Protocol. Plans, extensions, and settings carry over from Windsurf, and Windsurf for JetBrains is still available. SWE-2 Flash launched November 4, 2026, and is available in Devin Desktop and the CLI at one-fifth the price and 3x the speed of SWE-2; Cognition says it is free through November 30, 2026 for eligible paid Devin plans (Pro, Max, and Teams). On November 13, 2026, Cognition introduced Devin Apps: Devin builds private web apps, such as internal tools and dashboards, and serves them from its own cloud machine at a stable link that requires Devin sign-in. Apps sleep when nobody is using them and are billed by how long the machine is awake; they are rolling out gradually.",
+    "description": "Devin Desktop is the new name for Windsurf, Cognition's AI IDE. It keeps the full Windsurf IDE with Supercomplete tab predictions, and adds an agent command center for running and reviewing many agents, locally or in Devin Cloud, using the Agent Client Protocol. Plans, extensions, and settings carry over from Windsurf, and Windsurf for JetBrains is still available. SWE-2 Flash launched November 4, 2026, and is available in Devin Desktop and the CLI at one-fifth the price and 3x the speed of SWE-2; Cognition offered it free on eligible paid Devin plans (Pro, Max, and Teams) for its launch month; that offer ended November 30, 2026. On November 13, 2026, Cognition introduced Devin Apps: Devin builds private web apps, such as internal tools and dashboards, and serves them from its own cloud machine at a stable link that requires Devin sign-in. Apps sleep when nobody is using them and are billed by how long the machine is awake; they are rolling out gradually.",
     "bestFor": [
       "agentic coding in an IDE",
       "managing several coding agents in one place",
@@ -853,7 +853,7 @@
     "freeTier": false,
     "priceFrom": "from $19/mo",
     "pricingUrl": "https://www.wix.com/studio/plans",
-    "priceChecked": "2026-11-26"
+    "priceChecked": "2026-12-01"
   },
   {
     "slug": "qwen-code",
@@ -1120,7 +1120,7 @@
     "freeTier": true,
     "priceFrom": "from $20/mo",
     "pricingUrl": "https://consensus.app/pricing/",
-    "priceChecked": "2026-11-28"
+    "priceChecked": "2026-12-01"
   },
   {
     "slug": "elicit",
@@ -1665,7 +1665,7 @@
     "rank": 64,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-12",
+    "updated": "2026-12-01",
     "added": "2026-11-12",
     "tagline": "Open-weight image model that makes and edits native 4K images in under 10 seconds, with up to 16 reference images",
     "description": "MiniMax H3-Image is an open-weight image generation model from MiniMax, built on its H3 model and released on November 11, 2026. It handles text-to-image, reference-based generation, and image editing, and MiniMax says it generates a full 4K (4096 by 4096, 16 megapixel) image in under 10 seconds while following prompts closely and using up to 16 reference images in one request. You can use it on the MiniMax API Platform, in MiniMax Code, and in Hailuo AI, with a Standard mode and a faster Highspeed mode. The weights are on Hugging Face (a 33.1B parameter diffusion transformer, about 69 GB in BF16) under the MiniMax-H3-Image Community License, which does not cover the United States, the European Union, the United Kingdom, or South Korea, and requires written permission from MiniMax for companies over US$1 million in annual revenue or for hosted services. Outside those limits, the hosted API is the practical route.",
@@ -1674,9 +1674,9 @@
       "edits that combine many reference images",
       "character and style consistency without fine-tuning"
     ],
-    "pricingNote": "MiniMax API: Standard $2.30 per 1M text input tokens, $1.50 per 1M image input tokens, and $3.80 per 1M image output tokens (MiniMax lists about $0.022 for a 1K image and $0.069 for a 4K image); Highspeed $7.60 per 1M output tokens; 50% off 4K images until November 17, 2026; open weights under a community license that excludes the US, EU, UK, and South Korea",
+    "pricingNote": "MiniMax API: Standard $2.30 per 1M text input tokens, $1.50 per 1M image input tokens, and $3.80 per 1M image output tokens (MiniMax lists about $0.022 for a 1K image and $0.069 for a 4K image); Highspeed $7.60 per 1M output tokens; 50% off 4K images as a limited-time offer with no end date listed; open weights under a community license that excludes the US, EU, UK, and South Korea",
     "strength": "Open-weight image model that makes and edits native 4K images in under 10 seconds, with up to 16 reference images.",
-    "watchOut": "The community license excludes the US, EU, UK, and South Korea; 50% off 4K images ends November 17, 2026.",
+    "watchOut": "The community license excludes the US, EU, UK, and South Korea; the 50% off 4K images is a limited-time offer with no listed end date.",
     "freeTier": false,
     "priceFrom": "API from $2.30/1M text in",
     "pricingUrl": "https://platform.minimax.io/docs/pricing/overview"
@@ -1839,7 +1839,7 @@
     "freePlan": false,
     "priceFrom": "from $14/mo",
     "pricingUrl": "https://openart.ai/pricing",
-    "priceChecked": "2026-11-28",
+    "priceChecked": "2026-12-01",
     "tagline": "AI image and video studio with 100+ models, consistent characters, and a story video Director",
     "description": "OpenArt puts more than 100 image, video, and audio models in one place, with tools for consistent characters, image editing, and a Director feature that turns a story into a multi-shot video. Paid plans share one monthly credit pool across models, with more parallel generations and consistent characters on higher tiers. All paid plans are watermark-free, and an OpenArt MCP lets AI assistants generate through your account.",
     "bestFor": [
@@ -1864,7 +1864,7 @@
     "freeTier": false,
     "priceFrom": "from $14.50/mo",
     "pricingUrl": "https://www.magnific.com/pricing",
-    "priceChecked": "2026-11-28",
+    "priceChecked": "2026-12-01",
     "tagline": "Creative suite with many image and video models, the Magnific upscaler, and a stock library",
     "description": "Magnific, the creative platform formerly called Freepik, puts image, video, and audio generation from many model makers (such as Google Nano Banana, Seedream, and FLUX) in one credit system, next to its own Magnific image and video upscalers, image editing tools, Spaces for multi-step node workflows, and a library of more than 250 million stock photos, videos, vectors, and PSDs. It also offers an MCP server, plugins, a desktop app, and an API.",
     "bestFor": [
@@ -1972,7 +1972,7 @@
     "freePlan": true,
     "priceFrom": "from $1.99/mo",
     "pricingUrl": "https://pixlr.com/pricing/",
-    "priceChecked": "2026-11-28",
+    "priceChecked": "2026-12-01",
     "tagline": "Free browser photo editor with an AI image generator, AI editing tools, and a collage maker",
     "description": "Pixlr is a browser-based photo editor with AI tools: an image generator, generative fill and expand, background removal, face swap, an AI video maker, and a collage maker, alongside the classic Pixlr Editor and Pixlr Express. The free version runs in the browser with ads and limits; paid plans remove ads and add monthly AI credits and access to more image, video, and audio models.",
     "bestFor": [
@@ -2260,10 +2260,10 @@
     "rank": 88,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-25",
+    "updated": "2026-12-01",
     "added": "2026-10-27",
     "tagline": "AI avatar videos, video translation, and the HeyGen Voice model",
-    "description": "HeyGen turns scripts into videos presented by stock or custom AI avatars, translates videos into 175+ languages and dialects, and includes a Video Agent and an AI Studio editor. On October 21, 2026 HeyGen opened HeyGen Voice Turbo, the fast mode of its in-house text-to-speech model, to developers through its API, free through November 30, 2026 on a best-effort basis. Turbo works with public voices and instant voice clones made from one recording. HeyGen says Turbo and the full HeyGen Voice model rank first and second on the Artificial Analysis text-to-speech leaderboard, which is based on blind listening tests.",
+    "description": "HeyGen turns scripts into videos presented by stock or custom AI avatars, translates videos into 175+ languages and dialects, and includes a Video Agent and an AI Studio editor. On October 21, 2026 HeyGen opened HeyGen Voice Turbo, the fast mode of its in-house text-to-speech model, to developers through its API, free on a best-effort basis until that open free period ended on November 30, 2026. Turbo Free now covers 3 free generations per standard API workspace; after that, requests use paid Turbo at normal API rates. Turbo works with public voices and instant voice clones made from one recording. HeyGen says Turbo and the full HeyGen Voice model rank first and second on the Artificial Analysis text-to-speech leaderboard, which is based on blind listening tests.",
     "bestFor": [
       "talking-head videos without a camera",
       "translating videos into other languages",
@@ -2271,7 +2271,7 @@
     ],
     "pricingNote": "Free plan includes up to 3 videos a month, watermarked, up to 1 minute each; Creator is $29 a month ($24 a month billed annually) with 600 credits; Pro starts at $49 a month with 1,000 credits; Business is $149 a month with 1,500 credits, plus $20 per seat a month",
     "strength": "AI avatar videos, translation into 175+ languages, and a Voice model API.",
-    "watchOut": "The free plan is up to 3 watermarked videos a month, up to 1 minute each; Voice Turbo is free through November 30, 2026 on a best-effort basis.",
+    "watchOut": "The free plan is up to 3 watermarked videos a month, up to 1 minute each; in the API, Voice Turbo Free now gives each workspace 3 free generations in total (the open free period ended November 30, 2026), then requests use paid Turbo.",
     "freeTier": true,
     "priceFrom": "from $29/mo",
     "pricingUrl": "https://www.heygen.com/pricing",
@@ -2377,7 +2377,7 @@
     "freeTier": false,
     "priceFrom": "from $30/mo",
     "pricingUrl": "https://lumalabs.ai/pricing",
-    "priceChecked": "2026-11-28"
+    "priceChecked": "2026-12-01"
   },
   {
     "slug": "descript",
@@ -3289,7 +3289,7 @@
     "freeTier": false,
     "priceFrom": "from $49.99/mo",
     "pricingUrl": "https://www.lindy.ai/pricing",
-    "priceChecked": "2026-11-27"
+    "priceChecked": "2026-12-01"
   },
   {
     "slug": "manus",
@@ -3586,7 +3586,7 @@
     "rank": 141,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-04",
+    "updated": "2026-12-01",
     "added": "2026-11-04",
     "tagline": "Tencent's open-source model for agents, coding, and computer use",
     "description": "Hy4 is Tencent's newest flagship AI model, launched November 4, 2026. It is the first Hy model with visual understanding and computer use, so it can operate software through both command-line and graphical interfaces, and Tencent positions it for agentic tasks and coding. It is available in Tencent Cloud TokenHub and in Tencent products including WorkBuddy, CodeBuddy, and Yuanbao, with API access coming to OpenRouter, Hermes, and OpenCode. Tencent says it will release the open-source weights and system cards in the coming days.",
@@ -3595,9 +3595,9 @@
       "agentic coding at a low token price",
       "teams building on Tencent Cloud"
     ],
-    "pricingNote": "API about $0.90 per 1M input tokens, $2.70 per 1M output, and $0.045 per 1M cached input, with 50% off on Tencent Cloud TokenHub through December 31, 2026; free in WorkBuddy and CodeBuddy from November 4 to 15, 2026; open weights coming",
+    "pricingNote": "API about $0.90 per 1M input tokens, $2.70 per 1M output, and $0.045 per 1M cached input, with 50% off on Tencent Cloud TokenHub through December 31, 2026; a free WorkBuddy and CodeBuddy window from November 4 to 15, 2026 has ended; open weights coming",
     "strength": "Tencent's open-source model for agents, coding, and computer use, with open weights coming.",
-    "watchOut": "The free WorkBuddy and CodeBuddy window runs only from November 4 to 15, 2026; TokenHub is 50% off through December 31, 2026.",
+    "watchOut": "The free WorkBuddy and CodeBuddy window from November 4 to 15, 2026 has ended; TokenHub is 50% off through December 31, 2026.",
     "freeTier": false,
     "priceFrom": "API from $0.90/1M in"
   },
@@ -4599,6 +4599,33 @@
   {
     "featured": false,
     "affiliate": false,
+    "updated": "2026-12-01",
+    "added": "2026-12-01",
+    "byoModel": false,
+    "category": "voice",
+    "slug": "superwhisper",
+    "name": "Superwhisper",
+    "url": "https://superwhisper.com",
+    "freeTier": true,
+    "freePlan": true,
+    "priceFrom": "from $8.49/mo",
+    "pricingUrl": "https://superwhisper.com/pricing",
+    "priceChecked": "2026-12-01",
+    "tagline": "Voice to text dictation in any app, with local or cloud AI models",
+    "description": "Superwhisper is a dictation app that turns your speech into text in any app on Mac, Windows, iPhone, and Android. It can run Whisper speech models locally on your device or use cloud models, rewrite what you said with custom prompts, record meetings on Mac, and transcribe audio and video files on Pro. Pro also lets you bring your own AI API keys.",
+    "bestFor": [
+      "dictating into any app on Mac or PC",
+      "private dictation with local models",
+      "cleaning up spoken notes with custom prompts"
+    ],
+    "pricingNote": "Free plan with unlimited use of the Whisper models, meetings on Mac, and 100+ languages; Pro is $8.49 a month with cloud and local AI models, your own API keys, translation to English, and file transcription; yearly and lifetime Pro options; Enterprise is custom",
+    "strength": "Dictation that can run fully on your own device, with a useful free plan and a low Pro price.",
+    "watchOut": "Local models run best on Apple Silicon Macs (Intel Macs should use cloud models), and file transcription and cloud models need Pro.",
+    "rank": 181
+  },
+  {
+    "featured": false,
+    "affiliate": false,
     "updated": "2026-11-22",
     "added": "2026-11-22",
     "slug": "krisp",
@@ -4619,7 +4646,7 @@
     "pricingNote": "7-day free trial, $0, no credit card required. Core is $16 per user a month, or $8 per user a month billed yearly. A lasting free plan is not listed.",
     "strength": "Bot-free transcription and noise cancellation, with Core starting at $8 a user a month on yearly billing.",
     "watchOut": "The free offer is a 7-day trial, not a lasting free plan, and the $8 starting price is for yearly billing.",
-    "rank": 181
+    "rank": 182
   },
   {
     "featured": false,
@@ -4642,7 +4669,7 @@
     "pricingNote": "The official homepage advertises Free forever. Paid prices were not shown on the public pricing page today, so they are unchecked.",
     "strength": "A meeting recorder whose official homepage advertises a lasting free plan.",
     "watchOut": "Paid plan prices were not readable on the official pricing page today.",
-    "rank": 182
+    "rank": 183
   },
   {
     "featured": false,
@@ -4667,7 +4694,7 @@
     "pricingNote": "Free plan with 5 meeting transcripts a month and meetings up to 1 hour; Pro is $15 per user a month billed annually ($19.75 monthly) with unlimited transcripts; Enterprise is $22.50 billed annually ($29.75 monthly) and adds audio and video playback; Enterprise+ is $29.75 billed annually ($39.75 monthly) and needs 5 or more licenses",
     "strength": "Notes, transcripts, and search across meetings and messages, with a free plan and apps on every major platform.",
     "watchOut": "The free plan stops at 5 transcripts a month, audio and video playback needs Enterprise, and the lowest prices are for yearly billing.",
-    "rank": 183
+    "rank": 184
   },
   {
     "featured": false,
@@ -4692,7 +4719,7 @@
     "pricingNote": "Free is $0, no credit card required. Pro is $8.17 a month, billed annually at $97.99 a year, with 1,800 transcription minutes a month and one seat.",
     "strength": "A lasting free transcription plan, with Pro starting at $8.17 a month on yearly billing.",
     "watchOut": "The listed Pro price is for yearly billing, and the free plan is capped well below Pro minutes.",
-    "rank": 184
+    "rank": 185
   },
   {
     "featured": false,
@@ -4717,7 +4744,7 @@
     "pricingNote": "Free plan with 45 AI transcription and caption minutes a month, English only, 1 user; Essentials is $25.49 per seat a month billed annually ($29.99 monthly) with 5,000 AI minutes per user; Pro is $47.99 per seat a month billed annually ($59.99 monthly) with 10,000 AI minutes per user and 37+ languages; Unlimited is custom; human transcription is $1.99 a minute and human captions start at $1.99 a minute",
     "strength": "One place for fast AI transcripts and paid human-verified transcripts and captions when accuracy has to be right.",
     "watchOut": "Paid plans are aimed at legal and investigative teams, the free plan is English only at 45 minutes a month, and human transcription is billed per minute on top.",
-    "rank": 185
+    "rank": 186
   },
   {
     "featured": false,
@@ -4740,7 +4767,7 @@
     "pricingNote": "Official FAQ: there is a free plan, typically with about 10 minutes, and it does not include a commercial license. Paid prices were not shown on the public pricing page today, so they are unchecked.",
     "strength": "A voiceover and conversational-voice platform with a limited free plan confirmed on the official site.",
     "watchOut": "The free plan has no commercial license, and paid prices were not readable on the official pricing page today.",
-    "rank": 186
+    "rank": 187
   },
   {
     "featured": false,
@@ -4765,14 +4792,14 @@
     "pricingNote": "Free plan includes listening up to 1.5x and 10 robotic voices. Premium is $29 a month, or $139 billed yearly, with 400 or more natural voices.",
     "strength": "A free listening plan plus Premium text to speech that works on documents, web pages, and mobile apps.",
     "watchOut": "The free plan is limited to slower speeds and robotic voices, and Premium is priced as a consumer subscription, not a studio voice API.",
-    "rank": 187
+    "rank": 188
   },
   {
     "slug": "deepl-voice",
     "name": "DeepL Voice",
     "url": "https://www.deepl.com/en/products/voice",
     "category": "voice",
-    "rank": 188,
+    "rank": 189,
     "featured": false,
     "affiliate": false,
     "updated": "2026-11-11",
@@ -4795,7 +4822,7 @@
     "name": "Mistral Voxtral 3",
     "url": "https://mistral.ai/news/voxtral-3",
     "category": "voice",
-    "rank": 189,
+    "rank": 190,
     "featured": false,
     "affiliate": false,
     "updated": "2026-10-21",
@@ -4819,7 +4846,7 @@
     "name": "Deepgram",
     "url": "https://deepgram.com",
     "category": "voice",
-    "rank": 190,
+    "rank": 191,
     "featured": false,
     "affiliate": false,
     "updated": "2026-11-26",
@@ -4838,6 +4865,33 @@
     "priceFrom": "from $0.0043/min",
     "pricingUrl": "https://deepgram.com/pricing",
     "priceChecked": "2026-11-26"
+  },
+  {
+    "featured": false,
+    "affiliate": false,
+    "updated": "2026-12-01",
+    "added": "2026-12-01",
+    "byoModel": false,
+    "category": "voice",
+    "slug": "speechmatics",
+    "name": "Speechmatics",
+    "url": "https://www.speechmatics.com",
+    "freeTier": true,
+    "freePlan": true,
+    "priceFrom": "API from $0.16/hr",
+    "pricingUrl": "https://www.speechmatics.com/pricing",
+    "priceChecked": "2026-12-01",
+    "tagline": "Speech to text API for recorded and real-time audio in 55+ languages",
+    "description": "Speechmatics is a speech recognition API for developers. It transcribes recorded files and live audio, with a multilingual model (Melia 1) that handles 55+ languages and switches language mid-sentence, a medical model for clinical terms, and a real-time model built for voice agents with turn detection. Add-ons cover translation, summaries, sentiment, topics, and PII redaction.",
+    "bestFor": [
+      "transcription inside your own app",
+      "multilingual and code-switching audio",
+      "real-time speech for voice agents"
+    ],
+    "pricingNote": "Start free with $100 in credits; pre-recorded transcription from $0.16 an hour (Melia 1), Standard $0.30 and Enhanced $0.50 an hour; real-time from $0.27 an hour (Melia 1) and Enhanced $0.54; add-ons such as summaries $0.12 and translation $0.65 an hour; Enterprise is custom",
+    "strength": "Low per-hour API prices and strong multilingual transcription, for both recorded and live audio.",
+    "watchOut": "It is an API for developers, not an app; the free tier allows only 2 concurrent real-time sessions, and add-ons are billed per hour on top.",
+    "rank": 192
   },
   {
     "featured": false,
@@ -4862,14 +4916,14 @@
     "pricingNote": "Free plan with 20K credits a month (about 27 minutes of Sonic text to speech) and $1 of prepaid agent usage; Pro $5 a month with 100K credits and a commercial use license; Startup $49 a month with 1.25M credits and pro voice cloning; Scale $299 a month with 8M credits; agent calls $0.03 a minute (previously $0.06), plus $0.014 a minute for Cartesia phone numbers; LLM usage on calls is billed separately; Enterprise is custom",
     "strength": "Cheap to start, with text to speech, speech to text, and voice agents on one credit plan from $5 a month.",
     "watchOut": "It is a developer platform, not a consumer app: you build with its API, the free plan has no commercial license, and LLM usage on agent calls is billed separately.",
-    "rank": 191
+    "rank": 193
   },
   {
     "slug": "assemblyai-tts-1",
     "name": "AssemblyAI-TTS-1",
     "url": "https://www.assemblyai.com/blog/text-to-speech-api",
     "category": "voice",
-    "rank": 192,
+    "rank": 194,
     "featured": false,
     "affiliate": false,
     "updated": "2026-10-29",
@@ -4894,7 +4948,7 @@
     "name": "Phonic-1",
     "url": "https://phonic.ai/blog/phonic-1",
     "category": "voice",
-    "rank": 193,
+    "rank": 195,
     "featured": false,
     "affiliate": false,
     "updated": "2026-10-30",
@@ -4919,7 +4973,7 @@
     "name": "Zapier",
     "url": "https://zapier.com",
     "category": "agents",
-    "rank": 194,
+    "rank": 196,
     "featured": false,
     "affiliate": false,
     "updated": "2026-10-28",
@@ -4936,14 +4990,15 @@
     "watchOut": "The free plan is limited to 100 tasks a month and two-step Zaps; listed Professional prices start at the annual rate.",
     "freeTier": true,
     "priceFrom": "from $19.99/mo",
-    "pricingUrl": "https://zapier.com/pricing"
+    "pricingUrl": "https://zapier.com/pricing",
+    "priceChecked": "2026-12-01"
   },
   {
     "slug": "ibm-granite-speech-5",
     "name": "IBM Granite Speech 5.0",
     "url": "https://huggingface.co/blog/ibm-granite/granite-speech-5",
     "category": "voice",
-    "rank": 195,
+    "rank": 197,
     "featured": false,
     "affiliate": false,
     "updated": "2026-10-22",
@@ -4966,7 +5021,7 @@
     "name": "NVIDIA Nemotron 3.5 Transcribe",
     "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
     "category": "voice",
-    "rank": 196,
+    "rank": 198,
     "featured": false,
     "affiliate": false,
     "updated": "2026-11-01",
@@ -4989,21 +5044,21 @@
     "name": "Fish Audio Drama 3",
     "url": "https://fish.audio/drama-3/",
     "category": "voice",
-    "rank": 197,
+    "rank": 199,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-12",
+    "updated": "2026-12-01",
     "added": "2026-10-19",
     "tagline": "Text-to-speech you direct in plain language",
-    "description": "Drama 3 is Fish Audio's most emotive text-to-speech model, released publicly October 13, 2026. You direct each line in plain words, add sighs, laughs, and pauses exactly where you want them, and scope effects like a whisper to specific words. It speaks 83 languages, handles multi-speaker scenes, and is available on fish.audio, the Fish Audio mobile apps, the API, and as open weights on Hugging Face. Fish Audio has extended the API launch price of $10 per million UTF-8 bytes (80% off the $50 list price) through November 30, 2026.",
+    "description": "Drama 3 is Fish Audio's most emotive text-to-speech model, released publicly October 13, 2026. You direct each line in plain words, add sighs, laughs, and pauses exactly where you want them, and scope effects like a whisper to specific words. It speaks 83 languages, handles multi-speaker scenes, and is available on fish.audio, the Fish Audio mobile apps, the API, and as open weights on Hugging Face. Fish Audio has extended the API launch price of $10 per million UTF-8 bytes (80% off the $50 list price) again, through December 14, 2026.",
     "bestFor": [
       "audiobooks and narration",
       "audio drama and game dialogue",
       "expressive voiceovers for short video"
     ],
-    "pricingNote": "API $50 per 1M UTF-8 bytes of input text (about 180,000 English words), with a launch price of $10 through November 30, 2026; creator plans on fish.audio from free (8,000 credits a month) to Plus at $15 a month ($11 billed yearly) and Pro at $100 a month ($75 billed yearly); open weights free for commercial use under US$500K annual revenue",
+    "pricingNote": "API $50 per 1M UTF-8 bytes of input text (about 180,000 English words), with a launch price of $10 through December 14, 2026; creator plans on fish.audio from free (8,000 credits a month) to Plus at $15 a month ($11 billed yearly) and Pro at $100 a month ($75 billed yearly); open weights free for commercial use under US$500K annual revenue",
     "strength": "Text-to-speech you direct in plain language, including character dialogue and audiobook-style performances.",
-    "watchOut": "The API launch price of $10 per 1M UTF-8 bytes ends November 30, 2026, then $50 list; open weights are free for commercial use only under US$500K annual revenue.",
+    "watchOut": "The API launch price of $10 per 1M UTF-8 bytes runs through December 14, 2026 (until 00:00 PT on December 15), then $50 list; open weights are free for commercial use only under US$500K annual revenue.",
     "freeTier": true,
     "priceFrom": "from $15/mo",
     "pricingUrl": "https://fish.audio/plan/"
@@ -5013,7 +5068,7 @@
     "name": "Gradium Phonon",
     "url": "https://gradium.ai/blog/gradium-releases-phonon",
     "category": "voice",
-    "rank": 198,
+    "rank": 200,
     "featured": false,
     "affiliate": false,
     "updated": "2026-10-29",
@@ -5031,6 +5086,33 @@
     "freeTier": true,
     "priceFrom": "Free",
     "pricingUrl": "https://gradium.ai/pricing"
+  },
+  {
+    "featured": false,
+    "affiliate": false,
+    "updated": "2026-12-01",
+    "added": "2026-12-01",
+    "byoModel": false,
+    "category": "voice",
+    "slug": "f5-tts",
+    "name": "F5-TTS",
+    "url": "https://github.com/SWivid/F5-TTS",
+    "freeTier": true,
+    "freePlan": true,
+    "priceFrom": "Free",
+    "pricingUrl": null,
+    "priceChecked": null,
+    "tagline": "Open-source text to speech model that clones a voice from a short sample",
+    "description": "F5-TTS is an open-source text-to-speech research model that speaks in the voice of a short reference recording (zero-shot voice cloning). It installs with pip, runs on NVIDIA, AMD, and Intel GPUs and on Apple Silicon, and includes a command line tool, a Gradio web app, and a training and fine-tuning setup. Version 1.2.0 came out November 26, 2026.",
+    "bestFor": [
+      "voice cloning experiments on your own GPU",
+      "research and non-commercial voice projects",
+      "fine-tuning a speech model on your own data"
+    ],
+    "pricingNote": "Free: code under the MIT license; the pretrained open weights are CC BY-NC (non-commercial only) because of the Emilia training data; you run it yourself",
+    "strength": "A widely used open-source voice cloning model you can run and fine-tune on your own hardware.",
+    "watchOut": "The pretrained weights are for non-commercial use only, and you need a capable GPU and some Python setup to run it.",
+    "rank": 201
   },
   {
     "featured": false,
@@ -5053,7 +5135,7 @@
     "pricingNote": "Free plan with 400 credits at signup that do not refill and up to 10 slides per prompt; Plus is $9 a month and Pro is $18 a month, both billed annually ($108 and $216 a year); Ultra is $90 a month billed annually; Business and Enterprise plans are for teams",
     "strength": "Fast AI presentations and documents with PowerPoint import and export, and a free plan to try it.",
     "watchOut": "Free credits run out and do not refill, free decks carry Gamma branding, and content on personal plans may train Gamma AI features unless you opt out.",
-    "rank": 199,
+    "rank": 202,
     "keywords": [
       "slide deck",
       "pitch deck",
@@ -5065,7 +5147,7 @@
     "name": "Grammarly",
     "url": "https://www.grammarly.com",
     "category": "writing",
-    "rank": 200,
+    "rank": 203,
     "featured": false,
     "affiliate": false,
     "updated": "2026-11-20",
@@ -5108,7 +5190,7 @@
     "pricingNote": "Free plan with 50,000 characters per month and 1 file translation up to 5 MB; DeepL Pro Individual from 7.49 euros a month, Team 24.99 and Business 49.99 euros per user a month, billed annually (German prices on deepl.com/en/pro); Enterprise is custom",
     "strength": "Purpose-built text and document translation that preserves formatting, with a usable free plan.",
     "watchOut": "Pro prices on the German pricing page are listed in euros and billed annually; file limits are tight on the free plan.",
-    "rank": 201,
+    "rank": 204,
     "keywords": [
       "translate pdf",
       "translate word document"
@@ -5143,7 +5225,7 @@
       "translate a document",
       "translate pdf"
     ],
-    "rank": 202
+    "rank": 205
   },
   {
     "featured": false,
@@ -5167,14 +5249,14 @@
     "pricingNote": "Free plan with limited paraphrasing (up to 125 words) and summaries (up to 1,200 words); Premium is sold as monthly, quarterly, or annual plans, and the price varies by region on quillbot.com/premium",
     "strength": "A well-known free writing assistant for paraphrase, grammar, and citations, especially for students.",
     "watchOut": "Free limits are tight, and Premium prices vary by region, so check the official Premium page for your local price.",
-    "rank": 203
+    "rank": 206
   },
   {
     "slug": "notion-ai",
     "name": "Notion AI",
     "url": "https://www.notion.com/product/ai",
     "category": "writing",
-    "rank": 204,
+    "rank": 207,
     "featured": false,
     "affiliate": false,
     "updated": "2026-11-01",
@@ -5218,14 +5300,14 @@
     "pricingNote": "Free plan; Premium is $30 a month billed monthly or $10 a month billed yearly; Premium Pro is $36 a month billed monthly or $12 a month billed yearly; lifetime plans are $399 (Premium) and $699 (Premium Pro); a Black Friday sale on Nov 24, 2026 took 50% off yearly and lifetime plans",
     "strength": "Goes past grammar into story structure, pacing, and chapter feedback, which suits novelists more than general grammar checkers.",
     "watchOut": "Monthly billing costs three times the yearly rate, and the deeper manuscript analysis runs on Story Credits.",
-    "rank": 205
+    "rank": 208
   },
   {
     "featured": false,
     "affiliate": false,
     "updated": "2026-11-24",
     "added": "2026-11-24",
-    "priceChecked": "2026-11-26",
+    "priceChecked": "2026-12-01",
     "category": "writing",
     "slug": "languagetool",
     "name": "LanguageTool",
@@ -5244,7 +5326,7 @@
     "pricingNote": "Basic is free; Premium is $69.90 a year (about $5.83 a month), $49.90 a quarter, $24.90 billed monthly, or $119.80 for 2 years; team pricing is per user; prices include VAT",
     "strength": "Covers more than 30 languages, so it fits people who write in more than English.",
     "watchOut": "Monthly billing is much higher than the yearly rate, and the free Basic plan leaves out the advanced style checks.",
-    "rank": 206
+    "rank": 209
   },
   {
     "featured": false,
@@ -5270,7 +5352,7 @@
     "pricingNote": "Basic is free with 10 rewrites a day and 3 summaries a month; Advanced is $4.89 a month billed annually with 30 rewrites a day; Unlimited is $6.99 a month billed annually; paid plans start with a 3-day free trial",
     "strength": "Fast sentence-level rewrites with tone and length options, plus summaries, at a low yearly price.",
     "watchOut": "The free plan allows only 10 rewrites a day, and the listed prices are for annual billing.",
-    "rank": 207
+    "rank": 210
   },
   {
     "featured": false,
@@ -5295,7 +5377,7 @@
     "pricingNote": "Free is $0. Plus is $12 a month. Pro is $29 a month.",
     "strength": "A genuine free academic writing plan, with Plus starting at $12 a month.",
     "watchOut": "The free plan is limited, and this is a writing assistant, not a substitute for reading the sources you cite.",
-    "rank": 208
+    "rank": 211
   },
   {
     "featured": false,
@@ -5320,14 +5402,14 @@
     "pricingNote": "Chat is $29 a month, or $24 a month billed yearly ($288 a year), with 5 seats and unlimited words in chat. Growth starts at $1,000 a month billed yearly. The pricing page has a try-for-free link, but it does not list a lasting free plan.",
     "strength": "Team chat writing across OpenAI, Anthropic, and Gemini, with a published Chat plan starting at $24 a month on yearly billing.",
     "watchOut": "There is no lasting free plan on the pricing page, and the listed Chat price is for yearly billing.",
-    "rank": 209
+    "rank": 212
   },
   {
     "slug": "jasper",
     "name": "Jasper",
     "url": "https://www.jasper.ai",
     "category": "writing",
-    "rank": 210,
+    "rank": 213,
     "featured": false,
     "affiliate": false,
     "updated": "2026-11-01",
@@ -5370,14 +5452,14 @@
     "pricingNote": "Starter is $79 a month, billed annually, with 15 AI articles a month, 10 site audits, and one user. Basic is $199 a month, billed annually. Plans start with a free trial. A lasting free plan is not clearly listed.",
     "strength": "Combines AI article writing with official AI-search visibility tracking, at a published Starter price of $79 a month billed annually.",
     "watchOut": "There is no clearly listed lasting free plan, and the Starter price is billed annually.",
-    "rank": 211
+    "rank": 214
   },
   {
     "slug": "suno",
     "name": "Suno",
     "url": "https://suno.com",
     "category": "voice",
-    "rank": 212,
+    "rank": 215,
     "featured": false,
     "affiliate": false,
     "updated": "2026-11-12",
@@ -5418,14 +5500,14 @@
     "pricingNote": "Free plan with 10 credits a day and a 100 credit monthly limit; Standard includes 2,400 credits a month and Pro includes 6,000 credits a month; credits reset monthly and do not roll over",
     "strength": "Song generation from a prompt with a free daily credit allowance and higher limits on paid plans.",
     "watchOut": "Downloads of audio, video, and stems are disabled on every plan, so songs can be shared by link but not saved as files.",
-    "rank": 213
+    "rank": 216
   },
   {
     "slug": "mintlify-autopilot",
     "name": "Mintlify Autopilot",
     "url": "https://www.mintlify.com/blog/autopilot",
     "category": "writing",
-    "rank": 214,
+    "rank": 217,
     "featured": false,
     "affiliate": false,
     "updated": "2026-10-20",
@@ -5449,7 +5531,7 @@
     "name": "TK by Medium",
     "url": "https://tk.xyz",
     "category": "writing",
-    "rank": 215,
+    "rank": 218,
     "featured": false,
     "affiliate": false,
     "updated": "2026-11-10",
@@ -5490,14 +5572,14 @@
     "pricingNote": "Hobby and Student is $10 a month with 225,000 credits. Professional is $22 a month. Max is $44 a month. Each plan starts with a free trial and no credit card. A lasting free plan is not listed.",
     "strength": "A fiction-focused writing assistant with a published starting price of $10 a month.",
     "watchOut": "There is no lasting free plan, only a trial, and credit caps may be tight on longer novels.",
-    "rank": 216
+    "rank": 219
   },
   {
     "slug": "kudonovel",
     "name": "KudoNovel",
     "url": "https://kudonovel.com",
     "category": "writing",
-    "rank": 217,
+    "rank": 220,
     "featured": false,
     "affiliate": false,
     "updated": "2026-11-19",
@@ -5520,7 +5602,7 @@
     "name": "OpenAI Whisper",
     "url": "https://openai.com/index/whisper/",
     "category": "voice",
-    "rank": 218,
+    "rank": 221,
     "featured": false,
     "affiliate": false,
     "updated": "2026-11-02",
@@ -5539,11 +5621,38 @@
     "priceFrom": "API from $0.006/min"
   },
   {
+    "featured": false,
+    "affiliate": false,
+    "updated": "2026-12-01",
+    "added": "2026-12-01",
+    "byoModel": false,
+    "category": "voice",
+    "slug": "whisperx",
+    "name": "WhisperX",
+    "url": "https://github.com/m-bain/whisperX",
+    "freeTier": true,
+    "freePlan": true,
+    "priceFrom": "Free",
+    "pricingUrl": null,
+    "priceChecked": null,
+    "tagline": "Open-source transcription with word-level timestamps and speaker labels",
+    "description": "WhisperX is an open-source speech recognition pipeline built on Whisper. It uses the faster-whisper backend for batched transcription (about 70x real time with large-v2), aligns every word to a precise timestamp with wav2vec2, and labels who is speaking through pyannote speaker diarization. It installs with pip or uvx and runs from the command line or Python.",
+    "bestFor": [
+      "transcripts with word-level timestamps",
+      "labeling speakers in interviews and podcasts",
+      "self-hosted transcription of large audio batches"
+    ],
+    "pricingNote": "Free and open source under the BSD-2-Clause license; a self-hosted speech pipeline you run on your own machine, best on an NVIDIA GPU",
+    "strength": "Accurate word timestamps and speaker labels on top of Whisper, free to run yourself.",
+    "watchOut": "Speaker labels need a Hugging Face token and acceptance of the pyannote model terms, and it is a command line tool, not an app.",
+    "rank": 222
+  },
+  {
     "slug": "firecrawl",
     "name": "Firecrawl",
     "url": "https://www.firecrawl.dev",
     "category": "agents",
-    "rank": 219,
+    "rank": 223,
     "featured": false,
     "affiliate": false,
     "updated": "2026-11-21",
@@ -5569,7 +5678,7 @@
     "name": "Muse Spark Open",
     "url": "https://research.meta.ai/blog/muse-spark-open",
     "category": "coding",
-    "rank": 220,
+    "rank": 224,
     "featured": false,
     "affiliate": false,
     "updated": "2026-10-19",
@@ -5592,7 +5701,7 @@
     "name": "Reflection Beam",
     "url": "https://reflection.ai",
     "category": "coding",
-    "rank": 221,
+    "rank": 225,
     "featured": false,
     "affiliate": false,
     "updated": "2026-10-17",
@@ -5615,7 +5724,7 @@
     "name": "DeepSeek",
     "url": "https://www.deepseek.com",
     "category": "coding",
-    "rank": 222,
+    "rank": 226,
     "featured": false,
     "affiliate": false,
     "updated": "2026-11-20",
@@ -5640,7 +5749,7 @@
     "name": "CapCut",
     "url": "https://www.capcut.com",
     "category": "video",
-    "rank": 223,
+    "rank": 227,
     "featured": false,
     "affiliate": false,
     "updated": "2026-10-15",
@@ -5664,7 +5773,7 @@
     "name": "Hume AI",
     "url": "https://www.hume.ai",
     "category": "voice",
-    "rank": 224,
+    "rank": 228,
     "featured": false,
     "affiliate": false,
     "updated": "2026-10-15",

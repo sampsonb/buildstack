@@ -66,8 +66,8 @@ test('ChatGPT Work and Images keep their own official pricing pages', () => {
 
 test('checked count is 90 of 174, and copy has no em or en dashes', () => {
   const checked = tools.filter((t) => t.priceChecked && t.pricingUrl).length
-  assert.equal(checked, 139)
-  assert.equal(tools.length, 224)
+  assert.equal(checked, 142)
+  assert.equal(tools.length, 228)
   const json = readFileSync(fileURLToPath(new URL('../src/tools.json', import.meta.url)), 'utf8')
   assert.equal(/[\u2013\u2014]/.test(json), false)
   for (const slug of ['perplexity', 'chatgpt', 'meta-ai', 'wix-studio-two']) {
