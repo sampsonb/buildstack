@@ -2,6 +2,7 @@ import { Hono } from 'hono'
 import toolsData from './tools.json' with { type: 'json' }
 import { rankTools, topShown, sharedWords } from './search.js'
 import { INDEXNOW_KEY } from './indexnow.js'
+import { upcomingOffers } from './promo-dates.js'
 
 const app = new Hono()
 const SITE = 'https://buildstack.tier11.com'
@@ -319,7 +320,7 @@ const SECTION_DATES = {
   '/rank-changelog': '2026-11-23',
   '/vs': '2026-11-23',
   '/alternatives': '2026-11-19',
-  '/price-changes': '2026-11-22',
+  '/price-changes': '2026-12-02',
   '/pricing': '2026-11-26',
 }
 
@@ -2586,6 +2587,27 @@ app.get(`${PRICE_PATH}/:id`, (c) => {
 })
 
 
+// Offers with a stated end date, read from the pricing notes in tools.json (same date reader as
+// scripts/promo-dates.mjs). Limited-time prices are not logged as changes, so this list shows them
+// apart, soonest first, and drops each one the day after it ends.
+function offersSection(today = new Date().toISOString().slice(0, 10)) {
+  const rows = upcomingOffers(tools(), today)
+  if (!rows.length) return ''
+  const tr = rows.map((x) => `<tr><td>${esc(fmtDate(x.date))}</td><td><a href="/tool/${esc(x.t.slug)}">${esc(x.t.name)}</a></td><td>${esc(x.clause)}</td><td>${x.t.pricingUrl ? `<a href="${esc(x.t.pricingUrl)}" rel="nofollow">Official pricing page</a>` : '<span class="muted">No official pricing page linked</span>'}${x.t.priceChecked ? ` · checked ${esc(fmtDate(x.t.priceChecked))}` : ''}</td></tr>`).join('\n        ')
+  return `<section class="section" id="ending">
+    <h2>Offers with an end date</h2>
+    <p class="muted">Launch prices and limited-time discounts are not logged as price changes. These ${rows.length === 1 ? 'is the one' : `are the ${rows.length}`} in our pricing notes with a stated end date, soonest first. We re-check each on the official page before it ends, and log a change only if the list price itself moves.</p>
+    <div class="panel" style="overflow-x:auto;padding:.5rem">
+      <table class="cmp">
+        <thead><tr><th>Ends</th><th>Tool</th><th>Offer, from our pricing note</th><th>Source</th></tr></thead>
+        <tbody>
+        ${tr}
+        </tbody>
+      </table>
+    </div>
+  </section>`
+}
+
 app.get(PRICE_PATH, (c) => {
   const PD = pageDate(PRICE_PATH)
   const list = priceChanges()
@@ -2616,6 +2638,7 @@ app.get(PRICE_PATH, (c) => {
       </table>
     </div>` : '<div class="panel prose"><p>No price changes logged yet.</p></div>'}
   </section>
+  ${offersSection()}
   <section class="section" id="how">
     <div class="panel prose">
       <h2 style="margin-top:0">How we keep this log</h2>

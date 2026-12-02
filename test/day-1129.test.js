@@ -16,7 +16,7 @@ test('Nov 29 research coverage adds are checked, honest, and never read affiliat
   for (const s of ['kagi', 'humata', 'connected-papers']) {
     assert.equal(by[s].category, 'research', s)
     assert.equal(by[s].added, '2026-11-29', s)
-    assert.equal(by[s].priceChecked, '2026-11-29', s)
+    assert.ok(by[s].priceChecked >= '2026-11-29', s)
     assert.ok(by[s].pricingUrl.startsWith('https://'), s)
     assert.equal(by[s].affiliate, false, s)
     assert.equal(by[s].featured, false, s)

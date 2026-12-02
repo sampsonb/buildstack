@@ -12,7 +12,7 @@ async function get(path) {
 const LISTS = ['/pricing/free-plan', '/pricing/up-to-10-a-month', '/pricing/up-to-20-a-month']
 
 test('2026-11-22 video coverage adds: VEED, Captions, D-ID with checked prices and honest flags', () => {
-  assert.equal(tools.length, 228)
+  assert.equal(tools.length, 235)
   assert.ok(tools.every((t, i) => t.rank === i + 1))
   for (const [slug, url, free] of [['veed', 'https://www.veed.io/pricing', true], ['captions', 'https://www.captions.ai/pricing', true], ['d-id', 'https://www.d-id.com/pricing/studio/', false]]) {
     const t = by[slug]
@@ -89,5 +89,5 @@ test('price lists are linked from sitemap, home, price log and llms.txt; re-chec
     assert.ok(llms.includes(`https://buildstack.tier11.com${p}`), p)
   }
   assert.match(log, /The latest batch, on (Nov|Dec) \d{1,2}, 2026, matched the prices in our notes with \d+ official pricing pages/)
-  assert.ok(llms.includes('Tools: 228'))
+  assert.ok(llms.includes('Tools: 235'))
 })
