@@ -345,6 +345,13 @@ const PRICE_CHANGES = [
     newPrice: 'Starter $19 a month with 270 credits; Plus $59 a month with 1,200 credits',
     note: 'We last matched the old prices on November 20, 2026. On November 26 the pricing page showed $19 and $59 as the regular prices next to Black Friday discounts, and on November 28 its monthly view listed Starter at $19 and said Plus renews at $59. Higgsfield has not published an exact effective date. Ultra ($129 a month, 3,000 credits), Team ($79 per seat), and Scale ($215 per seat) did not change.',
     source: 'https://higgsfield.ai/pricing' },
+  { date: '2026-11-30', slug: 'captions', tool: 'Captions',
+    item: 'Max monthly plan',
+    oldPrice: '$24.99 a month (500 credits, 2 seats)',
+    newPrice: '$29.99 a month (500 credits, 2 seats)',
+    note: 'We matched $24.99 on the official pricing page on the morning of November 30, 2026, and the Wayback Machine capture from November 27 shows the same price. The capture at 2:23 PM CT on November 30 and our December 3 check show $29.99. Captions has not published an exact effective date, and the page says its prices are for iOS plans. Frontier ($69.99, 2x $139.99, 4x $279.99 a month) did not change.',
+    source: 'https://www.captions.ai/pricing',
+    archived: 'https://web.archive.org/web/20261127070842/https://captions.ai/pricing' },
 ]
 const PRICE_RECHECK = {
   get date() { return maxDate(tools().filter((t) => t.pricingUrl).map((t) => t.priceChecked)) || UPDATED },
@@ -439,7 +446,13 @@ function priceLead(t) {
   const link = t.pricingUrl
     ? `${pricingLink(t, 'Official pricing page')}${t.priceChecked ? `, checked ${esc(fmtDate(t.priceChecked))}` : '. This price is not yet checked'}.`
     : 'No official pricing page is linked yet, and this price is not yet checked.'
-  return `<div class="price-lead"><p>Free plan: ${esc(plan)}. Starting price: ${esc(start)}.</p><p>${link}</p></div>`
+  return `<div class="price-lead"><p>Free plan: ${esc(plan)}. Starting price: ${esc(start)}.</p><p>${link}</p>${priceChangeLead(t)}</div>`
+}
+// Latest logged price change, right under the price answer on tool pages (2026-12-03), with its
+// permalink, so a pricing search lands on the old and new price and the date. Built from PRICE_CHANGES only.
+function priceChangeLead(t) {
+  const x = latestPriceChange(t)
+  return x ? `<p class="price-change-lead">Price change logged <a href="${priceChangePath(x)}">${esc(fmtDate(x.date))}</a>: ${esc(x.item)}, was ${esc(x.oldPrice)}, now ${esc(x.newPrice)}.</p>` : ''
 }
 
 // /best guide claims: only name tools that have a priceChecked date and a pricing link, generated

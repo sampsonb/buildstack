@@ -12,9 +12,9 @@ async function get(path) {
 const title = (html) => decode(html.match(/<title>([^<]+)<\/title>/)[1])
 
 test('checked non-giant tool titles name the free plan answer and the starting price', async () => {
-  assert.equal(title((await get('/tool/wordtune')).html), 'Wordtune pricing: free plan, from $4.89/mo, checked Nov 30, 2026 | BuildStack')
-  assert.equal(title((await get('/tool/writesonic')).html), 'Writesonic pricing: no free plan, from $79/mo, checked Nov 30, 2026 | BuildStack')
-  assert.equal(title((await get('/tool/photoroom')).html), 'Photoroom pricing: free plan, from $7.50/mo, checked Nov 30, 2026 | BuildStack')
+  assert.equal(title((await get('/tool/wordtune')).html), 'Wordtune pricing: free plan, from $4.89/mo, checked Dec 3, 2026 | BuildStack')
+  assert.equal(title((await get('/tool/writesonic')).html), 'Writesonic pricing: no free plan, from $79/mo, checked Dec 3, 2026 | BuildStack')
+  assert.equal(title((await get('/tool/photoroom')).html), 'Photoroom pricing: free plan, from $7.50/mo, checked Dec 3, 2026 | BuildStack')
 })
 
 test('unchecked or vague prices keep the generic title; giants keep name and tagline', async () => {

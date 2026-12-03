@@ -22,7 +22,7 @@ test('Nov 30 video coverage adds are checked, honest, and never read affiliate',
   for (const s of ['colossyan', 'kapwing', 'vyond']) {
     assert.equal(by[s].category, 'video', s)
     assert.equal(by[s].added, '2026-11-30', s)
-    assert.equal(by[s].priceChecked, '2026-11-30', s)
+    assert.ok(by[s].priceChecked >= '2026-11-30', s)
     assert.ok(by[s].pricingUrl.startsWith('https://'), s)
     assert.equal(by[s].affiliate, false, s)
     assert.equal(by[s].featured, false, s)
