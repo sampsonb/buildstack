@@ -429,9 +429,12 @@ function isGiant(t) {
 function titlePrice(t) {
   if (!t.priceChecked || !t.pricingUrl) return null
   const from = String(t.priceFrom || '').trim()
-  if (!/^(from|API from|API about|Credits from) (\$|\d)/.test(from)) return null
   const plan = typeof t.freePlan === 'boolean' ? t.freePlan : typeof t.freeTier === 'boolean' ? t.freeTier : null
   if (plan === null) return null
+  // 2026-12-04: a checked "Free" start (with a free plan) or "Pay as you go" is a real answer too.
+  if (from === 'Free') return plan ? 'free plan, starts at $0' : null
+  if (from === 'Pay as you go') return `${plan ? 'free plan' : 'no free plan'}, pay as you go`
+  if (!/^(from|API from|API about|Credits from) (\$|\d)/.test(from)) return null
   return `${plan ? 'free plan' : 'no free plan'}, ${from}`
 }
 function toolPageTitle(t) {

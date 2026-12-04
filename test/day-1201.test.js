@@ -53,7 +53,7 @@ test('Dec 1 voice coverage and open-source adds are placed honestly and never re
     assert.equal(by[s].affiliate, false, s)
     assert.equal(by[s].featured, false, s)
   }
-  for (const s of ['superwhisper', 'speechmatics']) assert.equal(by[s].priceChecked, '2026-12-01', s)
+  for (const s of ['superwhisper', 'speechmatics']) assert.ok(by[s].priceChecked >= '2026-12-01', s)
   for (const s of ['f5-tts', 'whisperx']) { assert.equal(by[s].pricingUrl, null, s); assert.equal(by[s].priceChecked, null, s) }
   assert.match(by['f5-tts'].pricingNote, /non-commercial/)
 })

@@ -22,7 +22,9 @@ test('unchecked or vague prices keep the generic title; giants keep name and tag
   const t1 = title((await get(`/tool/${un.slug}`)).html)
   assert.ok(t1.includes('pricing: free plan, starting price, not yet checked'), t1)
   const netlify = title((await get('/tool/netlify')).html)
-  assert.ok(netlify.startsWith('Netlify pricing: free plan, starting price, checked'), netlify)
+  assert.ok(netlify.startsWith('Netlify pricing: free plan, starts at $0, checked'), netlify)
+  const writer = title((await get('/tool/writer')).html)
+  assert.ok(writer.startsWith('WRITER pricing: free plan, starting price,') || writer.includes('not yet checked'), writer)
   assert.equal(title((await get('/tool/claude')).html), `Claude: ${by.claude.tagline} | BuildStack`)
 })
 
