@@ -30,12 +30,12 @@ test('Dec 2 adds are placed honestly, never read affiliate, and checked only whe
     assert.ok(!t.bestFor.join(' ').toLowerCase().includes('writing'), s)
     assert.ok(t.rank > 30, s)
   }
-  for (const s of ['hemingway-editor', 'rytr', 'comfyui', 'fish-audio-s3-pro']) assert.equal(by[s].priceChecked, '2026-12-02', s)
+  for (const s of ['hemingway-editor', 'rytr', 'comfyui', 'fish-audio-s3-pro']) assert.ok(by[s].priceChecked >= '2026-12-02', s)
   for (const s of ['writer', 'wan-2-2', 'amazon-ergo']) assert.equal(by[s].priceChecked, null, s)
   assert.equal(by.writer.priceFrom, 'See pricing')
   assert.match(by['amazon-ergo'].pricingNote, /\$1 per 1M input tokens, \$0\.03 cached input, and \$3 per 1M output/)
   assert.match(by['fish-audio-s3-pro'].pricingNote, /\$15 per 1M UTF-8 bytes/)
-  assert.match(by.rytr.pricingNote, /Lite \$9 a month .*Personal \$19 .*Pro \$49/)
+  assert.match(by.rytr.pricingNote, /Personal \$19 a month .*Pro \$49 a month .*the \$9 Lite writing plan is no longer offered/)
   assert.match(by['hemingway-editor'].pricingNote, /\$25 a month or \$100 a year \(\$8\.33 a month\)/)
   assert.equal(by.n8n.priceChecked, '2026-12-02')
   assert.match(by.n8n.pricingNote, /20 euros and Pro 50 euros/)
@@ -77,5 +77,5 @@ test('Dec 2 tool pages render without em dashes and carry pricing-intent titles 
     assert.ok(!html.includes('\u2014'), s)
   }
   const rytr = (await get('/tool/rytr')).html
-  assert.match(rytr, /<title>[^<]*Rytr pricing: free plan, from \$9\/mo, checked Dec 2, 2026/)
+  assert.match(rytr, /<title>[^<]*Rytr pricing: free plan, from \$19\/mo, checked Dec 5, 2026/)
 })

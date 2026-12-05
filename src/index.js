@@ -352,6 +352,18 @@ const PRICE_CHANGES = [
     note: 'We matched $24.99 on the official pricing page on the morning of November 30, 2026, and the Wayback Machine capture from November 27 shows the same price. The capture at 2:23 PM CT on November 30 and our December 3 check show $29.99. Captions has not published an exact effective date, and the page says its prices are for iOS plans. Frontier ($69.99, 2x $139.99, 4x $279.99 a month) did not change.',
     source: 'https://www.captions.ai/pricing',
     archived: 'https://web.archive.org/web/20261127070842/https://captions.ai/pricing' },
+  { date: '2026-12-05', slug: 'veed', tool: 'VEED',
+    item: 'Pro plan billed yearly',
+    oldPrice: '$29 per user a month billed yearly (18,000 credits a year)',
+    newPrice: '$22 per user a month billed yearly (18,000 credits a year)',
+    note: 'We matched $29 on the official pricing page on December 2, 2026, when the page also showed a Black Friday code. On December 5 it showed Pro at $22 per user a month billed yearly, or $45 billed monthly, with no sale label. The AI editing agent allowance on Pro went down at the same time, to 60 times the free usage (it was 100 times), and on Creator to 20 times (it was 40 times). VEED has not published an effective date. Creator ($12 per user a month billed yearly) did not change.',
+    source: 'https://www.veed.io/pricing' },
+  { date: '2026-12-05', slug: 'rytr', tool: 'Rytr',
+    item: 'Lite plan dropped',
+    oldPrice: 'Lite at $9 a month (unlimited characters) was the cheapest paid plan',
+    newPrice: 'Personal at $19 a month is the cheapest paid plan (Lite removed)',
+    note: 'We matched the old plans on the official pricing page on December 2, 2026, when it said "Choose Free, Lite, Personal, or Pro" and the free plan included 10,000 characters a month and 40+ writing use cases. On December 5 it said "Choose Free, Personal, or Pro": Lite was gone, and the free plan no longer lists characters or writing use cases. Personal ($19 a month) and Pro ($49 a month) did not change, and yearly billing still saves 20%. Rytr has not published an effective date.',
+    source: 'https://rytr.me/pricing' },
 ]
 const PRICE_RECHECK = {
   get date() { return maxDate(tools().filter((t) => t.pricingUrl).map((t) => t.priceChecked)) || UPDATED },
@@ -481,6 +493,19 @@ function guidePriceText(list) {
   return `${core} The other ${rest} have not yet been checked.`
 }
 
+// Homepage list of the latest logged price changes, each linked to its permalink (2026-12-05, traffic
+// plan item 1 extension). Built from PRICE_CHANGES only; shown next to the signup and RSS link.
+const HOME_PRICE_CHANGES = 3
+function homePriceChanges() {
+  const list = priceChanges().slice(0, HOME_PRICE_CHANGES)
+  if (!list.length) return ''
+  return `
+  <section class="section" id="latest-price-changes">
+    <h2>Latest AI price changes</h2>
+    <ul class="mini">${list.map((x) => `<li><a href="${priceChangePath(x)}">${esc(x.tool)}: ${esc(x.item)}</a> <span class="muted">(${esc(fmtDate(x.date))}) was ${esc(x.oldPrice)}, now ${esc(x.newPrice)}</span></li>`).join('')}</ul>
+    <p class="muted" style="margin-top:.75rem"><a href="${PRICE_PATH}">Full price-change log</a> · <a href="${PRICE_PATH}/rss.xml">RSS feed</a></p>
+  </section>`
+}
 function subscribePanel(source) {
   const id = `nl-email-${String(source).replace(/[^a-z0-9-]+/gi, '-')}`
   return `
@@ -1552,6 +1577,7 @@ app.get('/', (c) => {
   </section>
   </div>`}
   ${lowerBlock}
+  ${q ? '' : homePriceChanges()}
   ${subscribePanel('home')}`
   return c.html(layout({
     title: q ? `Best AI tools for ${q} | ${NAME}` : `AI Tool Finder: Which AI Tool Should You Use? | ${NAME}`,

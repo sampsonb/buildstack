@@ -75,7 +75,7 @@ test('plan table only from structured plans data, and every plan figure is in th
   for (const t of tools) {
     const { html } = await get(`/tool/${t.slug}`)
     const sec = between(html, '<section class="tsec" id="pricing">', '</section>')
-    assert.ok(sec.includes(`<h2>How much does ${t.name.replace(/&/g, '&amp;')} cost?</h2>`), t.slug)
+    assert.ok(sec.includes(`<h2>How much does ${t.name.replace(/&/g, '&amp;').replace(/'/g, '&#39;')} cost?</h2>`), t.slug)
     if (Array.isArray(t.plans) && t.plans.length) {
       withPlans++
       assert.ok(sec.includes('<table class="plans">'), t.slug)
