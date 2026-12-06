@@ -30,7 +30,7 @@ test('checked Free and Pay as you go starts name the answer in the title', async
 })
 
 test('Dec 4 adds are placed honestly, checked only where the official page matched, and never read affiliate', () => {
-  assert.equal(tools.length, 252)
+  assert.equal(tools.length, 256)
   assert.equal(by['kilo-code'].rank, by.base44.rank + 1)
   assert.equal(by.greptile.rank, by['claude-ship'].rank + 1)
   assert.equal(by.qodo.rank, by.greptile.rank + 1)
@@ -52,7 +52,7 @@ test('Dec 4 adds are placed honestly, checked only where the official page match
   assert.match(by.hunyuanvideo.pricingNote, /European Union, the United Kingdom, or South Korea/)
   assert.match(by['ace-step'].pricingNote, /MIT license/)
   assert.equal(tools.filter((t) => t.rankReason).length, 30)
-  assert.equal(tools.filter((t) => t.priceChecked && t.pricingUrl).length, 157)
+  assert.equal(tools.filter((t) => t.priceChecked && t.pricingUrl).length, 160)
 })
 
 test('new tool pages render without em dashes and the counts follow tools.json', async () => {
@@ -61,5 +61,5 @@ test('new tool pages render without em dashes and the counts follow tools.json',
     assert.equal(status, 200, s)
     assert.ok(!/\u2014/.test(html), s)
   }
-  assert.ok((await get('/llms.txt')).html.includes('Tools: 252'))
+  assert.ok((await get('/llms.txt')).html.includes('Tools: 256'))
 })

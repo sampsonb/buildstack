@@ -1670,7 +1670,8 @@ app.get('/category/:slug', (c) => {
     <p class="muted">On a budget? See the <a href="/best/free-ai-tools#${slug === 'agents' ? 'automation' : esc(slug)}">best free AI tools for ${esc(cat.label.toLowerCase())}</a>${categoryFreeList(slug) ? `, or the <a href="${priceListPath(categoryFreeList(slug))}">${esc(categoryFreeList(slug).name)}, prices checked</a>` : ''}.</p>
   </section>
   <h2 class="cathead">All ${list.length} ${esc(cat.label.toLowerCase())} tools, ranked</h2>
-  <div class="rows catrows">${list.map((t, i) => toolCardAt(t, i + 1, 'cat')).join('')}</div>`
+  <div class="rows catrows">${list.map((t, i) => toolCardAt(t, i + 1, 'cat')).join('')}</div>
+  ${subscribePanel(`category-${slug}`)}`
   return c.html(layout({
     title: `Best ${cat.label} AI tools | ${NAME}`,
     description: categoryDescription(cat, list),
