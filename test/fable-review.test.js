@@ -35,7 +35,7 @@ test('nav and footer: no Get featured, one footer row with List your tool', asyn
     assert.equal((foot.match(/List your tool/g) || []).length, 1, path)
     assert.match(foot, /href="https:\/\/itsbuildstack\.substack\.com"/)
     assert.match(foot, /href="\/about#chatbots">For chatbots</)
-    assert.ok((foot.match(/<a /g) || []).length <= 11, path)
+    assert.ok((foot.replace(/<p class="footlisted">[\s\S]*?<\/p>/, '').match(/<a /g) || []).length <= 11, path)
     assert.equal(foot.includes('/best/'), false, path)
     assert.equal(bodyOf(html).includes('Get featured'), false, path)
     assert.equal(bodyOf(html).includes('For chatbots</a>\n'), false, path)

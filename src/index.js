@@ -850,6 +850,10 @@ details.more > summary { cursor: pointer; color: var(--ink); font-weight: 700; m
 .footrow a:hover { color: var(--ink); }
 .footlic { margin: 1rem 0 0; color: var(--ink-3); font-size: .82rem; }
 .footlic a { color: var(--ink-2); }
+.footlisted { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; margin: .8rem 0 0; color: var(--ink-3); font-size: .82rem; }
+.footlisted a { color: var(--ink-2); line-height: 0; }
+.footlisted a.txt { line-height: inherit; }
+.footlisted img { display: block; height: 32px; width: auto; }
 .price-lead { margin: .75rem 0 0; max-width: 70ch; font-size: 1.02rem; line-height: 1.45; }
 .price-lead p { margin: 0 0 .3rem; }
 dl.facts { display: grid; gap: .65rem 1.25rem; margin: 0 0 1.1rem; }
@@ -1066,6 +1070,7 @@ ${extraCss || ''}</style>
   </main>
   <footer class="footer">
     <nav class="footrow" aria-label="Footer"><a href="/about">About</a><a href="/methodology">How we rank</a><a href="/#guides">Guides</a><a href="/submit">List your tool</a><a href="/money">How we earn</a><a href="/about#chatbots">For chatbots</a><a href="https://itsbuildstack.substack.com">Substack</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy</a><a href="https://tier11.com">tier11</a></nav>
+    <p class="footlisted">Listed on <a href="https://twelve.tools"><img src="https://twelve.tools/badge0-light.svg" alt="Twelve Tools" width="119" height="32" loading="lazy" decoding="async"></a><a href="https://tinylaunch.com"><img src="https://www.tinylaunch.com/tinylaunch_badge_launching_soon.svg" alt="TinyLaunch" width="105" height="32" loading="lazy" decoding="async"></a><a class="txt" href="https://fazier.com">Fazier</a></p>
     <p class="footlic">The data in tools.json and llms.txt is licensed <a href="${LICENSE_URL}" rel="license noopener">${LICENSE_NAME}</a>. Credit ${NAME} and link to ${SITE.replace('https://', '')}.</p>
   </footer>
 </div>
