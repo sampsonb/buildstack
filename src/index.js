@@ -21,6 +21,12 @@ const ORGANIZATION = {
   },
   description: 'Free ranked directory of AI tools. Type a use case, get best-fit tools. Rank and search position are never sold.',
   email: 'buildstack@tier11.com',
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer support',
+    email: 'buildstack@tier11.com',
+    url: 'https://buildstack.tier11.com/contact',
+  },
   sameAs: [
     'https://x.com/itsbuildstack',
     'https://github.com/sampsonb/buildstack',
@@ -301,6 +307,8 @@ function editorReason(t) {
 // `updated` among the tools it shows. Bump a guide's SECTION_DATES entry when you edit its copy.
 const SECTION_DATES = {
   '/methodology': '2026-11-21',
+  '/contact': '2026-12-07',
+  '/privacy-policy': '2026-12-07',
   '/alternatives/cursor': '2026-10-30',
   '/best/ai-coding-agent-for-beginners': '2026-11-21',
   '/best/ai-research-assistant': '2026-11-23',
@@ -1057,7 +1065,7 @@ ${extraCss || ''}</style>
   ${body}${guideSignup(path, body)}
   </main>
   <footer class="footer">
-    <nav class="footrow" aria-label="Footer"><a href="/about">About</a><a href="/methodology">How we rank</a><a href="/#guides">Guides</a><a href="/submit">List your tool</a><a href="/money">How we earn</a><a href="/about#chatbots">For chatbots</a><a href="https://itsbuildstack.substack.com">Substack</a><a href="mailto:buildstack@tier11.com">Contact</a><a href="https://tier11.com">tier11</a><a href="/sitemap.xml">Sitemap</a></nav>
+    <nav class="footrow" aria-label="Footer"><a href="/about">About</a><a href="/methodology">How we rank</a><a href="/#guides">Guides</a><a href="/submit">List your tool</a><a href="/money">How we earn</a><a href="/about#chatbots">For chatbots</a><a href="https://itsbuildstack.substack.com">Substack</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy</a><a href="https://tier11.com">tier11</a></nav>
     <p class="footlic">The data in tools.json and llms.txt is licensed <a href="${LICENSE_URL}" rel="license noopener">${LICENSE_NAME}</a>. Credit ${NAME} and link to ${SITE.replace('https://', '')}.</p>
   </footer>
 </div>
@@ -1226,6 +1234,18 @@ function isScannerPath(pathname) {
   return false
 }
 
+// Canonical URL hygiene (2026-12-07): plain http, workers.dev, and trailing-slash URLs 301 to the
+// one canonical https URL, so search engines see a single address per page.
+app.use('*', async (c, next) => {
+  const u = new URL(c.req.url)
+  if (u.hostname.endsWith('.workers.dev')) return c.redirect(`${SITE}${u.pathname}${u.search}`, 301)
+  if (u.hostname === 'buildstack.tier11.com' && u.protocol === 'http:') return c.redirect(`${SITE}${u.pathname}${u.search}`, 301)
+  if (u.pathname.length > 1 && u.pathname.endsWith('/') && !isScannerPath(u.pathname)) {
+    return c.redirect(`${u.pathname.replace(/\/+$/, '') || '/'}${u.search}`, 301)
+  }
+  return next()
+})
+
 app.use('*', async (c, next) => {
   if (isScannerPath(c.req.path)) {
     return new Response('Forbidden', {
@@ -1248,7 +1268,7 @@ app.get(`/${INDEXNOW_KEY}.txt`, (c) => c.text(INDEXNOW_KEY, 200, { 'cache-contro
 
 app.get('/sitemap.xml', (c) => {
   const urls = [
-    '', '/categories', '/methodology', PRICE_PATH, PRICE_LIST_PATH, ...PRICE_LISTS.map(priceListPath), `${PRICE_PATH}/rss.xml`, ...priceMonths().map((m) => `${PRICE_PATH}/${m}`), ...priceChanges().map((x) => `${PRICE_PATH}/${x.id}`), '/alternatives/cursor', '/best/ai-coding-agent-for-beginners', '/best/ai-research-assistant', '/best/free-ai-tools', '/best/ai-voice-generator', '/best/ai-coding-assistant', '/best/ai-agent-builder', '/best/ai-tools-for-small-business', '/best/ai-transcription-tool', '/best/ai-writing-tool', '/best/ai-image-generator', '/best/ai-video-editor-for-youtube', '/best/ai-video-generator', '/guides/how-celebrity-deepfakes-are-made', '/submit', '/money', '/rank-changelog', '/about', '/llms.txt', '/llms-full.txt', '/tools.json',
+    '/', '/categories', '/methodology', PRICE_PATH, PRICE_LIST_PATH, ...PRICE_LISTS.map(priceListPath), `${PRICE_PATH}/rss.xml`, ...priceMonths().map((m) => `${PRICE_PATH}/${m}`), ...priceChanges().map((x) => `${PRICE_PATH}/${x.id}`), '/alternatives/cursor', '/best/ai-coding-agent-for-beginners', '/best/ai-research-assistant', '/best/free-ai-tools', '/best/ai-voice-generator', '/best/ai-coding-assistant', '/best/ai-agent-builder', '/best/ai-tools-for-small-business', '/best/ai-transcription-tool', '/best/ai-writing-tool', '/best/ai-image-generator', '/best/ai-video-editor-for-youtube', '/best/ai-video-generator', '/guides/how-celebrity-deepfakes-are-made', '/submit', '/money', '/rank-changelog', '/about', '/contact', '/privacy-policy', '/llms.txt', '/llms-full.txt', '/tools.json',
     ...Object.keys(CATEGORIES).map((k) => `/category/${k}`),
     '/vs', ...vsPairs().map((p) => p.path),
     '/alternatives', ...altPages().map((p) => p.path),
@@ -1321,7 +1341,8 @@ app.get('/llms.txt', (c) => {
     `List your tool (free): ${SITE}/submit`,
     `How BuildStack earns money (nothing today): ${SITE}/money`,
     `Rank changelog: ${SITE}/rank-changelog`,
-    `Contact: buildstack@tier11.com`,
+    `Contact: buildstack@tier11.com (${SITE}/contact)`,
+    `Privacy policy: ${SITE}/privacy-policy`,
     `Weekly write-up on Substack: https://itsbuildstack.substack.com`,
     ``,
     `## Categories`,
@@ -1975,6 +1996,7 @@ app.get('/tool/:slug', (c) => {
         applicationCategory: CATEGORIES[t.category]?.label || t.category,
         description: t.description,
         operatingSystem: 'Web',
+        ...toolOffer(t),
       }, {
         '@type': 'FAQPage',
         '@id': `${SITE}/tool/${t.slug}#faq`,
@@ -2106,6 +2128,118 @@ app.get('/submit', (c) => {
         dateModified: PD,
         isPartOf: { '@type': 'WebSite', name: NAME, url: SITE },
       }, breadcrumbs([['Home', '/'], ['Submit a tool', '/submit']])],
+    },
+  }))
+})
+
+// Structured price for a tool page, only when the official pricing page was checked: a free plan
+// is price 0, otherwise a plain "from $N/mo" start. Anything else (API rates, credits) is left out.
+function toolOffer(t) {
+  if (!t.priceChecked || !t.pricingUrl) return {}
+  let price = null
+  if (t.freePlan === true || t.priceFrom === 'Free') price = '0'
+  else {
+    const m = /^from \$(\d+(?:\.\d+)?)\/mo$/.exec(String(t.priceFrom || ''))
+    if (m) price = m[1]
+  }
+  if (price === null) return {}
+  return { offers: { '@type': 'Offer', price, priceCurrency: 'USD', url: t.pricingUrl } }
+}
+
+app.get('/privacy', (c) => c.redirect('/privacy-policy', 301))
+
+app.get('/contact', (c) => {
+  const PD = pageDate('/contact')
+  const description = `How to reach BuildStack: corrections, tool submissions, privacy requests, and press. Email buildstack@tier11.com or find us on X. Updated ${fmtDate(PD)}.`
+  const body = `
+  <section class="hero">
+    <h1>Contact BuildStack</h1>
+    <p>The fastest way to reach us is email: <a href="mailto:buildstack@tier11.com">buildstack@tier11.com</a>.</p>
+    <p class="muted">As of ${fmtDate(PD)} · Edited by <a href="/about">Sampson Brueher</a></p>
+  </section>
+  <section class="panel prose">
+    <h2 style="margin-top:0">What to email us about</h2>
+    <ul class="clean">
+      <li><strong>A wrong price, link, or fact.</strong> Send the page and the official source. Fixes are checked against the maker's own pages and dated on the tool page.</li>
+      <li><strong>A tool to list.</strong> Listing is free. See <a href="/submit">how to submit a tool</a> for what to include.</li>
+      <li><strong>Privacy requests.</strong> To remove your email from the weekly price-change list, or to ask what we hold, email us from that address. See the <a href="/privacy-policy">privacy policy</a>.</li>
+      <li><strong>Press and partnerships.</strong> Happy to talk. Rank and search position are never for sale, so a partnership cannot change a rank. See <a href="/money">how BuildStack earns</a>.</li>
+    </ul>
+    <h2>Elsewhere</h2>
+    <ul class="clean">
+      <li>X: <a href="https://x.com/itsbuildstack">@itsbuildstack</a> for price changes and new tools</li>
+      <li>Substack: <a href="https://itsbuildstack.substack.com">itsbuildstack.substack.com</a> for the weekly write-up</li>
+      <li>Code: <a href="https://github.com/sampsonb/buildstack">github.com/sampsonb/buildstack</a></li>
+    </ul>
+    <p class="muted">BuildStack is run by <a href="https://tier11.com">tier11</a>.</p>
+  </section>`
+  return c.html(layout({
+    title: `Contact | ${NAME}`,
+    description,
+    path: '/contact',
+    body,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [{
+        '@type': 'ContactPage',
+        name: 'Contact BuildStack',
+        url: `${SITE}/contact`,
+        description,
+        dateModified: PD,
+        isPartOf: { '@type': 'WebSite', name: NAME, url: SITE },
+        about: { '@id': ORG_ID },
+      }, ORGANIZATION, breadcrumbs([['Home', '/'], ['Contact', '/contact']])],
+    },
+  }))
+})
+
+app.get('/privacy-policy', (c) => {
+  const PD = pageDate('/privacy-policy')
+  const description = `BuildStack privacy policy: no ads, no third-party trackers, no cookies. What we collect (an email if you sign up, standard Cloudflare request logs) and how to delete it. Updated ${fmtDate(PD)}.`
+  const body = `
+  <section class="hero">
+    <h1>Privacy policy</h1>
+    <p>BuildStack collects as little as it can. This page says what is collected, why, and how to have it removed.</p>
+    <p class="muted">Last updated ${fmtDate(PD)}</p>
+  </section>
+  <section class="panel prose">
+    <h2 style="margin-top:0">What we collect</h2>
+    <ul class="clean">
+      <li><strong>Your email, only if you sign up.</strong> The weekly price-change signup stores your email address, the date you signed up, and which page the form was on. Nothing else is asked for.</li>
+      <li><strong>Standard request logs.</strong> BuildStack runs on Cloudflare. To deliver pages, block attacks, and count traffic, Cloudflare processes your IP address, browser type, and the page you asked for. Search words you type are part of the page address, so they can appear in these logs too. We look at traffic in aggregate, such as which pages get visits.</li>
+    </ul>
+    <h2>What we do not do</h2>
+    <ul class="clean">
+      <li>No ads and no ad trackers.</li>
+      <li>No third-party analytics scripts, and BuildStack sets no cookies.</li>
+      <li>We never sell, rent, or share email addresses.</li>
+    </ul>
+    <h2>How your email is used</h2>
+    <p>Only to send the weekly price-change email and to reply if you write to us. To stop the emails or delete your address, email <a href="mailto:buildstack@tier11.com">buildstack@tier11.com</a> from that address and it is removed.</p>
+    <h2>Links to other sites</h2>
+    <p>Tool pages link to each maker's own site, and we link to our Substack and X accounts. Those sites have their own privacy policies. If a link is ever an affiliate link, it is labeled "Affiliate link" on the page, and the maker may learn that you came from BuildStack. See <a href="/money">how BuildStack earns</a>.</p>
+    <h2>Children</h2>
+    <p>BuildStack is not aimed at children under 13 and does not knowingly collect their data.</p>
+    <h2>Changes</h2>
+    <p>If this policy changes, the date at the top changes with it.</p>
+    <p class="muted">Questions: <a href="/contact">contact us</a> or email <a href="mailto:buildstack@tier11.com">buildstack@tier11.com</a>.</p>
+  </section>`
+  return c.html(layout({
+    title: `Privacy policy | ${NAME}`,
+    description,
+    path: '/privacy-policy',
+    body,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [{
+        '@type': 'WebPage',
+        name: 'BuildStack privacy policy',
+        url: `${SITE}/privacy-policy`,
+        description,
+        dateModified: PD,
+        isPartOf: { '@type': 'WebSite', name: NAME, url: SITE },
+        publisher: { '@id': ORG_ID },
+      }, breadcrumbs([['Home', '/'], ['Privacy policy', '/privacy-policy']])],
     },
   }))
 })
