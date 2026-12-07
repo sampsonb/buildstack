@@ -524,6 +524,14 @@ function subscribePanel(source) {
   </section>`
 }
 
+// Guides (/best/* and /guides/*) end with the weekly price-change signup and RSS link, unless the
+// page body already has one. Source is guide-<slug>.
+function guideSignup(path, body) {
+  const m = /^\/(?:best|guides)\/([a-z0-9-]+)$/.exec(String(path || ''))
+  if (!m || String(body).includes('id="newsletter"')) return ''
+  return subscribePanel(`guide-${m[1]}`)
+}
+
 function maxDate(dates) {
   return dates.filter(Boolean).reduce((a, b) => (b > a ? b : a), '')
 }
@@ -1046,7 +1054,7 @@ ${extraCss || ''}</style>
     </div>
   </nav>
   <main id="main">
-  ${body}
+  ${body}${guideSignup(path, body)}
   </main>
   <footer class="footer">
     <nav class="footrow" aria-label="Footer"><a href="/about">About</a><a href="/methodology">How we rank</a><a href="/#guides">Guides</a><a href="/submit">List your tool</a><a href="/money">How we earn</a><a href="/about#chatbots">For chatbots</a><a href="https://itsbuildstack.substack.com">Substack</a><a href="mailto:buildstack@tier11.com">Contact</a><a href="https://tier11.com">tier11</a><a href="/sitemap.xml">Sitemap</a></nav>
