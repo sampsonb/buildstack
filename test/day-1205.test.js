@@ -20,7 +20,8 @@ test('homepage shows the three latest logged price changes, each linked to its p
   const links = [...sec.matchAll(/<li><a href="(\/price-changes\/[a-z0-9-]+)">/g)].map((m) => m[1])
   assert.equal(links.length, 3)
   assert.ok(links.includes('/price-changes/veed-2026-12-05') && links.includes('/price-changes/rytr-2026-12-05'))
-  assert.ok(links.includes('/price-changes/captions-2026-11-30'))
+  // 2026-12-08: Ideogram is now the newest logged change, so Captions (Nov 30) dropped off the home list.
+  assert.ok(links.includes('/price-changes/ideogram-2026-12-08'))
   assert.ok(sec.includes('href="/price-changes/rss.xml"'))
   for (const l of links) assert.equal((await get(l)).status, 200, l)
   assert.ok(!/[\u2013\u2014]/.test(html))
@@ -60,7 +61,7 @@ test('Dec 5 adds are placed honestly, checked only where the official page match
     assert.equal(status, 200, s)
     assert.ok(!/\u2014/.test(html), s)
   }
-  assert.equal(by['lets-enhance'].priceChecked, '2026-12-05')
+  assert.ok(by['lets-enhance'].priceChecked >= '2026-12-05')
   for (const s of ['nightcafe', 'qwen-image', 'sov-omni-1-mini']) assert.equal(by[s].priceChecked, null, s)
   assert.match(by['qwen-image'].pricingNote, /non-commercial/)
   assert.match(by.flux.pricingNote, /FLUX 3\.1 Image Fast from \$0\.015/)

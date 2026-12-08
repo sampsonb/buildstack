@@ -322,6 +322,7 @@ const SECTION_DATES = {
   '/best/ai-image-generator': '2026-11-21',
   '/best/ai-video-editor-for-youtube': '2026-11-25',
   '/best/ai-video-generator': '2026-11-25',
+  '/best/ai-ugc-video-generator': '2026-12-08',
   '/guides/how-celebrity-deepfakes-are-made': '2026-11-13',
   '/submit': '2026-11-21',
   '/money': '2026-11-21',
@@ -372,6 +373,13 @@ const PRICE_CHANGES = [
     newPrice: 'Personal at $19 a month is the cheapest paid plan (Lite removed)',
     note: 'We matched the old plans on the official pricing page on December 2, 2026, when it said "Choose Free, Lite, Personal, or Pro" and the free plan included 10,000 characters a month and 40+ writing use cases. On December 5 it said "Choose Free, Personal, or Pro": Lite was gone, and the free plan no longer lists characters or writing use cases. Personal ($19 a month) and Pro ($49 a month) did not change, and yearly billing still saves 20%. Rytr has not published an effective date.',
     source: 'https://rytr.me/pricing' },
+  { date: '2026-12-08', slug: 'ideogram', tool: 'Ideogram',
+    item: 'Plans billed yearly (new Max plan)',
+    oldPrice: 'Plus $15, Pro $42, and Team $20 per user a month billed yearly ($180, $504, and $240 a year)',
+    newPrice: 'Plus $16, Pro $48, and Team $24 per user a month billed yearly ($192, $576, and $288 a year); new Max plan at $99 a month billed yearly ($1,188) or $125 monthly',
+    note: 'We matched the old yearly prices on the official pricing page on December 3, 2026, and the Wayback Machine capture from December 6 at 5:02 AM CT shows the same prices. On December 8 the page listed the new yearly prices, a new Max plan, and a monthly credit allowance on each plan ($24 on Plus, $75 on Pro, $160 on Max, $36 per user on Team) that other models such as Seedance and Kling also draw from. Monthly billing did not change: Plus $20, Pro $60, and Team $30 per user. Ideogram has not published an effective date.',
+    source: 'https://ideogram.ai/pricing',
+    archived: 'https://web.archive.org/web/20261206110233/https://ideogram.ai/pricing' },
 ]
 const PRICE_RECHECK = {
   get date() { return maxDate(tools().filter((t) => t.pricingUrl).map((t) => t.priceChecked)) || UPDATED },
@@ -572,6 +580,7 @@ function guideData() {
     [IMAGE_PATH]: imageData,
     [VIDEO_PATH]: videoData,
     [VIDEOGEN_PATH]: videogenData,
+    [UGC_PATH]: ugcData,
   }
 }
 
@@ -634,6 +643,7 @@ const RELATED_SEARCHES = {
 const RELATED_GUIDES = [
   { words: ['transcribe', 'transcription', 'meeting', 'meetings', 'notetaker'], path: '/best/ai-transcription-tool', label: 'Best AI transcription tools' },
   { words: ['youtube', 'podcast', 'captions'], path: '/best/ai-video-editor-for-youtube', label: 'Best AI video editors for YouTube' },
+  { words: ['ugc'], path: '/best/ai-ugc-video-generator', label: 'Best AI UGC video generators' },
   { words: ['free', 'cheap', 'cheapest', 'budget', 'affordable', 'inexpensive'], path: '/best/free-ai-tools', label: 'Best free AI tools' },
   { words: ['beginner', 'beginners', 'mvp', 'nocode', 'no-code'], path: '/best/ai-coding-agent-for-beginners', label: 'Best AI coding agents for beginners' },
   { words: ['business', 'customer', 'customers', 'shop', 'store'], path: '/best/ai-tools-for-small-business', label: 'Best AI tools for small business' },
@@ -1273,7 +1283,7 @@ app.get(`/${INDEXNOW_KEY}.txt`, (c) => c.text(INDEXNOW_KEY, 200, { 'cache-contro
 
 app.get('/sitemap.xml', (c) => {
   const urls = [
-    '/', '/categories', '/methodology', PRICE_PATH, PRICE_LIST_PATH, ...PRICE_LISTS.map(priceListPath), `${PRICE_PATH}/rss.xml`, ...priceMonths().map((m) => `${PRICE_PATH}/${m}`), ...priceChanges().map((x) => `${PRICE_PATH}/${x.id}`), '/alternatives/cursor', '/best/ai-coding-agent-for-beginners', '/best/ai-research-assistant', '/best/free-ai-tools', '/best/ai-voice-generator', '/best/ai-coding-assistant', '/best/ai-agent-builder', '/best/ai-tools-for-small-business', '/best/ai-transcription-tool', '/best/ai-writing-tool', '/best/ai-image-generator', '/best/ai-video-editor-for-youtube', '/best/ai-video-generator', '/guides/how-celebrity-deepfakes-are-made', '/submit', '/money', '/rank-changelog', '/about', '/contact', '/privacy-policy', '/llms.txt', '/llms-full.txt', '/tools.json',
+    '/', '/categories', '/methodology', PRICE_PATH, PRICE_LIST_PATH, ...PRICE_LISTS.map(priceListPath), `${PRICE_PATH}/rss.xml`, ...priceMonths().map((m) => `${PRICE_PATH}/${m}`), ...priceChanges().map((x) => `${PRICE_PATH}/${x.id}`), '/alternatives/cursor', '/best/ai-coding-agent-for-beginners', '/best/ai-research-assistant', '/best/free-ai-tools', '/best/ai-voice-generator', '/best/ai-coding-assistant', '/best/ai-agent-builder', '/best/ai-tools-for-small-business', '/best/ai-transcription-tool', '/best/ai-writing-tool', '/best/ai-image-generator', '/best/ai-video-editor-for-youtube', '/best/ai-video-generator', '/best/ai-ugc-video-generator', '/guides/how-celebrity-deepfakes-are-made', '/submit', '/money', '/rank-changelog', '/about', '/contact', '/privacy-policy', '/llms.txt', '/llms-full.txt', '/tools.json',
     ...Object.keys(CATEGORIES).map((k) => `/category/${k}`),
     '/vs', ...vsPairs().map((p) => p.path),
     '/alternatives', ...altPages().map((p) => p.path),
@@ -1371,6 +1381,7 @@ app.get('/llms.txt', (c) => {
     `- Best AI image generators in 2026, plus the best Midjourney alternatives: ${SITE}/best/ai-image-generator`,
     `- Best AI video editors for YouTube in 2026: ${SITE}/best/ai-video-editor-for-youtube`,
     `- Best AI video generators in 2026, by what you want to make: ${SITE}/best/ai-video-generator`,
+    `- Best AI UGC video generators in 2026, AI actors and avatars for ads: ${SITE}/best/ai-ugc-video-generator`,
     `- How viral celebrity deepfakes get made, and how to spot one (not a how-to): ${SITE}/guides/how-celebrity-deepfakes-are-made`,
     ``,
     `## Head to head comparisons`,
@@ -1455,6 +1466,8 @@ app.get('/llms-full.txt', (c) => {
     ...videoData().byRank.map((p) => `  - ${p.t.name} (#${p.t.rank}): ${p.role}. Pricing: ${p.t.pricingNote}`),
     `- Best AI video generators in 2026, by what you want to make: ${SITE}/best/ai-video-generator`,
     ...videogenData().byRank.map((p) => `  - ${p.t.name} (#${p.t.rank}): ${p.role}. Pricing: ${p.t.pricingNote}`),
+    `- Best AI UGC video generators in 2026, AI actors and avatars for ads: ${SITE}/best/ai-ugc-video-generator`,
+    ...ugcData().byRank.map((p) => `  - ${p.t.name} (#${p.t.rank}): ${p.role}. Pricing: ${p.t.pricingNote}`),
     `- How viral celebrity deepfakes get made, and how to spot one (not a how-to): ${SITE}/guides/how-celebrity-deepfakes-are-made`,
     `  Published 2026-11-13. Editor: Sampson Brueher. High-level explainer on how viral celebrity fakes are usually assembled, how to spot one, and where BuildStack draws the line. Not a how-to, and face-swap apps are not listed.`,
   ]
@@ -1568,6 +1581,7 @@ app.get('/', (c) => {
       <a class="pill" href="/best/ai-image-generator">Best AI image generators</a>
       <a class="pill" href="/best/ai-video-editor-for-youtube">Best AI video editors for YouTube</a>
       <a class="pill" href="/best/ai-video-generator">Best AI video generators</a>
+      <a class="pill" href="/best/ai-ugc-video-generator">Best AI UGC video generators</a>
     </div>
   </section>
   <section class="section" id="faq">
@@ -1696,7 +1710,7 @@ app.get('/category/:slug', (c) => {
     ${slug === 'agents' ? '<p class="muted">Want to build an app with no coding? See the <a href="/best/ai-coding-agent-for-beginners">best AI coding agents for beginners</a>.</p>' : ''}
     ${slug === 'voice' ? '<p class="muted">Need a voiceover or a text to speech API? See the <a href="/best/ai-voice-generator">best AI voice generators and text to speech tools</a>.</p>' : ''}
     ${slug === 'voice' || slug === 'video' ? '<p class="muted">Need transcripts of meetings, interviews, or podcasts? See the <a href="/best/ai-transcription-tool">best AI transcription tools for creators and developers</a>.</p>' : ''}
-    ${slug === 'video' ? '<p class="muted">Want the full comparison? See the <a href="/best/ai-video-editor-for-youtube">best AI video editors for YouTube</a> or the <a href="/best/ai-video-generator">best AI video generators</a>.</p><p class="muted">Curious how viral celebrity clips get made? See <a href="/guides/how-celebrity-deepfakes-are-made">how celebrity deepfakes get made, and how to spot one</a>.</p>' : ''}
+    ${slug === 'video' ? '<p class="muted">Want the full comparison? See the <a href="/best/ai-video-editor-for-youtube">best AI video editors for YouTube</a> or the <a href="/best/ai-video-generator">best AI video generators</a>.</p><p class="muted">Making ads with AI actors? See the <a href="/best/ai-ugc-video-generator">best AI UGC video generators</a>.</p><p class="muted">Curious how viral celebrity clips get made? See <a href="/guides/how-celebrity-deepfakes-are-made">how celebrity deepfakes get made, and how to spot one</a>.</p>' : ''}
     ${slug === 'images' ? '<p class="muted">Want the full comparison? See the <a href="/best/ai-image-generator">best AI image generators, plus the best Midjourney alternatives</a>.</p>' : ''}
     ${slug === 'writing' ? '<p class="muted">Want the full comparison? See the <a href="/best/ai-writing-tool">best AI writing tools, and the best for blog posts</a>.</p>' : ''}
     ${slug === 'research' ? '<p class="muted">Comparing research tools? See the <a href="/best/ai-research-assistant">best AI research assistants, including tools to summarize papers</a>.</p>' : ''}
@@ -1969,7 +1983,7 @@ app.get('/tool/:slug', (c) => {
         <p>${esc(t.description)}</p>
         ${t.slug === 'cursor' ? '<p><strong>Compare.</strong> See the <a href="/alternatives/cursor">best Cursor alternatives, sorted by how you code</a>.</p>' : ''}
         ${altPageFor(t.slug) ? `<p><strong>Compare.</strong> See the <a href="/alternatives/${esc(t.slug)}">best ${esc(t.name)} alternatives, ranked</a>.</p>` : ''}
-        ${(() => { const g = []; if (t.slug !== 'cursor' && CURSOR_ALT_GROUPS.some((x) => x.slugs.includes(t.slug))) g.push('<a href="/alternatives/cursor">Best Cursor alternatives</a>'); if (BEGINNER_PICKS.some((x) => x.slug === t.slug) || BEGINNER_GROW.includes(t.slug) || BEGINNER_PUBLISH.includes(t.slug)) g.push('<a href="/best/ai-coding-agent-for-beginners">Best AI coding agents for beginners</a>'); if (RESEARCH_PICKS.some((x) => x.slug === t.slug)) g.push('<a href="/best/ai-research-assistant">Best AI research assistants</a>'); if (FREE_PICKS.some((x) => x.slug === t.slug)) g.push('<a href="/best/free-ai-tools">Best free AI tools</a>'); if (VOICE_PICKS.some((x) => x.slug === t.slug)) g.push('<a href="/best/ai-voice-generator">Best AI voice generators</a>'); if (t.category === 'coding') g.push('<a href="/best/ai-coding-assistant">Best AI coding assistants</a>'); if (t.category === 'agents') g.push('<a href="/best/ai-agent-builder">Best AI agent builders</a>'); if (SMB_STACK.some((x) => x.slug === t.slug) || SMB_SECTIONS.some((x) => x.items.some((it) => it.slug === t.slug))) g.push('<a href="/best/ai-tools-for-small-business">Best AI tools for small business</a>'); if (TRANS_PICKS.some((x) => x.slug === t.slug)) g.push('<a href="/best/ai-transcription-tool">Best AI transcription tools</a>'); if (WRITE_PICKS.some((x) => x.slug === t.slug) || WRITE_WORKFLOW.some((x) => x.slug === t.slug)) g.push('<a href="/best/ai-writing-tool">Best AI writing tools</a>'); if (IMAGE_PICKS.some((x) => x.slug === t.slug)) g.push('<a href="/best/ai-image-generator">Best AI image generators</a>'); if (VIDEO_PICKS.some((x) => x.slug === t.slug)) g.push('<a href="/best/ai-video-editor-for-youtube">Best AI video editors for YouTube</a>'); if (VIDEOGEN_PICKS.some((x) => x.slug === t.slug)) g.push('<a href="/best/ai-video-generator">Best AI video generators</a>'); return g.length ? `<p class="muted">Listed in: ${g.join(' · ')}</p>` : '' })()}
+        ${(() => { const g = []; if (t.slug !== 'cursor' && CURSOR_ALT_GROUPS.some((x) => x.slugs.includes(t.slug))) g.push('<a href="/alternatives/cursor">Best Cursor alternatives</a>'); if (BEGINNER_PICKS.some((x) => x.slug === t.slug) || BEGINNER_GROW.includes(t.slug) || BEGINNER_PUBLISH.includes(t.slug)) g.push('<a href="/best/ai-coding-agent-for-beginners">Best AI coding agents for beginners</a>'); if (RESEARCH_PICKS.some((x) => x.slug === t.slug)) g.push('<a href="/best/ai-research-assistant">Best AI research assistants</a>'); if (FREE_PICKS.some((x) => x.slug === t.slug)) g.push('<a href="/best/free-ai-tools">Best free AI tools</a>'); if (VOICE_PICKS.some((x) => x.slug === t.slug)) g.push('<a href="/best/ai-voice-generator">Best AI voice generators</a>'); if (t.category === 'coding') g.push('<a href="/best/ai-coding-assistant">Best AI coding assistants</a>'); if (t.category === 'agents') g.push('<a href="/best/ai-agent-builder">Best AI agent builders</a>'); if (SMB_STACK.some((x) => x.slug === t.slug) || SMB_SECTIONS.some((x) => x.items.some((it) => it.slug === t.slug))) g.push('<a href="/best/ai-tools-for-small-business">Best AI tools for small business</a>'); if (TRANS_PICKS.some((x) => x.slug === t.slug)) g.push('<a href="/best/ai-transcription-tool">Best AI transcription tools</a>'); if (WRITE_PICKS.some((x) => x.slug === t.slug) || WRITE_WORKFLOW.some((x) => x.slug === t.slug)) g.push('<a href="/best/ai-writing-tool">Best AI writing tools</a>'); if (IMAGE_PICKS.some((x) => x.slug === t.slug)) g.push('<a href="/best/ai-image-generator">Best AI image generators</a>'); if (VIDEO_PICKS.some((x) => x.slug === t.slug)) g.push('<a href="/best/ai-video-editor-for-youtube">Best AI video editors for YouTube</a>'); if (VIDEOGEN_PICKS.some((x) => x.slug === t.slug)) g.push('<a href="/best/ai-video-generator">Best AI video generators</a>'); if (UGC_PICKS.some((x) => x.slug === t.slug)) g.push('<a href="/best/ai-ugc-video-generator">Best AI UGC video generators</a>'); return g.length ? `<p class="muted">Listed in: ${g.join(' · ')}</p>` : '' })()}
     </section>
     ${PRICE_CHANGES.some((x) => x.slug === t.slug) ? `<p class="muted">Price changes: ${priceChanges().filter((x) => x.slug === t.slug).map((x) => `<a href="${priceChangePath(x)}">${esc(fmtDate(x.date))}: ${esc(x.item)}</a>`).join(' · ')}</p>` : ''}${vsPairsFor(t.slug).length ? `<p class="muted">Compare: ${vsPairsFor(t.slug).map((p) => `<a href="${p.path}">${esc(p.a.name)} vs ${esc(p.b.name)}</a>`).join(' · ')}</p>` : ''}
     ${related.length ? `<section class="tsec" id="alternatives">
@@ -5507,6 +5521,160 @@ app.get(VIDEOGEN_PATH, (c) => {
         '@type': 'FAQPage',
         mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
       }, breadcrumbs([['Home', '/'], ['Video', '/category/video'], ['AI video generators', VIDEOGEN_PATH]])],
+    },
+  }))
+})
+
+// AI UGC video tools: AI actors and avatars for creator-style ads (2026-12-08, Sampson OK 2026-12-07).
+// Sections, table, and list all follow the overall rank in tools.json; the affiliate flag is never read.
+const UGC_PICKS = [
+  { slug: 'higgsfield', id: 'higgsfield', heading: 'Many video models, plus a UGC Factory skill', role: 'Many video models plus a UGC skill',
+    why: 'It is the highest-ranked tool on this page. Higgsfield is a creator studio with many video and image models and dedicated studios for ads, and its UGC Factory skill turns a product idea into a creator-led product review video through the Higgsfield MCP in tools such as Claude.',
+    watch: 'The UGC Factory skill needs Higgsfield MCP setup rather than a one-click flow in the app, the free plan has no monthly credits, and credit cost varies a lot by model.' },
+  { slug: 'heygen', id: 'heygen', heading: 'Creator-style ad variants with avatars and translation', role: 'Creator-style ad variants and translation',
+    why: 'HeyGen has a UGC Ads product that turns a product and a hook into creator-style ad variants for TikTok, Reels, and Meta, on top of stock and custom avatars and translation into 175+ languages and dialects.',
+    watch: 'Free videos are watermarked and capped at 3 a month, and a custom avatar of a real person needs that person\'s consent.' },
+  { slug: 'synthesia', id: 'synthesia', heading: 'Presenter-style avatar videos for business', role: 'Presenter-style avatar videos',
+    why: 'Synthesia makes polished presenter videos with AI avatars and voices in 140+ languages, which suits explainer and product videos more than casual phone-style UGC.',
+    watch: 'Its avatars look like presenters, not customers filming on a phone, and free Basic videos carry a Synthesia watermark.' },
+  { slug: 'd-id', id: 'd-id', heading: 'Low-cost talking avatars from a photo', role: 'Talking avatars from a script or photo',
+    why: 'D-ID turns a script or a single photo into a presenter video, and its API lets you build avatar videos into your own product.',
+    watch: 'There is no lasting free plan, and the cheapest plan keeps a watermark and is for personal use.' },
+  { slug: 'arcads', id: 'arcads', heading: 'Built for UGC-style ads with AI actors', role: 'UGC-style ads with AI actors',
+    why: 'Arcads is built around AI actors for direct-response ads: write a script, pick an actor, and Arcads 1.0 makes a talking-actor video of up to 2 minutes, with product shots, actor replacement, and video translation in the same credit plan.',
+    watch: 'Prices are shown only in the app, and the free trial needs a card and turns into a paid plan after 72 hours unless you cancel.' },
+  { slug: 'creatify', id: 'creatify', heading: 'UGC-style ads from a product link, with a free plan', role: 'Product-link ads with a free plan',
+    why: 'Creatify turns a product link or a brief into video and image ads with 300+ AI actors and 200+ ad templates, and its free plan lets you test it before you pay.',
+    watch: 'Free exports are watermarked, and premium video models use credits quickly.' },
+  { slug: 'makeugc', id: 'makeugc', heading: 'UGC ads with product-in-hand shots', role: 'Product-in-hand UGC ads',
+    why: 'MakeUGC focuses on UGC-style ads: talking AI actors in 50+ languages, product-in-hand and motion control shots, an ad remake library, and batch mode for many variations.',
+    watch: 'There is no free plan, and the lowest price needs a year paid upfront.' },
+  { slug: 'invideo', id: 'invideo', heading: 'UGC ads from a chat with AI agents', role: 'UGC ads from a chat',
+    why: 'InVideo has a UGC Ads mode that makes creator-style ads for Meta, TikTok, and Instagram from a conversation with its AI agents, inside a full prompt-to-video editor.',
+    watch: 'No lasting free plan is listed on the pricing page, and the starting price needs yearly billing.' },
+  { slug: 'veed', id: 'veed', heading: 'AI UGC avatars inside a browser editor', role: 'AI UGC avatars plus an editor',
+    why: 'VEED has an AI UGC tool that makes UGC-style videos with realistic avatars from a prompt or a script, and you finish them in its browser editor with subtitles and brand kits.',
+    watch: 'AI generation uses credits that are capped by plan, and the listed prices are for yearly billing.' },
+  { slug: 'captions', id: 'captions', heading: 'AI actors and digital twins on your phone', role: 'AI actors and twins on mobile',
+    why: 'Captions lets you create digital twins or custom AI actors on its paid plans and edit talking-head clips on your phone, with styled captions for social ads.',
+    watch: 'The free plan has no AI credits, so AI actors need a paid plan, and the published prices are for the iOS app.' },
+]
+const UGC_PATH = '/best/ai-ugc-video-generator'
+const UGC_H1 = 'Best AI UGC Video Generators in 2026: AI Actors and Avatars for Ads'
+const FTC_TESTIMONIAL_RULE = 'https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465/section-465.2'
+
+function ugcData() {
+  const all = tools()
+  const find = (s) => all.find((t) => t.slug === s)
+  const picks = UGC_PICKS.map((p) => ({ ...p, t: find(p.slug) })).filter((p) => p.t)
+  const byRank = [...picks].sort((a, b) => a.t.rank - b.t.rank)
+  return { all, find, picks, byRank }
+}
+
+function ugcFaq(d) {
+  const { find, byRank } = d
+  const r = (s) => { const t = find(s); return t ? `${t.name} (#${t.rank})` : '' }
+  const free = byRank.filter((p) => p.t.freeTier).map((p) => `${p.t.name} (#${p.t.rank})`)
+  const paid = byRank.filter((p) => !p.t.freeTier).map((p) => `${p.t.name} (#${p.t.rank})`)
+  return [
+    { q: 'What is an AI UGC video?',
+      a: 'UGC means user-generated content: casual, creator-style clips such as a person talking to a phone camera about a product. An AI UGC video makes that kind of clip with an AI actor or avatar reading your script, so a brand can test many ad hooks without filming each one.' },
+    { q: 'What is the best AI UGC video generator?',
+      a: `By overall BuildStack rank, the top tools on this page are ${listNames(byRank.slice(0, 3).map((p) => `${p.t.name} (#${p.t.rank})`))}. If you only make UGC-style ads with AI actors, compare the specialists ${r('arcads')}, ${r('creatify')}, and ${r('makeugc')}. ${r('heygen')} also has a UGC Ads product and adds translation into 175+ languages and dialects.` },
+    { q: 'Is there a free AI UGC video generator?',
+      a: `${listNames(free)} list a free plan or free tier, with limits such as watermarks, a few videos a month, or no AI credits. ${listNames(paid)} have no lasting free plan; some offer a trial. Check each pricing line on this page before you rely on free output.` },
+    { q: 'Can I present an AI actor as a real customer?',
+      a: 'No. An AI actor reading a script is an ad, not a customer review. In the United States, the FTC rule on consumer reviews and testimonials (16 CFR 465.2) bans testimonials that misrepresent that the person exists or used the product. Do not present an AI actor as a real customer, and follow each ad platform\'s rules for labeling AI content. This is not legal advice.' },
+    { q: 'AI UGC tool or a video generator?',
+      a: `AI UGC tools are built around actors reading a script, with ad templates and batch variations. General video generators make new scenes from a prompt or an image. For b-roll and product scenes, see our guide to the best AI video generators; ${r('higgsfield')} and ${r('invideo')} cover both jobs.` },
+  ]
+}
+
+app.get(UGC_PATH, (c) => {
+  const PD = pageDate(UGC_PATH)
+  const d = ugcData()
+  const { find, byRank } = d
+  if (!byRank.length) return c.notFound()
+  const faq = ugcFaq(d)
+  const link = (t) => `<a href="/tool/${esc(t.slug)}">${esc(t.name)}</a>`
+  const rl = (s) => { const t = find(s); return t ? `${link(t)} (#${t.rank})` : '' }
+  const rt = (s) => { const t = find(s); return t ? `${t.name} (#${t.rank})` : '' }
+  const short = (f) => `By overall rank, ${f(byRank[0].slug)} leads this list, with a UGC Factory skill on top of many video models. For UGC-style ads with AI actors, compare the specialists ${f('arcads')}, ${f('creatify')}, and ${f('makeugc')} (only Creatify has a free plan); ${f('heygen')} makes creator-style ad variants and translates them`
+  const shortText = short(rt)
+  const shortHtml = short(rl)
+  const description = `Best AI UGC video generators in 2026: ${byRank.slice(0, 5).map((p) => `${p.t.name} (#${p.t.rank})`).join(', ')} and more, for creator-style ads with AI actors and avatars, with verified pricing. Updated ${fmtDate(PD)}.`
+  const title = `Best AI UGC Video Generators in 2026 | ${NAME}`
+  const body = `
+  <section class="hero">
+    <div class="meta"><span class="tag">Guide</span><span class="tag">Video</span></div>
+    <h1>${esc(UGC_H1)}</h1>
+    <p><strong>Short answer:</strong> ${shortHtml}.</p>
+    <p class="muted">Last updated: ${fmtDate(PD)} · Pricing from official pages · ${byRank.length} picks · <a href="/methodology">How we rank</a> · Edited by <a href="/about">Sampson Brueher</a></p>
+  </section>
+  ${glanceSection(byRank)}
+  <section class="section">
+    <h2>AI UGC video tools at a glance</h2>
+    <div class="panel" style="overflow-x:auto;padding:.5rem">
+      <table class="cmp">
+        <thead><tr><th>Tool</th><th>Rank</th><th>Our pick for</th><th>Free plan</th><th>Pricing</th></tr></thead>
+        <tbody>${byRank.map((p) => `<tr><td>${link(p.t)}</td><td>#${p.t.rank}</td><td>${esc(p.role)}</td><td>${p.t.freeTier ? 'Yes' : 'No'}</td><td>${esc(p.t.pricingNote)}</td></tr>`).join('')}</tbody>
+      </table>
+    </div>
+    <p class="muted" style="font-size:.88rem">${guidePriceText(byRank)} AI pricing changes often, so check the official site before you buy.</p>
+  </section>
+  ${byRank.map((p) => `<section class="section" id="${esc(p.id)}">
+    <h2>${esc(p.heading)}</h2>
+    <div class="panel prose">
+      <h3 style="margin-top:0;color:var(--text)">${link(p.t)} (#${p.t.rank} overall)</h3>
+      <p>${esc(p.t.tagline)}. ${esc(p.why)}</p>
+      <p><strong>Best for:</strong> ${esc(listNames(p.t.bestFor || []))}.</p>
+      <p><strong>Pricing:</strong> ${esc(p.t.pricingNote)}.</p>
+      <p class="muted" style="margin-bottom:0"><strong>Watch out:</strong> ${esc(p.watch)}</p>
+    </div>
+  </section>`).join('')}
+  <section class="section" id="honest-use">
+    <div class="panel prose">
+      <h2 style="margin-top:0">AI actors are not customers</h2>
+      <p>An AI actor reading your script is an ad, not a review. In the United States, the <a href="${FTC_TESTIMONIAL_RULE}" rel="noopener">FTC rule on fake reviews and testimonials (16 CFR 465.2)</a> bans testimonials that misrepresent that the person exists, used the product, or had the experience they describe. Use AI actors to test hooks and explain a product, do not present them as real customers, and follow each ad platform's rules for labeling AI content. This is not legal advice.</p>
+      <h2>UGC tools vs video generators</h2>
+      <p>UGC tools are built around actors reading a script, with ad templates and batch variations. General generators make new scenes from a prompt or an image. For b-roll and product scenes, see the <a href="/best/ai-video-generator">best AI video generators</a>; to cut and caption footage you filmed, see the <a href="/best/ai-video-editor-for-youtube">best AI video editors for YouTube</a>.</p>
+      <h2>How we chose</h2>
+      <p>This page covers tools ranked on ${esc(NAME)} that make creator-style ad videos with AI actors or avatars. Sections and the table follow the same editorial ranks used across the site; sponsor labels do not affect rank, and we do not score video quality, since results depend on your script and product. Prices come from each official pricing page. Browse the full <a href="/category/video">video category</a> or read the full <a href="/methodology">methodology</a>.</p>
+    </div>
+  </section>
+  <section class="section" id="faq">
+    <h2>FAQ</h2>
+    <div class="panel prose">
+      ${faq.map((f, i) => `<h3 style="color:var(--text);font-size:1.02rem;${i ? '' : 'margin-top:0'}">${esc(f.q)}</h3>
+      <p>${f.q === 'Can I present an AI actor as a real customer?' ? `No. An AI actor reading a script is an ad, not a customer review. In the United States, the <a href="${FTC_TESTIMONIAL_RULE}" rel="noopener">FTC rule on consumer reviews and testimonials (16 CFR 465.2)</a> bans testimonials that misrepresent that the person exists or used the product. Do not present an AI actor as a real customer, and follow each ad platform's rules for labeling AI content. This is not legal advice.` : esc(f.a)}</p>`).join('')}
+    </div>
+  </section>`
+  return c.html(layout({
+    title,
+    description,
+    path: UGC_PATH,
+    body,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [{
+        '@type': 'Article',
+        headline: UGC_H1,
+        description,
+        url: `${SITE}${UGC_PATH}`,
+        dateModified: PD,
+        author: { '@type': 'Person', '@id': EDITOR_ID, name: 'Sampson Brueher', jobTitle: 'editor', url: `${SITE}/about` },
+        publisher: { '@type': 'Organization', name: NAME, url: SITE },
+        abstract: `${shortText}.`,
+      }, {
+        '@type': 'ItemList',
+        name: 'Best AI UGC video generators on BuildStack',
+        itemListOrder: 'https://schema.org/ItemListOrderAscending',
+        numberOfItems: byRank.length,
+        itemListElement: byRank.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.t.name, url: `${SITE}/tool/${p.t.slug}` })),
+      }, {
+        '@type': 'FAQPage',
+        mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      }, breadcrumbs([['Home', '/'], ['Video', '/category/video'], ['AI UGC video generators', UGC_PATH]])],
     },
   }))
 })

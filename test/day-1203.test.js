@@ -32,7 +32,7 @@ test('Dec 3 adds are placed honestly, never read affiliate, and checked only whe
 test('Captions Max price change is in tools.json and logged with a permalink and official source', async () => {
   assert.equal(by.captions.priceFrom, 'from $29.99/mo')
   assert.ok(by.captions.pricingNote.includes('$29.99'))
-  assert.equal(by.captions.priceChecked, '2026-12-03')
+  assert.ok(by.captions.priceChecked >= '2026-12-03')
   const p = await get('/price-changes/captions-2026-11-30')
   assert.equal(p.status, 200)
   assert.ok(p.html.includes('$24.99 a month'))

@@ -35,7 +35,8 @@ test('Netlify: coding, after Junie (still rolling out), free plan, checked price
 })
 
 test('price corrections: Topaz Studio yearly and OpenBot for Business', () => {
-  assert.match(by['topaz-labs'].pricingNote, /\$69 a month or \$499 a year \(\$299 for the first year/)
+  // 2026-12-08: the limited-time sale ended; regular prices are back (Studio $79 a month or $499 a year).
+  assert.match(by['topaz-labs'].pricingNote, /Studio with every app is \$79 a month or \$499 a year/)
   assert.ok(!by['topaz-labs'].pricingNote.includes('$399'))
   assert.match(by.openbot.pricingNote, /up to \$29 per active user a month/)
 })

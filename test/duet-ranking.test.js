@@ -37,7 +37,8 @@ test('transcribe meetings leads with consumer notetakers, not a developer model'
   assert.ok(!slugs('transcribe meetings', 6).includes('nvidia-nemotron-transcribe'))
   const dev = rankTools(tools, 'open-weight transcription model')
   assert.ok(dev.length)
-  assert.equal(dev[0].slug, 'nvidia-nemotron-transcribe')
+  // 2026-12-08: Cohere Transcribe 2 (open weights, Apache 2.0) is also an open-weight transcription model.
+  assert.ok(['nvidia-nemotron-transcribe', 'cohere-transcribe-2'].includes(dev[0].slug), dev[0].slug)
 })
 
 test('ai browser leads with browser agents, not a photo upscaler', () => {
