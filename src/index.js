@@ -5143,8 +5143,8 @@ app.get(WRITE_PATH, (c) => {
 
 const IMAGE_PICKS = [
   { slug: 'nano-banana', id: 'best-photo-editing', heading: 'Best for editing photos by conversation', role: 'Best for photo edits and free everyday images',
-    why: 'Nano Banana is the highest-ranked image tool on BuildStack. Nano Banana 2 is free in the Gemini app, and the newer Nano Banana 2.1 (published October 6, 2026) improves text rendering, character consistency across turns, and mask-based edits. It is also cheap per image in the Gemini API, from $0.0336 for a 1K image.',
-    watch: 'Nano Banana 2.1 needs a paid Google AI plan in the Gemini app, the API has no free tier, and Google does not publish the free image limit.' },
+    why: 'Nano Banana is the highest-ranked image tool on BuildStack. The latest version, Nano Banana 3 (announced December 8, 2026), lets you pick out one object and edit it while the rest of the scene stays intact, makes transparent backgrounds, and keeps characters consistent over many turns. It is open to all Gemini app users 18 and older, with limits that vary by plan, and cheap per image in the Gemini API, from $0.0336 for a 1K image.',
+    watch: 'The Gemini API has no free tier for image models, Gemini app limits vary by plan, and Google does not publish the free image limit.' },
   { slug: 'chatgpt-images', id: 'best-in-chatgpt', heading: 'Best AI image generator inside ChatGPT', role: 'Best if you already use ChatGPT',
     why: 'ChatGPT Images is on every ChatGPT plan, including Free. Images 2.6 (November 4, 2026) generates faster and keeps characters, products, and brand details consistent across edit rounds, and it can make animated GIFs and transparent backgrounds. Developers pick GPT-Image-2.6 Flare for speed or Sunburst for detail.',
     watch: 'OpenAI does not publish the free image limit, and API prices are per token, so the cost of one image depends on its size and quality.' },
@@ -5197,7 +5197,7 @@ function imageFaq(d) {
     { q: 'What is the best AI image generator right now?',
       a: `It depends on the image. ${r('nano-banana')} is the highest-ranked image tool on ${NAME}, strong at photo edits and free in the Gemini app, and ${r('chatgpt-images')} is the easy pick if you already use ChatGPT. ${r('midjourney')} is the best for artistic, stylized images. Pick ${r('flux')} for photorealism or an API, ${r('ideogram')} when the image needs readable text, and ${r('krea-3')} when products or characters must stay consistent across images.` },
     { q: 'What is the best free Midjourney alternative?',
-      a: `Midjourney has no free plan. ${r('nano-banana')} (Nano Banana 2) is free in the Gemini app and ${r('chatgpt-images')} works on the free ChatGPT plan, with limits neither company publishes. ${r('krea-3')} has a free plan with a daily compute allowance, ${r('ideogram')} gives free accounts weekly credits, ${r('leonardo')} gives 150 fast tokens a day (free creations are public), and ${r('adobe-firefly')} allows limited daily generations for free. ${r('canva')} also has a free plan.` },
+      a: `Midjourney has no free plan. ${r('nano-banana')} (Nano Banana 3) is free in the Gemini app for anyone 18 and older and ${r('chatgpt-images')} works on the free ChatGPT plan, with limits neither company publishes. ${r('krea-3')} has a free plan with a daily compute allowance, ${r('ideogram')} gives free accounts weekly credits, ${r('leonardo')} gives 150 fast tokens a day (free creations are public), and ${r('adobe-firefly')} allows limited daily generations for free. ${r('canva')} also has a free plan.` },
     { q: 'Which AI image generator is best at text?',
       a: `${r('ideogram')} is the pick for readable text in images, such as posters, logos, and thumbnails. Always proofread the result before you publish it.` },
     { q: 'Which AI image generator can make transparent backgrounds?',
