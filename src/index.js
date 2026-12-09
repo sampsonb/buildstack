@@ -308,7 +308,7 @@ function editorReason(t) {
 const SECTION_DATES = {
   '/methodology': '2026-11-21',
   '/contact': '2026-12-07',
-  '/privacy-policy': '2026-12-07',
+  '/privacy-policy': '2026-12-08',
   '/alternatives/cursor': '2026-10-30',
   '/best/ai-coding-agent-for-beginners': '2026-11-21',
   '/best/ai-research-assistant': '2026-11-23',
@@ -701,6 +701,18 @@ function resultsBlock(q, results, free) {
   ${relatedSearches(q, shown[0] || results[0])}`
 }
 
+// Google Analytics 4 (property 568467744, stream BuildStack web, added 2026-12-08 with Sampson's OK).
+// One shared tag in layout(), so every HTML page gets it and text, JSON, XML routes never do.
+const GA_ID = 'G-W9GBFMHD9D'
+const GA_TAG = `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '${GA_ID}');
+</script>
+`
+
 function layout({ title, description, path, body, jsonLd, robots, shareImage, extraCss }) {
   const url = SITE + path
   const share = shareImage || {
@@ -726,7 +738,7 @@ function layout({ title, description, path, body, jsonLd, robots, shareImage, ex
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
+${GA_TAG}<meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}"/>
 ${robots ? `<meta name="robots" content="${esc(robots)}"/>
@@ -2214,7 +2226,7 @@ app.get('/contact', (c) => {
 
 app.get('/privacy-policy', (c) => {
   const PD = pageDate('/privacy-policy')
-  const description = `BuildStack privacy policy: no ads, no third-party trackers, no cookies. What we collect (an email if you sign up, standard Cloudflare request logs) and how to delete it. Updated ${fmtDate(PD)}.`
+  const description = `BuildStack privacy policy: no ads, Google Analytics to count visits, and no selling of data. What we collect (an email if you sign up, Cloudflare request logs, Google Analytics visit counts) and how to delete it. Updated ${fmtDate(PD)}.`
   const body = `
   <section class="hero">
     <h1>Privacy policy</h1>
@@ -2226,11 +2238,12 @@ app.get('/privacy-policy', (c) => {
     <ul class="clean">
       <li><strong>Your email, only if you sign up.</strong> The weekly price-change signup stores your email address, the date you signed up, and which page the form was on. Nothing else is asked for.</li>
       <li><strong>Standard request logs.</strong> BuildStack runs on Cloudflare. To deliver pages, block attacks, and count traffic, Cloudflare processes your IP address, browser type, and the page you asked for. Search words you type are part of the page address, so they can appear in these logs too. We look at traffic in aggregate, such as which pages get visits.</li>
+      <li><strong>Google Analytics.</strong> We use Google Analytics to count visits and see which pages are useful and how people found us, such as from a search engine or a link. It sets cookies in your browser to tell new visits from return visits, and Google receives your IP address, browser type, and the pages you view. We only look at totals, not at individual people. Google's use of this data is covered by <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a>, and you can learn how Google uses data from sites like ours at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses information from sites that use its services</a>. To opt out, block cookies for this site, use a content blocker, or install the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics opt-out browser add-on</a>.</li>
     </ul>
     <h2>What we do not do</h2>
     <ul class="clean">
-      <li>No ads and no ad trackers.</li>
-      <li>No third-party analytics scripts, and BuildStack sets no cookies.</li>
+      <li>No ads and no ad trackers. Google Analytics is the only third-party script, and it is used only to count visits.</li>
+      <li>BuildStack's own code sets no cookies. The only cookies come from Google Analytics.</li>
       <li>We never sell, rent, or share email addresses.</li>
     </ul>
     <h2>How your email is used</h2>

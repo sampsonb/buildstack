@@ -31,7 +31,7 @@ test('/contact and /privacy-policy render with canonical, schema, the real email
   assert.ok(contact.includes('https://x.com/itsbuildstack'))
   assert.ok(contact.includes('href="/submit"'))
   const privacy = (await get('/privacy-policy')).html
-  assert.ok(privacy.includes('sets no cookies'))
+  assert.ok(privacy.includes('Google Analytics'))
   assert.ok(privacy.includes('never sell'))
 })
 
