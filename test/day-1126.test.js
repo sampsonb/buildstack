@@ -46,7 +46,7 @@ test('free-plan price lists by category: checked tools only, one category, rank 
     const expected = tools.filter((t) => t.category === cat && t.priceChecked && t.pricingUrl && free(t)).sort((a, b) => a.rank - b.rank).map((t) => t.slug).slice(0, 15)
     assert.ok(rows.length >= 5, slug)
     assert.deepEqual(rows, expected, slug)
-    assert.match(html, /<title>AI [^<]+ with a free plan: prices checked/, slug)
+    assert.match(html, /<title>AI [^<]+ with a free plan, with checked prices \| BuildStack<\/title>/, slug)
     assert.ok(!/\u2014/.test(text(html)), slug)
     assert.ok(!/Featured/.test(text(html)), slug)
   }
@@ -65,7 +65,9 @@ test('hub, home, category pages, sitemap, and llms.txt link the new lists', asyn
   assert.ok(home.includes('href="/pricing/free-plan"'))
   assert.ok(!home.includes('href="/pricing/free-ai-coding-tools"'))
   const sm = (await get('/sitemap.xml')).html
-  for (const [, slug] of CAT_LISTS) assert.ok(sm.includes(`/pricing/${slug}</loc>`), slug)
+  // SEO recovery (2026-12-08): only the lists Google showed stay in the sitemap.
+  const KEEP = ['free-ai-writing-tools', 'free-ai-coding-tools', 'free-ai-video-tools']
+  for (const [, slug] of CAT_LISTS) assert.equal(sm.includes(`/pricing/${slug}</loc>`), KEEP.includes(slug), slug)
   const llms = (await get('/llms.txt')).html
   assert.ok(llms.includes('/pricing/free-ai-voice-tools'))
   const pc = (await get('/price-changes')).html

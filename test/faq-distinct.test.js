@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
+import { visibleFaq } from './visible-faq.js'
 
 // SEO item 4 (2026-11-17): tool FAQ answers must not repeat the page's Best for list or the
 // overview. Free-tier and head-to-head answers come only from tools.json fields.
@@ -8,8 +9,7 @@ const tools = JSON.parse(readFileSync(new URL('../src/tools.json', import.meta.u
 async function faqOf(slug) {
   const app = (await import('../src/index.js')).default
   const html = await (await app.request(`http://local/tool/${slug}`)).text()
-  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])
-  return ld['@graph'].find((n) => n['@type'] === 'FAQPage').mainEntity
+  return visibleFaq(html)
 }
 
 test('no tool FAQ repeats the Best for list or the description', async () => {

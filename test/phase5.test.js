@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
+import { visibleFaq } from './visible-faq.js'
 import { rankTools } from '../src/search.js'
 
 // Phase 5 redesign: results are ranked rows with a free-tier filter and related searches;
@@ -23,7 +24,7 @@ test('results: one h1, rows, count line, filter and clear links, canonical stays
   assert.ok(html.includes('<h1>Best fit for “write blog posts”</h1>'))
   assert.ok(html.includes('<div class="rows">'))
   assert.ok(html.includes(`${rankTools(tools, q).length} matching tools, ranked from ${tools.length}.`))
-  assert.ok(html.includes('<a href="/?q=write%20blog%20posts&amp;free=1">Free tier only</a>'))
+  assert.ok(html.includes('<a rel="nofollow" href="/?q=write%20blog%20posts&amp;free=1">Free tier only</a>'))
   assert.ok(html.includes('<a href="/">Clear search</a>'))
   assert.ok(html.includes('<meta name="robots" content="noindex, follow"/>'))
   assert.ok(html.includes('<link rel="canonical" href="https://buildstack.tier11.com/?q=write%20blog%20posts"/>'))
@@ -47,7 +48,8 @@ test('related searches: three per results page, never the current query, plus th
   for (const q of ['write blog posts', 'refactor code', 'transcribe a meeting', 'make a logo']) {
     const { html } = await get(`/?q=${encodeURIComponent(q)}`)
     const rel = html.slice(html.indexOf('id="related"'), html.indexOf('</section>', html.indexOf('id="related"')))
-    const links = [...rel.matchAll(/<a href="\/\?q=([^"]+)">/g)].map((m) => decodeURIComponent(m[1]))
+    const links = [...rel.matchAll(/<a rel="nofollow" href="\/\?q=([^"]+)">/g)].map((m) => decodeURIComponent(m[1]))
+    assert.equal((rel.match(/<a href="\/\?q=/g) || []).length, 0, q)
     assert.equal(links.length, 3, q)
     assert.equal(links.includes(q), false, q)
     const top = rankTools(tools, q)[0]
@@ -69,16 +71,14 @@ test('tool page: breadcrumb, placard, Strength and Watch-out up top, honest plac
   }
 })
 
-test('tool page: every FAQPage question in JSON-LD is still visible, the cost answer once, in the pricing section', async () => {
+// SEO recovery (2026-12-08): no FAQPage JSON-LD; each visible FAQ question appears once.
+test('tool page: no FAQPage schema, every visible FAQ question shown once', async () => {
   for (const t of tools) {
     const { html } = await get(`/tool/${t.slug}`)
-    const faq = ldOf(html)[0]['@graph'].find((n) => n['@type'] === 'FAQPage')
+    assert.equal(html.includes('FAQPage'), false, t.slug)
+    const faq = visibleFaq(html)
+    assert.ok(faq.length >= 2, t.slug)
     const visible = unesc(html.slice(html.indexOf('<body>')).replace(/<script[\s\S]*?<\/script>/g, ''))
-    for (const q of faq.mainEntity) assert.equal(visible.split(q.name).length - 1, 1, `${t.slug}: ${q.name}`)
-    const cost = faq.mainEntity.find((q) => q.name.startsWith('How much does '))
-    const strip = (x) => unesc(x.replace(/<[^>]+>/g, ''))
-    const sec = html.slice(html.indexOf('<section class="tsec" id="pricing">'), html.indexOf('</section>', html.indexOf('id="pricing"')))
-    assert.ok(strip(sec).includes(cost.acceptedAnswer.text), t.slug)
-    assert.equal(strip(html.slice(html.indexOf('<body>')).replace(/<script[\s\S]*?<\/script>/g, '')).split(cost.acceptedAnswer.text).length - 1, 1, t.slug)
+    for (const q of faq) assert.equal(visible.split(q.name).length - 1, 1, `${t.slug}: ${q.name}`)
   }
 })

@@ -45,7 +45,7 @@ test('vs pages with a smaller tool lead with a dated price table', async () => {
   const { status, html } = await get('/vs/otter-vs-fireflies')
   assert.equal(status, 200)
   const d = by.otter.priceChecked < by.fireflies.priceChecked ? by.otter.priceChecked : by.fireflies.priceChecked
-  assert.match(html, /<title>Otter\.ai vs Fireflies\.ai Pricing, Checked [A-Z][a-z]{2} \d{1,2}, 2026: Free Plans, Starting Prices/)
+  assert.match(html, /<title>Otter\.ai vs Fireflies\.ai Pricing: Free Plans, Starting Prices \| BuildStack<\/title>/)
   assert.ok(html.indexOf('id="prices"') > 0)
   assert.ok(html.indexOf('id="prices"') < html.indexOf('at a glance'))
   assert.ok(html.includes(by.otter.pricingUrl) && html.includes(by.fireflies.pricingUrl))
@@ -58,7 +58,7 @@ test('runway-vs-kling earns the dated title once Kling is checked (Nov 28)', asy
   const { html } = await get('/vs/runway-vs-kling')
   assert.ok(html.includes('id="prices"'))
   assert.ok(!html.includes('Not yet checked'))
-  assert.match(html, /<title>Runway vs Kling[^<]* Pricing, Checked Nov 2\d, 2026: Free Plans, Starting Prices/)
+  assert.match(html, /<title>Runway vs Kling[^<]* Pricing: Free Plans, Starting Prices \| BuildStack<\/title>/)
 })
 
 test('giant vs giant pages have no price table', async () => {

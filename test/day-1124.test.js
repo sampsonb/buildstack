@@ -12,19 +12,20 @@ async function get(path) {
 const title = (html) => decode(html.match(/<title>([^<]+)<\/title>/)[1])
 
 test('checked non-giant tool titles name the free plan answer and the starting price', async () => {
-  assert.equal(title((await get('/tool/wordtune')).html), 'Wordtune pricing: free plan, from $4.89/mo, checked Dec 6, 2026 | BuildStack')
-  assert.equal(title((await get('/tool/writesonic')).html), 'Writesonic pricing: no free plan, from $79/mo, checked Dec 7, 2026 | BuildStack')
-  assert.equal(title((await get('/tool/photoroom')).html), 'Photoroom pricing: free plan, from $7.50/mo, checked Dec 7, 2026 | BuildStack')
+  assert.equal(title((await get('/tool/wordtune')).html), 'Wordtune pricing: free plan, from $4.89/mo | BuildStack')
+  assert.equal(title((await get('/tool/writesonic')).html), 'Writesonic pricing: no free plan, from $79/mo | BuildStack')
+  assert.equal(title((await get('/tool/photoroom')).html), 'Photoroom pricing: free plan, from $7.50/mo | BuildStack')
 })
 
 test('unchecked or vague prices keep the generic title; giants keep name and tagline', async () => {
   const un = tools.find((t) => !t.priceChecked && !['chatgpt', 'claude'].includes(t.slug) && t.slug !== 'grok')
   const t1 = title((await get(`/tool/${un.slug}`)).html)
-  assert.ok(t1.includes('pricing: free plan, starting price, not yet checked'), t1)
+  assert.ok(t1.endsWith('pricing: free plan and starting price | BuildStack'), t1)
+  assert.ok(!t1.includes('not yet checked'), t1)
   const netlify = title((await get('/tool/netlify')).html)
-  assert.ok(netlify.startsWith('Netlify pricing: free plan, starts at $0, checked'), netlify)
+  assert.equal(netlify, 'Netlify pricing: free plan, starts at $0 | BuildStack')
   const writer = title((await get('/tool/writer')).html)
-  assert.ok(writer.startsWith('WRITER pricing: free plan, starting price,') || writer.includes('not yet checked'), writer)
+  assert.ok(writer.startsWith('WRITER pricing: ') && !/20\d\d/.test(writer), writer)
   assert.equal(title((await get('/tool/claude')).html), `Claude: ${by.claude.tagline} | BuildStack`)
 })
 

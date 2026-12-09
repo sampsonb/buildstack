@@ -36,7 +36,7 @@ test('UGC guide renders every pick in overall rank order, with the signup and RS
   const list = g.find((x) => x['@type'] === 'ItemList')
   assert.equal(list.numberOfItems, SLUGS.length)
   assert.equal(list.itemListElement[0].url, `https://buildstack.tier11.com/tool/${order[0]}`)
-  assert.ok(g.find((x) => x['@type'] === 'FAQPage'))
+  assert.ok(!g.find((x) => x['@type'] === 'FAQPage'))
 })
 
 test('UGC guide never reads the affiliate flag and is linked from sitemap, llms files, home, video category and tool pages', async () => {
@@ -44,7 +44,9 @@ test('UGC guide never reads the affiliate flag and is linked from sitemap, llms 
   const block = src.slice(src.indexOf('const UGC_PICKS = ['), src.indexOf('// The editor. One Person node'))
   assert.ok(block.length > 1000)
   assert.ok(!block.includes('affiliate'))
-  assert.ok((await get('/sitemap.xml')).html.includes(`<loc>https://buildstack.tier11.com${UGC}</loc>`))
+  // SEO recovery (2026-12-08): the UGC guide stays live and linked but is noindex and out of the sitemap.
+  assert.ok(!(await get('/sitemap.xml')).html.includes(`<loc>https://buildstack.tier11.com${UGC}</loc>`))
+  assert.ok((await get(UGC)).html.includes('<meta name="robots" content="noindex, follow"/>'))
   assert.ok((await get('/llms.txt')).html.includes(`https://buildstack.tier11.com${UGC}`))
   assert.ok((await get('/llms-full.txt')).html.includes(`https://buildstack.tier11.com${UGC}`))
   assert.ok((await get('/')).html.includes(`href="${UGC}"`))

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { visibleFaq } from './visible-faq.js'
 
 const PATH = '/guides/how-celebrity-deepfakes-are-made'
 const H1 = 'How viral celebrity deepfakes get made, and how to spot one'
@@ -24,7 +25,7 @@ test('deepfake explainer is published with metadata, FAQ, sources, and listings'
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])
   const types = (ld['@graph'] || []).map((n) => n['@type'])
   assert.equal(types.includes('Article'), true)
-  assert.equal(types.includes('FAQPage'), true)
+  assert.equal(types.includes('FAQPage'), false)
   const article = ld['@graph'].find((n) => n['@type'] === 'Article')
   assert.equal(article.headline, H1)
   assert.equal(article.description, DESC)
@@ -32,12 +33,10 @@ test('deepfake explainer is published with metadata, FAQ, sources, and listings'
   assert.equal(article.dateModified, '2026-11-13')
   assert.equal(article.author.name, 'Sampson Brueher')
   assert.equal(article.author.jobTitle, 'editor')
-  const faq = ld['@graph'].find((n) => n['@type'] === 'FAQPage')
-  assert.equal(faq.mainEntity.length, 3)
-  assert.equal(faq.mainEntity[0]['@type'], 'Question')
+  assert.equal(visibleFaq(html).length, 3)
 
   const map = await (await app.request('http://local/sitemap.xml')).text()
-  assert.match(map, /<loc>https:\/\/buildstack\.tier11\.com\/guides\/how-celebrity-deepfakes-are-made<\/loc><lastmod>2026-11-13<\/lastmod>/)
+  assert.match(map, /<loc>https:\/\/buildstack\.tier11\.com\/guides\/how-celebrity-deepfakes-are-made<\/loc><\/url>/)
 
   const llms = await (await app.request('http://local/llms.txt')).text()
   assert.match(llms, /https:\/\/buildstack\.tier11\.com\/guides\/how-celebrity-deepfakes-are-made/)

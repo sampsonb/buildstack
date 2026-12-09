@@ -25,7 +25,7 @@ test('home sample shelf is the live top 3 the results page shows, with price tag
     assert.ok(x.includes('<div class="shelfedge">'))
   })
   const n = res.match(/(\d+) matching tools, ranked from/)[1]
-  assert.ok(home.includes(`<a href="/?q=write%20blog%20posts">See all ${n}</a>`))
+  assert.ok(home.includes(`<a rel="nofollow" href="/?q=write%20blog%20posts">See all ${n}</a>`))
   assert.ok(home.indexOf('<ol class="shelf">') < home.indexOf('id="best-for"'))
 })
 

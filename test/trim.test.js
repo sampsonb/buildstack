@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
+import { visibleFaq } from './visible-faq.js'
 
 // Phase 3 redesign: the results page is the answer (no New, Top ranked, or Featured repeats),
 // the home page is shorter (compact lists, folded FAQ) with nothing lost, and tool pages drop
@@ -30,18 +31,17 @@ test('results page: the answer only, no New, Top ranked, or Featured repeats', a
   }
 })
 
-test('home: New lists every new tool newest first, first 6 open, rest behind Show all', async () => {
+test('home: New lists the six newest tools, newest first, with no Show all', async () => {
   const data = (JSON.parse((await get('/tools.json')).html).tools)
   const fresh = data.filter((t) => t.newRelease).sort((a, b) => (b.added > a.added ? 1 : b.added < a.added ? -1 : a.rank - b.rank))
   const { html } = await get('/')
   const start = html.indexOf('id="new"')
   const sec = html.slice(start, html.indexOf('</section>', start))
   const slugs = [...sec.matchAll(/<h3><a href="\/tool\/([^"]+)">/g)].map((m) => m[1])
-  assert.deepEqual(slugs, fresh.map((t) => t.slug))
-  const [open, rest] = sec.split('<details class="more">')
-  assert.equal((open.match(/<li>/g) || []).length, Math.min(6, fresh.length))
-  if (fresh.length > 6) assert.match(rest, new RegExp(`<summary>Show all ${fresh.length} new tools</summary>`))
-  for (const t of fresh) assert.ok(sec.includes(`Added ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(t.added.slice(5, 7)) - 1]} ${Number(t.added.slice(8))}, ${t.added.slice(0, 4)}`), t.slug)
+  assert.deepEqual(slugs, fresh.slice(0, 6).map((t) => t.slug))
+  assert.equal(sec.includes('<details class="more">'), false)
+  assert.equal(/Show all \d+ new/.test(html), false)
+  for (const t of fresh.slice(0, 6)) assert.ok(sec.includes(`Added ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(t.added.slice(5, 7)) - 1]} ${Number(t.added.slice(8))}, ${t.added.slice(0, 4)}`), t.slug)
 })
 
 test('home: no full cards, every guide and category still linked, top 12 linked in rank order', async () => {
@@ -58,10 +58,11 @@ test('home: no full cards, every guide and category still linked, top 12 linked 
   for (const t of byRank.slice(0, 12)) assert.ok(html.includes(`href="/tool/${t.slug}"`), t.slug)
 })
 
-test('home FAQ: folded, and every FAQPage question and answer is still in the HTML', async () => {
+test('home FAQ: folded, visible, and no FAQPage schema', async () => {
   const { html } = await get('/')
-  const faq = nodes(ldOf(html)).find((n) => n['@type'] === 'FAQPage')
-  assert.ok(faq && faq.mainEntity.length >= 4)
+  assert.equal(nodes(ldOf(html)).some((n) => n['@type'] === 'FAQPage'), false)
+  const faq = { mainEntity: visibleFaq(html) }
+  assert.ok(faq.mainEntity.length >= 4)
   const sec = html.slice(html.indexOf('id="faq"'), html.indexOf('</section>', html.indexOf('id="faq"')))
   const rows = [...sec.matchAll(/<details><summary><h3>([^<]*)<\/h3><\/summary>\s*<p>([^<]*)<\/p><\/details>/g)].map((m) => [unesc(m[1]), unesc(m[2])])
   assert.deepEqual(rows, faq.mainEntity.map((q) => [q.name, q.acceptedAnswer.text]))
@@ -74,8 +75,7 @@ test('tool pages: Price line gone, pricing note shown once (in the price box) an
     const visible = unesc(html.slice(html.indexOf('<body>')).replace(/<script[\s\S]*?<\/script>/g, ''))
     const note = t.pricingNote.replace(/[\s.]+$/, '')
     assert.equal(visible.split(note).length - 1, 1, `${t.slug}: pricing note visible once`)
-    const ldText = JSON.stringify(ldOf(html))
-    assert.ok(ldText.includes(JSON.stringify(t.pricingNote).slice(1, -1)), `${t.slug}: pricing note in JSON-LD`)
+    assert.equal(JSON.stringify(ldOf(html)).includes('FAQPage'), false, t.slug)
     assert.ok(html.includes('class="shelfedge big"'), t.slug)
   }
 })

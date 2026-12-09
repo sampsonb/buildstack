@@ -34,7 +34,7 @@ test('hub lists every alternatives page and each page lists same-category tools 
     const g = ld(page.html)['@graph']
     assert.equal(g[0]['@type'], 'Article', p)
     assert.equal(g[0].author['@id'], 'https://buildstack.tier11.com/about#sampson', p)
-    assert.ok(g.some((n) => n['@type'] === 'FAQPage'), p)
+    assert.ok(!g.some((n) => n['@type'] === 'FAQPage'), p)
     assert.ok(g.some((n) => n['@type'] === 'BreadcrumbList'), p)
     const list = g.find((n) => n['@type'] === 'ItemList').itemListElement.map((x) => x.url.split('/tool/')[1])
     const expected = tools.filter((x) => x.category === t.category && x.slug !== slug).sort((a, b) => a.rank - b.rank).slice(0, 10).map((x) => x.slug)

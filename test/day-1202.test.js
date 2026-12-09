@@ -77,5 +77,5 @@ test('Dec 2 tool pages render without em dashes and carry pricing-intent titles 
     assert.ok(!html.includes('\u2014'), s)
   }
   const rytr = (await get('/tool/rytr')).html
-  assert.match(rytr, /<title>[^<]*Rytr pricing: free plan, from \$19\/mo, checked Dec 5, 2026/)
+  assert.match(rytr, /<title>[^<]*Rytr pricing: free plan, from \$19\/mo \| BuildStack<\/title>/)
 })

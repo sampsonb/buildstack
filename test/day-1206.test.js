@@ -54,5 +54,5 @@ test('Dec 6 tool pages render without em dashes and checked adds carry pricing-i
     assert.ok(!/\u2014/.test(html), s)
   }
   const { html } = await get('/tool/liner')
-  assert.match(html, /<title>Liner pricing: free plan, from \$14\.99\/mo, checked Dec 6, 2026/)
+  assert.match(html, /<title>Liner pricing: free plan, from \$14\.99\/mo \| BuildStack<\/title>/)
 })

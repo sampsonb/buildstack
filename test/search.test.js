@@ -178,7 +178,7 @@ test('homepage top ranked section stays in editorial rank order', async () => {
   const end = html.indexOf('Browse all categories', start)
   const slugs = [...html.slice(start, end).matchAll(/href="\/tool\/([^"]+)"/g)].map((match) => match[1])
   assert.deepEqual(slugs, byRank.slice(0, 12).map((tool) => tool.slug))
-  assert.equal(html.includes('FAQPage'), true)
+  assert.equal(html.includes('FAQPage'), false)
 })
 
 // Every tool slug in the search results section, including results behind "Show all N".

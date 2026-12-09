@@ -20,7 +20,7 @@ test('each price change has a permalink, a monthly roll-up, and a link from the 
   const { status, html } = await get('/price-changes/deepseek-2026-11-18')
   assert.equal(status, 200)
   const title = decode(html.match(/<title>([^<]+)<\/title>/)[1])
-  assert.equal(title, 'DeepSeek price change: API: web search and web fetch calls the model makes during a request, Nov 18, 2026 | BuildStack')
+  assert.equal(title, 'DeepSeek price change: API: web search and web fetch calls the model makes during a request | BuildStack')
   assert.match(html, /<h1>DeepSeek price change: API: web search and web fetch calls the model makes during a request, Nov 18, 2026<\/h1>/)
   const text = visible(html)
   assert.ok(text.includes('$0.75 per 1,000 searches and $0.75 per 1,000 fetches'))
@@ -64,9 +64,11 @@ test('RSS feed lists each change, has autodiscovery, and /feed.xml redirects to 
   assert.ok(home.includes('href="/price-changes/rss.xml"'))
   assert.ok(home.includes('Weekly AI price changes'))
   const sm = (await get('/sitemap.xml')).html
-  for (const p of ['/price-changes', '/price-changes/rss.xml', '/price-changes/2026-11', '/price-changes/deepseek-2026-11-18']) {
+  for (const p of ['/price-changes', '/price-changes/deepseek-2026-11-18']) {
     assert.ok(sm.includes(`<loc>https://buildstack.tier11.com${p}</loc>`), p)
   }
+  // SEO recovery (2026-12-08): feeds and thin monthly roll-ups are not in the sitemap.
+  for (const p of ['/price-changes/rss.xml', '/price-changes/2026-11']) assert.ok(!sm.includes(`<loc>https://buildstack.tier11.com${p}</loc>`), p)
   assert.ok((await get('/llms.txt')).html.includes('https://buildstack.tier11.com/price-changes/rss.xml'))
 })
 
@@ -86,8 +88,7 @@ test('non-giant tool pages use a pricing-intent title and a two-line answer; gia
   for (const t of samples) {
     const { html } = await get(`/tool/${t.slug}`)
     const title = decode(html.match(/<title>([^<]+)<\/title>/)[1])
-    const checked = t.priceChecked ? `checked ${fmt(t.priceChecked)}` : 'not yet checked'
-    assert.match(title, new RegExp(`^${t.name.replace(/[.()$+]/g, '\\$&')} pricing: (free plan|no free plan), (starting price|starts at \\$0|pay as you go|${String(t.priceFrom).replace(/[.()$+/]/g, '\\$&')}), ${checked} \\| BuildStack$`), t.slug)
+    assert.match(title, new RegExp(`^${t.name.replace(/[.()$+]/g, '\\$&')} pricing: ((free plan|no free plan), (starts at \\$0|pay as you go|${String(t.priceFrom).replace(/[.()$+/]/g, '\\$&')})|free plan and starting price) \\| BuildStack$`), t.slug)
     assert.match(html, new RegExp(`<h1>${t.name.replace(/[()]/g, '\\$&')}</h1>`))
     assert.ok(html.includes('class="price-lead"'), t.slug)
     assert.ok(html.includes('Free plan:'), t.slug)

@@ -115,10 +115,8 @@ test('visible FAQ labels the overall ranks it cites; JSON-LD answers unchanged',
   const { html } = await get('/tool/claude')
   const faq = between(html, '<section class="tsec" id="faq">', '</section>')
   assert.match(faq, /\(#\d+ overall\)/)
-  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])
-  const alt = ld['@graph'].find((n) => n['@type'] === 'FAQPage').mainEntity.find((q) => q.name.startsWith('What are the best alternatives'))
-  assert.match(alt.acceptedAnswer.text, /\(#\d+\)/)
-  assert.equal(/overall\)/.test(alt.acceptedAnswer.text), false)
+  // SEO recovery (2026-12-08): FAQPage JSON-LD is gone; the visible FAQ is the only copy.
+  assert.equal(html.includes('FAQPage'), false)
 })
 
 test('tool page CSS ships only on tool pages, with design tokens and 44px mobile targets', async () => {

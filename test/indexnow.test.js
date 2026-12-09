@@ -17,9 +17,11 @@ test('IndexNow key is a valid key and its file is served as plain text from the 
 test('IndexNow payload uses the sitemap, our host only, and the key location', async () => {
   const xml = await (await app.request('http://local/sitemap.xml')).text()
   const entries = sitemapEntries(xml)
-  assert.ok(entries.length > 200)
+  assert.ok(entries.length > 60)
   assert.equal(entries.length, (xml.match(/<url>/g) || []).length)
-  assert.ok(entries.every((e) => /^\d{4}-\d{2}-\d{2}$/.test(e.lastmod)))
+  // SEO recovery (2026-12-08): lastmod only where it is the page's own change (tool pages, price log).
+  assert.ok(entries.filter((e) => e.loc.includes('/tool/')).every((e) => /^\d{4}-\d{2}-\d{2}$/.test(e.lastmod)))
+  assert.ok(entries.filter((e) => e.loc.includes('/best/')).every((e) => e.lastmod === ''))
   const p = buildPayload([...entries, { loc: 'https://evil.example/x', lastmod: '2026-11-21' }, entries[0]])
   assert.equal(p.host, INDEXNOW_HOST)
   assert.equal(p.key, INDEXNOW_KEY)
@@ -38,8 +40,8 @@ test('IndexNow --since sends only pages whose lastmod is on or after the date', 
   assert.deepEqual(buildPayload(entries, { since: '2026-11-21' }).urlList, [`https://${INDEXNOW_HOST}/b`])
   const xml = await (await app.request('http://local/sitemap.xml')).text()
   const today = buildPayload(sitemapEntries(xml), { since: '2026-11-21' }).urlList
-  for (const s of ['semantic-scholar', 'scite', 'undermind', 'genie-4', 'inkling-2-mini', 'chatbase', 'tidio', 'zendesk-ai', 'voiceflow', 'retell-ai', 'bland-ai', 'dia', 'opera-neon', 'acrobat-ai-assistant', 'chatpdf', 'google-translate', 'adobe-express']) assert.ok(today.includes(`https://${INDEXNOW_HOST}/tool/${s}`), s)
-  assert.ok(today.includes(`https://${INDEXNOW_HOST}/best/ai-research-assistant`))
+  for (const s of ['chatbase', 'tidio', 'zendesk-ai', 'dia', 'acrobat-ai-assistant', 'google-translate', 'adobe-express']) assert.ok(today.includes(`https://${INDEXNOW_HOST}/tool/${s}`), s)
+  assert.ok(!today.includes(`https://${INDEXNOW_HOST}/best/ai-research-assistant`))
 })
 
 test('IndexNow script is a dry run unless --send is passed', () => {

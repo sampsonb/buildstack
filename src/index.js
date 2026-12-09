@@ -467,8 +467,7 @@ function titlePrice(t) {
 }
 function toolPageTitle(t) {
   if (isGiant(t)) return `${t.name}: ${t.tagline} | ${NAME}`
-  const checked = t.priceChecked ? `checked ${fmtDate(t.priceChecked)}` : 'not yet checked'
-  return `${t.name} pricing: ${titlePrice(t) || 'free plan, starting price'}, ${checked} | ${NAME}`
+  return `${t.name} pricing: ${titlePrice(t) || 'free plan and starting price'} | ${NAME}`
 }
 function priceLead(t) {
   if (isGiant(t)) return ''
@@ -713,8 +712,41 @@ const GA_TAG = `<script async src="https://www.googletagmanager.com/gtag/js?id=$
 </script>
 `
 
-function layout({ title, description, path, body, jsonLd, robots, shareImage, extraCss }) {
+// SEO recovery (2026-12-08, Fable plan, Sampson OK): a page is indexable only if it has something
+// hand-written that is not in tools.json. Everything else stays live and linked, but gets
+// noindex, follow and leaves the sitemap. A tool page returns to the index as soon as its listing
+// gets a rankReason, and a monthly price roll-up once that month has 8 or more entries.
+// Search Console exception (90 days to Dec 8, 2026): pages Google already showed stay indexable,
+// so a tool page with 5+ impressions stays in even without a rank reason.
+const INDEX_TOOLS_GSC = new Set(['deepgram', 'inkling-2-small', 'zendesk-ai', 'openai-codex', 'dia', 'copilot-studio', 'kling', 'zed', 'genspark', 'chatbase', 'qwen-code', 'lumo-desktop', 'openbot', 'bolt', 'mistral-vibe', 'junie', 'perplexity-comet', 'canva', 'consensus', 'tidio', 'jenni', 'kudonovel', 'vapi', 'adobe-express', 'github-agentic-workflows', 'opencode-browse', 'acrobat-ai-assistant', 'deepl-translator', 'google-translate', 'nano-banana', 'relevance-ai', 'replit-agent', 'topaz-labs', 'constant-contact-catalyst', 'kiro', 'momentic-mo', 'runway'])
+const INDEX_VS = new Set(['/vs/otter-vs-fireflies', '/vs/lovable-vs-bolt', '/vs/cursor-vs-windsurf', '/vs/runway-vs-kling', '/vs/midjourney-vs-ideogram'])
+const INDEX_PRICE_LISTS = new Set(['/pricing/free-ai-writing-tools', '/pricing/free-ai-coding-tools', '/pricing/free-ai-video-tools'])
+const INDEX_CATEGORIES = new Set(['/category/agents', '/category/writing'])
+const NOINDEX_GUIDES = new Set(['/best/ai-coding-agent-for-beginners', '/best/ai-ugc-video-generator'])
+const NOINDEX_PAGES = new Set(['/rank-changelog'])
+const PRICE_MONTH_INDEX_MIN = 8
+function isNoindexPath(path) {
+  const p = String(path || '')
+  if (p.startsWith('/tool/')) { const t = bySlug(p.slice(6)); return !(t && (t.rankReason || INDEX_TOOLS_GSC.has(t.slug))) }
+  if (p.startsWith('/category/')) return !INDEX_CATEGORIES.has(p)
+  if (p.startsWith('/vs/')) return !INDEX_VS.has(p)
+  if (p.startsWith('/pricing/')) return !INDEX_PRICE_LISTS.has(p)
+  const m = p.match(/^\/price-changes\/(\d{4}-\d{2})$/)
+  if (m) return priceChanges().filter((x) => x.date.startsWith(m[1])).length < PRICE_MONTH_INDEX_MIN
+  return NOINDEX_GUIDES.has(p) || NOINDEX_PAGES.has(p)
+}
+// FAQ rich results earn nothing and the questions repeat across pages, so no FAQPage schema is
+// published (the visible FAQ stays on the page).
+function dropFaqSchema(ld) {
+  if (Array.isArray(ld)) return ld.filter((n) => !(n && n['@type'] === 'FAQPage')).map(dropFaqSchema)
+  if (ld && Array.isArray(ld['@graph'])) return { ...ld, '@graph': ld['@graph'].filter((n) => !(n && n['@type'] === 'FAQPage')) }
+  return ld
+}
+
+function layout({ title, description, path, body, jsonLd, robots: robotsIn, shareImage, extraCss }) {
   const url = SITE + path
+  const robots = robotsIn || (isNoindexPath(path) ? 'noindex, follow' : undefined)
+  body = String(body).replace(/<a (?![^>]*\brel=)([^>]*?)href="\/\?q=/g, '<a rel="nofollow" $1href="/?q=')
   const share = shareImage || {
     url: `${SITE}/og.png`,
     type: 'image/png',
@@ -722,7 +754,7 @@ function layout({ title, description, path, body, jsonLd, robots, shareImage, ex
     height: 630,
     alt: 'BuildStack. Ranked AI tools. Search by use case.',
   }
-  const ld = jsonLd || {
+  const ld = dropFaqSchema(jsonLd) || {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: NAME,
@@ -1091,7 +1123,7 @@ ${extraCss || ''}</style>
   ${body}${guideSignup(path, body)}
   </main>
   <footer class="footer">
-    <nav class="footrow" aria-label="Footer"><a href="/about">About</a><a href="/methodology">How we rank</a><a href="/#guides">Guides</a><a href="/submit">List your tool</a><a href="/money">How we earn</a><a href="/about#chatbots">For chatbots</a><a href="https://itsbuildstack.substack.com">Substack</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy</a><a href="https://tier11.com">tier11</a></nav>
+    <nav class="footrow" aria-label="Footer"><a href="/about">About</a><a href="/methodology">How we rank</a><a href="/#guides">Guides</a><a href="/submit">List your tool</a><a href="/money">How we earn</a><a href="/about#chatbots">For chatbots</a><a href="https://itsbuildstack.substack.com">Substack</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy</a></nav>
     <p class="footlisted">Listed on <a href="https://twelve.tools"><img src="https://twelve.tools/badge0-light.svg" alt="Twelve Tools" width="119" height="32" loading="lazy" decoding="async"></a><a href="https://tinylaunch.com"><img src="https://www.tinylaunch.com/tinylaunch_badge_launching_soon.svg" alt="TinyLaunch" width="105" height="32" loading="lazy" decoding="async"></a><a class="txt" href="https://fazier.com">Fazier</a></p>
     <p class="footlic">The data in tools.json and llms.txt is licensed <a href="${LICENSE_URL}" rel="license noopener">${LICENSE_NAME}</a>. Credit ${NAME} and link to ${SITE.replace('https://', '')}.</p>
   </footer>
@@ -1283,6 +1315,12 @@ app.use('*', async (c, next) => {
   return next()
 })
 
+const NOINDEX_FILES = new Set(['/llms.txt', '/llms-full.txt', '/tools.json'])
+app.use('*', async (c, next) => {
+  await next()
+  if (NOINDEX_FILES.has(c.req.path)) c.res.headers.set('X-Robots-Tag', 'noindex')
+})
+
 app.get('/robots.txt', (c) => c.text(`User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
@@ -1295,15 +1333,18 @@ app.get(`/${INDEXNOW_KEY}.txt`, (c) => c.text(INDEXNOW_KEY, 200, { 'cache-contro
 
 app.get('/sitemap.xml', (c) => {
   const urls = [
-    '/', '/categories', '/methodology', PRICE_PATH, PRICE_LIST_PATH, ...PRICE_LISTS.map(priceListPath), `${PRICE_PATH}/rss.xml`, ...priceMonths().map((m) => `${PRICE_PATH}/${m}`), ...priceChanges().map((x) => `${PRICE_PATH}/${x.id}`), '/alternatives/cursor', '/best/ai-coding-agent-for-beginners', '/best/ai-research-assistant', '/best/free-ai-tools', '/best/ai-voice-generator', '/best/ai-coding-assistant', '/best/ai-agent-builder', '/best/ai-tools-for-small-business', '/best/ai-transcription-tool', '/best/ai-writing-tool', '/best/ai-image-generator', '/best/ai-video-editor-for-youtube', '/best/ai-video-generator', '/best/ai-ugc-video-generator', '/guides/how-celebrity-deepfakes-are-made', '/submit', '/money', '/rank-changelog', '/about', '/contact', '/privacy-policy', '/llms.txt', '/llms-full.txt', '/tools.json',
+    '/', '/categories', '/methodology', PRICE_PATH, PRICE_LIST_PATH, ...PRICE_LISTS.map(priceListPath), ...priceMonths().map((m) => `${PRICE_PATH}/${m}`), ...priceChanges().map((x) => `${PRICE_PATH}/${x.id}`), '/alternatives/cursor', '/best/ai-coding-agent-for-beginners', '/best/ai-research-assistant', '/best/free-ai-tools', '/best/ai-voice-generator', '/best/ai-coding-assistant', '/best/ai-agent-builder', '/best/ai-tools-for-small-business', '/best/ai-transcription-tool', '/best/ai-writing-tool', '/best/ai-image-generator', '/best/ai-video-editor-for-youtube', '/best/ai-video-generator', '/best/ai-ugc-video-generator', '/guides/how-celebrity-deepfakes-are-made', '/submit', '/money', '/rank-changelog', '/about', '/contact', '/privacy-policy',
     ...Object.keys(CATEGORIES).map((k) => `/category/${k}`),
     '/vs', ...vsPairs().map((p) => p.path),
     '/alternatives', ...altPages().map((p) => p.path),
     ...tools().map((t) => `/tool/${t.slug}`),
-  ]
+  ].filter((u) => !isNoindexPath(u))
+  // lastmod only where the date is that page's own change: tool pages (listing or price check),
+  // price-change permalinks, and the price log. Hubs, guides, and lists get no lastmod.
+  const ownDate = (u) => u.startsWith('/tool/') || u === PRICE_PATH || (u.startsWith(`${PRICE_PATH}/`) && !/^\/price-changes\/\d{4}-\d{2}$/.test(u))
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${pageDate(u)}</lastmod></url>`).join('\n')}
+${urls.map((u) => `  <url><loc>${SITE}${u}</loc>${ownDate(u) ? `<lastmod>${pageDate(u)}</lastmod>` : ''}</url>`).join('\n')}
 </urlset>`
   return c.body(xml, 200, { 'content-type': 'application/xml; charset=utf-8' })
 })
@@ -1627,8 +1668,7 @@ app.get('/', (c) => {
   <section class="section" id="new">
     <h2>New on BuildStack</h2>
     <p class="muted" style="margin:-.4rem 0 .9rem;font-size:.88rem">Tools added in the last ${NEW_DAYS} days, newest first.</p>
-    ${news.length ? `<ul class="mini">${news.slice(0, HOME_NEW_TOP).map((t) => miniRow(t)).join('')}</ul>${news.length > HOME_NEW_TOP ? `
-    <details class="more"><summary>Show all ${news.length} new tools</summary><ul class="mini">${news.slice(HOME_NEW_TOP).map((t) => miniRow(t)).join('')}</ul></details>` : ''}` : '<p class="muted">Nothing new in the last two weeks.</p>'}
+    ${news.length ? `<ul class="mini">${news.slice(0, HOME_NEW_TOP).map((t) => miniRow(t)).join('')}</ul>` : '<p class="muted">Nothing new in the last two weeks.</p>'}
   </section>
   <section class="section">
     <h2>Top ranked</h2>
@@ -2126,6 +2166,7 @@ function rankChangelog() {
 }
 
 app.get('/get-featured', (c) => c.redirect('/submit', 301))
+app.get('/best', (c) => c.redirect('/#guides', 301))
 
 app.get('/submit', (c) => {
   const PD = pageDate('/submit')
@@ -2202,7 +2243,7 @@ app.get('/contact', (c) => {
       <li>Substack: <a href="https://itsbuildstack.substack.com">itsbuildstack.substack.com</a> for the weekly write-up</li>
       <li>Code: <a href="https://github.com/sampsonb/buildstack">github.com/sampsonb/buildstack</a></li>
     </ul>
-    <p class="muted">BuildStack is run by <a href="https://tier11.com">tier11</a>.</p>
+    <p class="muted">BuildStack is run by tier11.</p>
   </section>`
   return c.html(layout({
     title: `Contact | ${NAME}`,
@@ -2440,7 +2481,7 @@ app.get('/methodology', (c) => {
     <p>The decision block is for browsing only. It does not change a tool's rank. Search scoring does not read the strength or watch-out fields, and it does not read the affiliate flag. It does read the type, status, and search keywords fields, and price words sort by the free plan, bring-your-own-model, free-tier, and starting price fields, as described above.</p>
 
     <h2>Dates on this site</h2>
-    <p>Each tool page shows when its listing last changed, meaning its name, link, category, tagline, description, best-for tags, or pricing note. A tool moving down one place because another tool was added above it does not count as a change. A guide shows the later of its own last edit and the newest listing change among the tools it covers. The sitemap uses the same dates, so a page is only marked as changed when its content changed. The site-wide date in /tools.json and /llms.txt is the last day any listing changed.</p>
+    <p>Each tool page shows when its listing last changed, meaning its name, link, category, tagline, description, best-for tags, or pricing note. A tool moving down one place because another tool was added above it does not count as a change. A guide shows the later of its own last edit and the newest listing change among the tools it covers. The sitemap gives a date only for tool pages and the price-change log, where the date is that page's own last change, and lists only pages we want in search. The site-wide date in /tools.json and /llms.txt is the last day any listing changed.</p>
 
     <h2>Prices and pricing links</h2>
     <p>Pricing notes are short summaries in our own words. Where we have confirmed that the tool maker's own pricing page loads, the tool page, its FAQ, and its list card link to that page. When the prices in our note matched that page on the day we looked, the link carries a price checked date. A link without a date means the page is official but we have not yet matched every price on it. Right now ${coverageText()}, so ${pc.total - pc.checked} tools have no price checked date, and we do not claim they do. ${all.filter((t) => t.pricingUrl).length} tools have an official pricing link. A tool page's date in the sitemap is the later of its last listing change and its last price check.</p>
@@ -2771,7 +2812,7 @@ app.get(`${PRICE_PATH}/:id`, (c) => {
   const x = priceChanges().find((e) => e.id === id)
   if (!x) return c.notFound()
   const PD = pageDate(priceChangePath(x))
-  const title = `${priceChangeTitle(x)} | ${NAME}`
+  const title = `${x.tool} price change: ${x.item} | ${NAME}`
   const description = `${x.tool} changed its price on ${fmtDate(x.date)}: ${x.item}. Old price: ${x.oldPrice}. New price: ${x.newPrice}. Official source linked.`
   const body = `
   <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="${PRICE_PATH}">AI price changes</a> › <span aria-current="page">${esc(x.tool)}, ${esc(fmtDate(x.date))}</span></nav>
@@ -2921,7 +2962,7 @@ function priceListHow() {
 
 app.get(PRICE_LIST_PATH, (c) => {
   const PD = pageDate(PRICE_LIST_PATH)
-  const title = `AI tool price lists: free plans by category, plans from $10 or $20 a month, checked ${fmtDate(PD)} | ${NAME}`
+  const title = `AI tool price lists: free plans by category, plans from $10 or $20 a month | ${NAME}`
   const description = `Lists of AI tools by price, built from the ${NAME} listings whose prices matched the official pricing page: free plans overall and by category, paid plans from $10 a month or less, and from $20 a month or less. Updated ${fmtDate(PD)}.`
   const card = (l) => {
     const all = priceListTools(l)
@@ -2968,7 +3009,7 @@ app.get(`${PRICE_LIST_PATH}/:slug`, (c) => {
   const PD = pageDate(path)
   const all = priceListTools(l)
   const list = all.slice(0, PRICE_LIST_MAX)
-  const title = `${l.name}: prices checked ${fmtDate(PD)} | ${NAME}`
+  const title = `${l.name}, with checked prices | ${NAME}`
   const description = `${l.name}, in ${NAME} rank order. Only tools whose prices matched the official pricing page are listed, each with its starting price, the day we checked it, and the official link. ${all.length} checked ${all.length === 1 ? 'tool matches' : 'tools match'}.`
   const body = `
   <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="${PRICE_LIST_PATH}">AI tool price lists</a> › <span aria-current="page">${esc(l.short)}</span></nav>
@@ -3041,8 +3082,8 @@ app.get('/vs/:pair', (c) => {
   const priceTable = vsHasPriceTable(a, b)
   const cd = priceTable ? vsCheckedDate(a, b) : ''
   const title = cd
-    ? `${a.name} vs ${b.name} Pricing, Checked ${fmtDate(cd)}: Free Plans, Starting Prices | ${NAME}`
-    : `${a.name} vs ${b.name} (2026): Ranks, Pricing, Which to Pick | ${NAME}`
+    ? `${a.name} vs ${b.name} Pricing: Free Plans, Starting Prices | ${NAME}`
+    : `${a.name} vs ${b.name}: Ranks, Pricing, Which to Pick | ${NAME}`
   const description = cd
     ? `${a.name} vs ${b.name} pricing, checked against official pages on ${fmtDate(cd)}: ${a.name} ${a.priceFrom || 'see pricing'}, ${b.name} ${b.priceFrom || 'see pricing'}. ${hi.name} ranks #${hi.rank} and ${lo.name} #${lo.rank} on ${NAME}.`
     : `${a.name} vs ${b.name}: ${hi.name} ranks #${hi.rank} and ${lo.name} #${lo.rank} on ${NAME}. Compare free plans, starting prices, strengths, and downsides. Updated ${fmtDate(PD)}.`
@@ -3134,7 +3175,7 @@ app.get('/alternatives/cursor', (c) => {
   const shortHtml = shortParts.map((p) => p.length === 2 ? `${rl(p[0])} ${p[1]}` : `${rl(p[0])} ${p[1]} ${rl(p[2])} ${p[3]}`).join('. ')
   const shortText = shortParts.map((p) => p.length === 2 ? `${rt(p[0])} ${p[1]}` : `${rt(p[0])} ${p[1]} ${rt(p[2])} ${p[3]}`).join('. ')
   const description = `Best Cursor alternatives, sorted by how you code: ${list.slice(0, 4).map((t) => `${t.name} (#${t.rank})`).join(', ')} and more. ${list.length} coding tools from the ${NAME} ranking. Updated ${fmtDate(PD)}.`
-  const title = `Best Cursor Alternatives in 2026, Sorted by How You Code | ${NAME}`
+  const title = `Best Cursor Alternatives, Sorted by How You Code | ${NAME}`
   const body = `
   <section class="hero">
     <div class="meta"><a class="tag" href="/category/coding">Coding</a><span class="tag">Guide</span></div>
@@ -3304,7 +3345,7 @@ app.get('/alternatives/:slug', (c) => {
   const faq = altFaq(p)
   const top3 = alts.slice(0, 3)
   const nFree = alts.filter((x) => x.freeTier === true).length
-  const title = `Best ${t.name} Alternatives in 2026, Ranked | ${NAME}`
+  const title = `Best ${t.name} Alternatives, Ranked | ${NAME}`
   const description = `Best ${t.name} alternatives: ${top3.map((x) => `${x.name} (#${x.rank})`).join(', ')} and more. ${alts.length} ${lab.toLowerCase()} tools from the ${NAME} ranking, with free plans and pricing. Updated ${fmtDate(PD)}.`
   const vs = vsPairsFor(t.slug)
   const body = `
@@ -3674,7 +3715,7 @@ app.get(RESEARCH_PATH, (c) => {
   const shortText = `For web research with citations, start with ${rt('gemini')} or ${rt('perplexity')}. For your own documents, use ${rt('notebooklm')}. To summarize research papers, use ${rt('elicit')} for literature reviews, ${rt('consensus')} for evidence summaries, or ${rt('scispace')} to compare many papers. Always open the sources before you cite an AI summary`
   const shortHtml = `For web research with citations, start with ${rl('gemini')} or ${rl('perplexity')}. For your own documents, use ${rl('notebooklm')}. To summarize research papers, use ${rl('elicit')} for literature reviews, ${rl('consensus')} for evidence summaries, or ${rl('scispace')} to compare many papers. Always open the sources before you cite an AI summary`
   const description = `Best AI research assistants in 2026, including tools to summarize papers: ${byRank.slice(0, 6).map((p) => `${p.t.name} (#${p.t.rank})`).join(', ')} and more. Sources each uses, pricing, and how to check a summary. Updated ${fmtDate(PD)}.`
-  const title = `Best AI Research Assistants in 2026 | ${NAME}`
+  const title = `Best AI Research Assistants | ${NAME}`
   const panel = (s) => { const p = pick(s); if (!p) return ''; return `<div class="panel prose" style="margin-bottom:1rem" id="${esc(p.slug)}">
       <h3 style="margin-top:0;color:var(--text)">${esc(p.t.name)} (#${p.t.rank}, ${catLink(p.t)})</h3>
       <p>${link(p.t)}: ${esc(p.t.tagline)}. ${esc(p.best)}. BuildStack lists it as best for ${esc(listNames(p.t.bestFor || []))}.</p>
@@ -3909,7 +3950,7 @@ app.get(FREE_PATH, (c) => {
   const shortText = short(rt)
   const shortHtml = short(rl)
   const description = `Best free AI tools in 2026 by task: ${byRank.slice(0, 5).map((p) => `${p.t.name} (#${p.t.rank})`).join(', ')} and more, with what each free plan includes and the limits to watch. Updated ${fmtDate(PD)}.`
-  const title = `Best Free AI Tools in 2026, by Task | ${NAME}`
+  const title = `Best Free AI Tools, by Task | ${NAME}`
   const kindLabel = (p) => FREE_KINDS[p.kind]?.label || 'Free'
   const groupHtml = (g) => {
     const list = picks.filter((p) => p.group === g.id).sort((a, b) => a.t.rank - b.t.rank)
@@ -4088,7 +4129,7 @@ app.get(VOICE_PATH, (c) => {
   const shortText = short(rt)
   const shortHtml = short(rl)
   const description = `Best AI voice generators and text to speech tools in 2026: ${byRank.slice(0, 5).map((p) => `${p.t.name} (#${p.t.rank})`).join(', ')} and more, with verified pricing and what each is best for. Updated ${fmtDate(PD)}.`
-  const title = `Best AI Voice Generators and Text to Speech in 2026 | ${NAME}`
+  const title = `Best AI Voice Generators and Text to Speech | ${NAME}`
   const body = `
   <section class="hero">
     <div class="meta"><span class="tag">Guide</span><span class="tag">Voice</span></div>
@@ -4175,6 +4216,9 @@ app.get(VOICE_PATH, (c) => {
 // were re-checked against the official pricing page or launch post on
 // 2026-10-30; the rest come from each tool's BuildStack listing.
 const CODING_PATH = '/best/ai-coding-assistant'
+// Guides show the top GUIDE_TOP of a category in cards and table (SEO recovery, 2026-12-08); the
+// category page keeps the full ranked list.
+const GUIDE_TOP = 10
 const CODING_H1 = 'Best AI Coding Assistants in 2026, Ranked'
 const CODING_PRICE_CHECKED = ['cursor', 'github-copilot', 'google-antigravity', 'v0', 'bolt', 'windsurf', 'zed', 'kiro', 'mistral-large-4']
 const CODING_TYPES = {
@@ -4257,7 +4301,7 @@ app.get(CODING_PATH, (c) => {
   const shortText = short(rt)
   const shortHtml = short(rl)
   const description = `Best AI coding assistants in 2026, ranked: ${list.slice(0, 5).map((t) => `${t.name} (#${t.rank})`).join(', ')} and ${list.length - 5} more, with what each is best for and pricing notes. Updated ${fmtDate(PD)}.`
-  const title = `Best AI Coding Assistants in 2026, Ranked | ${NAME}`
+  const title = `Best AI Coding Assistants, Ranked | ${NAME}`
   const body = `
   <section class="hero">
     <div class="meta"><span class="tag">Guide</span><span class="tag">Coding</span></div>
@@ -4265,16 +4309,16 @@ app.get(CODING_PATH, (c) => {
     <p><strong>Short answer:</strong> ${shortHtml}.</p>
     <p class="muted">Last updated: ${fmtDate(PD)} · ${list.length} coding tools ranked · <a href="/methodology">How we rank</a> · Edited by <a href="/about">Sampson Brueher</a></p>
   </section>
-  ${glanceSection(list)}
+  ${glanceSection(list.slice(0, GUIDE_TOP))}
   <section class="section" id="ranking">
     <h2>${esc(NAME)}'s coding ranking</h2>
     <div class="panel" style="overflow-x:auto;padding:.5rem">
       <table class="cmp">
         <thead><tr><th>Tool</th><th>Rank</th><th>Type</th><th>Best for</th><th>Pricing note</th></tr></thead>
-        <tbody>${list.map((t) => `<tr><td>${link(t)}</td><td>#${t.rank}</td><td>${esc(CODING_TYPES[t.slug] || 'Coding tool')}</td><td>${esc(listNames(t.bestFor || []))}</td><td>${esc(t.pricingNote)}</td></tr>`).join('')}</tbody>
+        <tbody>${list.slice(0, GUIDE_TOP).map((t) => `<tr><td>${link(t)}</td><td>#${t.rank}</td><td>${esc(CODING_TYPES[t.slug] || 'Coding tool')}</td><td>${esc(listNames(t.bestFor || []))}</td><td>${esc(t.pricingNote)}</td></tr>`).join('')}</tbody>
       </table>
     </div>
-    <p class="muted" style="font-size:.88rem">Ranks are overall ${esc(NAME)} ranks across every category, listed in the same order as the <a href="/category/coding">coding category</a>. ${guidePriceText(list)} Prices change often, so check the official site before you buy.</p>
+    <p class="muted" style="font-size:.88rem">The top ${Math.min(GUIDE_TOP, list.length)} of ${list.length}. See all ${list.length} in the <a href="/category/coding">coding category</a>. Ranks are overall ${esc(NAME)} ranks across every category, listed in the same order as the category. ${guidePriceText(list.slice(0, GUIDE_TOP))} Prices change often, so check the official site before you buy.</p>
   </section>
   ${sections.map((g) => `<section class="section" id="${esc(g.id)}">
     <h2>${esc(g.heading)}</h2>
@@ -4306,7 +4350,7 @@ app.get(CODING_PATH, (c) => {
       <p>A <strong>coding agent</strong> takes a whole task. It plans the steps, edits many files, and runs commands and tests until the job is done, and you review the result. ${rl('claude-code')}, ${rl('openai-codex')}, and ${rl('opencode')} work this way from the terminal, and ${rl('cursor')} and ${rl('google-antigravity')} offer it inside an editor or app.</p>
       <p>Most tools now do both. If you are new to coding, start with the <a href="/best/ai-coding-agent-for-beginners">best AI coding agents for beginners</a>. If you already use Cursor and want something else, see the <a href="/alternatives/cursor">best Cursor alternatives</a>. To supervise several agents at once, look at ${rl('harness-autonomous')}.</p>
       <h2 id="how-we-rank">How we rank</h2>
-      <p>This page lists every tool in the ${esc(NAME)} <a href="/category/coding">coding category</a>, using the same editorial ranks as the rest of the site. Sponsor labels do not affect rank. We do not run lab tests or publish benchmark scores; the ranking is a maintained editorial list that we update as tools ship. Read the full <a href="/methodology">methodology</a>.</p>
+      <p>This page covers the top ${Math.min(GUIDE_TOP, list.length)} tools in the ${esc(NAME)} <a href="/category/coding">coding category</a> plus the picks above, using the same editorial ranks as the rest of the site. Sponsor labels do not affect rank. We do not run lab tests or publish benchmark scores; the ranking is a maintained editorial list that we update as tools ship. Read the full <a href="/methodology">methodology</a>.</p>
     </div>
   </section>
   <section class="section" id="faq">
@@ -4469,7 +4513,7 @@ app.get(AGENT_PATH, (c) => {
   const shortText = short(rt)
   const shortHtml = short(rl)
   const description = `Best AI agent builders and automation tools in 2026: Lindy, Zapier, Make, n8n, Manus, Copilot Studio and ${list.length - 6} more, compared by no-code or technical, best use, and pricing. Updated ${fmtDate(PD)}.`
-  const title = `Best AI Agent Builders and Automation Tools in 2026 | ${NAME}`
+  const title = `Best AI Agent Builders and Automation Tools | ${NAME}`
   const body = `
   <section class="hero">
     <div class="meta"><span class="tag">Guide</span><span class="tag">Agents</span></div>
@@ -4477,16 +4521,16 @@ app.get(AGENT_PATH, (c) => {
     <p><strong>Short answer:</strong> ${shortHtml}.</p>
     <p class="muted">Last updated: ${fmtDate(PD)} · ${list.length} agent and automation tools ranked · <a href="/methodology">How we rank</a> · Edited by <a href="/about">Sampson Brueher</a></p>
   </section>
-  ${glanceSection(list)}
+  ${glanceSection(list.slice(0, GUIDE_TOP))}
   <section class="section" id="at-a-glance">
     <h2>At a glance</h2>
     <div class="panel" style="overflow-x:auto;padding:.5rem">
       <table class="cmp">
         <thead><tr><th>Tool</th><th>Rank</th><th>Type</th><th>Best for</th><th>Pricing note</th></tr></thead>
-        <tbody>${list.map((t) => `<tr><td>${link(t)}</td><td>#${t.rank}</td><td>${esc(AGENT_TYPES[t.slug] || 'Agent tool')}</td><td>${esc(listNames(t.bestFor || []))}</td><td>${esc(t.pricingNote)}</td></tr>`).join('')}</tbody>
+        <tbody>${list.slice(0, GUIDE_TOP).map((t) => `<tr><td>${link(t)}</td><td>#${t.rank}</td><td>${esc(AGENT_TYPES[t.slug] || 'Agent tool')}</td><td>${esc(listNames(t.bestFor || []))}</td><td>${esc(t.pricingNote)}</td></tr>`).join('')}</tbody>
       </table>
     </div>
-    <p class="muted" style="font-size:.88rem">Ranks are overall ${esc(NAME)} ranks across every category, listed in the same order as the <a href="/category/agents">agents category</a>. ${guidePriceText(list)} Prices change often, so check the official site before you buy.</p>
+    <p class="muted" style="font-size:.88rem">The top ${Math.min(GUIDE_TOP, list.length)} of ${list.length}. See all ${list.length} in the <a href="/category/agents">agents category</a>. Ranks are overall ${esc(NAME)} ranks across every category, listed in the same order as the category. ${guidePriceText(list.slice(0, GUIDE_TOP))} Prices change often, so check the official site before you buy.</p>
   </section>
   ${sections.map((g) => `<section class="section" id="${esc(g.id)}">
     <h2>${esc(g.heading)}</h2>
@@ -4514,7 +4558,7 @@ app.get(AGENT_PATH, (c) => {
       <p>An <strong>autonomous agent</strong> is ready to use: you give it a goal and it plans and does the work. ${rl('manus')} and ${rl('claude-duet')} are examples, and ${rl('local-code')} does the same on your own Mac. ${rl('nod')} is an open-source personal agent that runs in its own sandbox on your Mac or Windows PC with the AI provider you choose.</p>
       <p>Want an agent that builds a whole app? ${rl('replit-agent')} builds and deploys apps in Replit, and the <a href="/best/ai-coding-agent-for-beginners">best AI coding agents for beginners</a> compares it with other app builders.</p>
       <h2 id="how-we-rank">How we rank</h2>
-      <p>This page lists every tool in the ${esc(NAME)} <a href="/category/agents">agents category</a>, using the same editorial ranks as the rest of the site. Sponsor labels do not affect rank. We do not run lab tests or publish benchmark scores; the ranking is a maintained editorial list that we update as tools ship. On a budget? See the <a href="/best/free-ai-tools#automation">best free AI tools for automation</a>. Read the full <a href="/methodology">methodology</a>.</p>
+      <p>This page covers the top ${Math.min(GUIDE_TOP, list.length)} tools in the ${esc(NAME)} <a href="/category/agents">agents category</a> plus the picks above, using the same editorial ranks as the rest of the site. Sponsor labels do not affect rank. We do not run lab tests or publish benchmark scores; the ranking is a maintained editorial list that we update as tools ship. On a budget? See the <a href="/best/free-ai-tools#automation">best free AI tools for automation</a>. Read the full <a href="/methodology">methodology</a>.</p>
     </div>
   </section>
   <section class="section" id="faq">
@@ -4816,7 +4860,7 @@ app.get(TRANS_PATH, (c) => {
   const shortText = short(rt)
   const shortHtml = short(rl)
   const description = `Best AI transcription tools in 2026: ${byRank.slice(0, 5).map((p) => `${p.t.name} (#${p.t.rank})`).join(', ')} and more, with verified pricing for meetings, podcasts, and developer APIs. Updated ${fmtDate(PD)}.`
-  const title = `Best AI Transcription Tools in 2026 | ${NAME}`
+  const title = `Best AI Transcription Tools | ${NAME}`
   const useCases = [
     ['Meetings', `${rl('otter')} and ${rl('fireflies')} join your calls and send notes afterward. If your team lives in Notion, ${rl('notion-ai')} keeps meeting notes next to your docs.`],
     ['Interviews and podcasts', `Record with ${rl('riverside')} to get multitrack recordings and a transcript, then edit by transcript in ${rl('descript')} or in Riverside itself.`],
@@ -4981,7 +5025,7 @@ app.get(WRITE_PATH, (c) => {
   const shortHtml = short(rl)
   const steps = WRITE_WORKFLOW.map((s) => ({ ...s, t: s.slug ? find(s.slug) : null }))
   const description = `Best AI writing tools in 2026: ${byRank.slice(0, 5).map((p) => `${p.t.name} (#${p.t.rank})`).join(', ')} and more, plus a blog post workflow and verified pricing. Updated ${fmtDate(PD)}.`
-  const title = `Best AI Writing Tools in 2026 (and for Blog Posts) | ${NAME}`
+  const title = `Best AI Writing Tools (and for Blog Posts) | ${NAME}`
   const body = `
   <section class="hero">
     <div class="meta"><span class="tag">Guide</span><span class="tag">Writing</span></div>
@@ -5151,7 +5195,7 @@ app.get(IMAGE_PATH, (c) => {
   const shortText = short(rt)
   const shortHtml = short(rl)
   const description = `Best AI image generators in 2026: ${byRank.slice(0, 5).map((p) => `${p.t.name} (#${p.t.rank})`).join(', ')} and more, plus the best Midjourney alternatives and verified pricing. Updated ${fmtDate(PD)}.`
-  const title = `Best AI Image Generators in 2026 (Midjourney Alternatives) | ${NAME}`
+  const title = `Best AI Image Generators (Midjourney Alternatives) | ${NAME}`
   const body = `
   <section class="hero">
     <div class="meta"><span class="tag">Guide</span><span class="tag">Images</span></div>
@@ -5305,7 +5349,7 @@ app.get(VIDEO_PATH, (c) => {
   const shortHtml = short(rl)
   const steps = VIDEO_WORKFLOW.map((s) => ({ ...s, t: s.slug ? find(s.slug) : null }))
   const description = `Best AI video editors for YouTube in 2026: ${byRank.slice(0, 5).map((p) => `${p.t.name} (#${p.t.rank})`).join(', ')} and more, with a Shorts workflow and verified pricing. Updated ${fmtDate(PD)}.`
-  const title = `Best AI Video Editors for YouTube in 2026 | ${NAME}`
+  const title = `Best AI Video Editors for YouTube | ${NAME}`
   const body = `
   <section class="hero">
     <div class="meta"><span class="tag">Guide</span><span class="tag">Video</span></div>
@@ -5460,7 +5504,7 @@ app.get(VIDEOGEN_PATH, (c) => {
   const shortText = short(rt)
   const shortHtml = short(rl)
   const description = `Best AI video generators in 2026: ${byRank.slice(0, 5).map((p) => `${p.t.name} (#${p.t.rank})`).join(', ')} and more, with text-to-video vs image-to-video notes and verified pricing. Updated ${fmtDate(PD)}.`
-  const title = `Best AI Video Generators in 2026 | ${NAME}`
+  const title = `Best AI Video Generators | ${NAME}`
   const body = `
   <section class="hero">
     <div class="meta"><span class="tag">Guide</span><span class="tag">Video</span></div>
@@ -5616,7 +5660,7 @@ app.get(UGC_PATH, (c) => {
   const shortText = short(rt)
   const shortHtml = short(rl)
   const description = `Best AI UGC video generators in 2026: ${byRank.slice(0, 5).map((p) => `${p.t.name} (#${p.t.rank})`).join(', ')} and more, for creator-style ads with AI actors and avatars, with verified pricing. Updated ${fmtDate(PD)}.`
-  const title = `Best AI UGC Video Generators in 2026 | ${NAME}`
+  const title = `Best AI UGC Video Generators | ${NAME}`
   const body = `
   <section class="hero">
     <div class="meta"><span class="tag">Guide</span><span class="tag">Video</span></div>
@@ -5702,7 +5746,7 @@ const EDITOR = {
   url: `${SITE}/about`,
   image: `${SITE}/about/sampson.jpg`,
   jobTitle: 'Editor, BuildStack',
-  worksFor: { '@type': 'Organization', name: 'tier11', url: 'https://tier11.com' },
+  worksFor: { '@type': 'Organization', name: 'tier11' },
   sameAs: ['https://x.com/itsbuildstack', 'https://itsbuildstack.substack.com'],
 }
 
@@ -5935,7 +5979,7 @@ app.get('/about', (c) => {
         <img src="/about/sampson.jpg" width="480" height="480" alt="Sampson Brueher" decoding="async"/>
       </picture>
       <div class="who">
-        <p style="margin:0 0 .5rem">I'm Sampson Brueher, and I edit BuildStack. I run <a href="https://tier11.com">tier11</a>, an IT consulting company that helps businesses pick AI tools and roll them out safely.</p>
+        <p style="margin:0 0 .5rem">I'm Sampson Brueher, and I edit BuildStack. I run tier11, an IT consulting company that helps businesses pick AI tools and roll them out safely.</p>
         <p class="muted" style="margin:0"><a href="https://itsbuildstack.substack.com">Substack</a> · <a href="https://x.com/itsbuildstack">X</a> · <a href="mailto:buildstack@tier11.com">buildstack@tier11.com</a></p>
       </div>
     </div>

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
+import { visibleFaq } from './visible-faq.js'
 import { rankTools } from '../src/search.js'
 
 const tools = JSON.parse(readFileSync(new URL('../src/tools.json', import.meta.url), 'utf8'))
@@ -59,9 +60,9 @@ test('tool page: no Get featured button, category place is the big rank, no repe
   assert.match(html, new RegExp(`<span class="ochip">${claude.rank === 2 ? '2nd' : `${claude.rank}(st|nd|rd|th)`} of ${byRank.length} overall</span>`))
   assert.equal(html.includes('btn secondary'), false)
   assert.equal(html.includes('What is Claude?'), false)
-  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])
-  const faq = ld['@graph'].find((n) => n['@type'] === 'FAQPage')
-  for (const q of faq.mainEntity) assert.notEqual(q.acceptedAnswer.text, claude.description)
+  const faq = visibleFaq(html)
+  assert.ok(faq.length >= 3)
+  for (const q of faq) assert.notEqual(q.acceptedAnswer.text, claude.description)
   assert.match(html, /Listing last changed: [A-Z][a-z]{2} \d{1,2}, 2026/)
   assert.match(html, /<meta name="description" content="#1 in Writing on BuildStack\./)
 })

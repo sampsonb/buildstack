@@ -15,11 +15,11 @@ const title = (html) => decode(html.match(/<title>([^<]+)<\/title>/)[1])
 const fmt = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 
 test('checked Free and Pay as you go starts name the answer in the title', async () => {
-  assert.equal(title((await get('/tool/kilo-code')).html), `Kilo Code pricing: free plan, starts at $0, checked ${fmt(by['kilo-code'].priceChecked)} | BuildStack`)
-  assert.equal(title((await get('/tool/browser-use')).html), `Browser Use pricing: free plan, pay as you go, checked ${fmt(by['browser-use'].priceChecked)} | BuildStack`)
+  assert.equal(title((await get('/tool/kilo-code')).html), 'Kilo Code pricing: free plan, starts at $0 | BuildStack')
+  assert.equal(title((await get('/tool/browser-use')).html), 'Browser Use pricing: free plan, pay as you go | BuildStack')
   // Unchecked Free listings and giants are unchanged.
   const hv = title((await get('/tool/hunyuanvideo')).html)
-  assert.equal(hv, 'HunyuanVideo 1.5 pricing: free plan, starting price, not yet checked | BuildStack')
+  assert.equal(hv, 'HunyuanVideo 1.5 pricing: free plan and starting price | BuildStack')
   assert.equal(title((await get('/tool/notebooklm')).html), `${by.notebooklm.name}: ${by.notebooklm.tagline} | BuildStack`)
   for (const t of tools) {
     if (t.priceFrom !== 'Free' || !t.priceChecked || !t.pricingUrl) continue

@@ -16,7 +16,7 @@ async function page(q) {
   const app = (await import('../src/index.js')).default
   const html = await (await app.request(`http://local/?q=${encodeURIComponent(q)}`)).text()
   const rel = html.slice(html.indexOf('id="related"'), html.indexOf('</section>', html.indexOf('id="related"')))
-  return { html, rel, links: [...rel.matchAll(/<a href="\/\?q=([^"]+)">/g)].map((m) => decodeURIComponent(m[1])) }
+  return { html, rel, links: [...rel.matchAll(/<a rel="nofollow" href="\/\?q=([^"]+)">/g)].map((m) => decodeURIComponent(m[1])) }
 }
 
 test('R1: tools matching more query words come first; single-word matches wait under Show all', () => {

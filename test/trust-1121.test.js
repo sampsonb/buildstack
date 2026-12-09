@@ -84,7 +84,9 @@ test('/get-featured is a permanent redirect to /submit, and the sitemap lists th
   assert.equal(res.status, 301)
   assert.equal(new URL(res.headers.get('location'), 'http://local').pathname, '/submit')
   const sm = (await get('/sitemap.xml')).html
-  for (const p of ['/submit', '/money', '/rank-changelog']) assert.ok(sm.includes(`<loc>https://buildstack.tier11.com${p}</loc>`), p)
+  for (const p of ['/submit', '/money']) assert.ok(sm.includes(`<loc>https://buildstack.tier11.com${p}</loc>`), p)
+  // SEO recovery (2026-12-08): the auto-generated rank changelog stays live but is noindex.
+  assert.equal(sm.includes('<loc>https://buildstack.tier11.com/rank-changelog</loc>'), false)
   assert.equal(sm.includes('get-featured'), false)
   assert.ok((await get('/llms.txt')).html.includes('List your tool (free): https://buildstack.tier11.com/submit'))
   for (const p of ['/', '/tool/claude', '/methodology']) {

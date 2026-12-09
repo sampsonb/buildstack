@@ -97,10 +97,14 @@ test('2026-11-21 catalog add pages, sitemap and llms include the new tools, with
   assert.ok(full.includes('Tools: 267'))
   assert.ok(!sitemap.includes('\u2014') && !llms.includes('\u2014') && !full.includes('\u2014'))
   for (const slug of slugs) {
-    assert.ok(sitemap.includes(`/tool/${slug}`), `sitemap ${slug}`)
+    // SEO recovery (2026-12-08): a tool is in the sitemap only when it is indexable.
+    const t = tools.find((x) => x.slug === slug)
+    const page = await (await app.request(`http://local/tool/${slug}`)).text()
+    assert.equal(sitemap.includes(`/tool/${slug}</loc>`), !page.includes('content="noindex, follow"'), `sitemap ${slug}`)
+    assert.ok(t, slug)
     assert.ok(llms.includes(`/tool/${slug}`), `llms ${slug}`)
     assert.ok(full.includes(`/tool/${slug}`), `llms-full ${slug}`)
   }
   const today = buildPayload(sitemapEntries(sitemap), { since: '2026-11-21' }).urlList
-  for (const slug of slugs) assert.ok(today.includes(`https://${INDEXNOW_HOST}/tool/${slug}`), `indexnow ${slug}`)
+  for (const slug of slugs) if (sitemap.includes(`/tool/${slug}</loc>`)) assert.ok(today.includes(`https://${INDEXNOW_HOST}/tool/${slug}`), `indexnow ${slug}`)
 })

@@ -69,7 +69,7 @@ test('price lists: checked tools only, rank order, capped at 15, filters hold', 
       if (p.endsWith('10-a-month')) assert.ok(m && Number(m[1]) <= 10, slug)
       if (p.endsWith('20-a-month')) assert.ok(m && Number(m[1]) <= 20, slug)
     }
-    assert.match(html, /<title>[^<]*prices checked [A-Z][a-z]{2} \d{1,2}, 2026 \| BuildStack<\/title>/)
+    assert.match(html, /<title>[^<]*, with checked prices \| BuildStack<\/title>/)
   }
   assert.equal((await get('/pricing/nope')).status, 404)
   const hub = await get('/pricing')
@@ -79,7 +79,10 @@ test('price lists: checked tools only, rank order, capped at 15, filters hold', 
 
 test('price lists are linked from sitemap, home, price log and llms.txt; re-check is dated today', async () => {
   const sitemap = (await get('/sitemap.xml')).html
-  for (const p of ['/pricing', ...LISTS]) assert.ok(sitemap.includes(`<loc>https://buildstack.tier11.com${p}</loc>`), p)
+  // SEO recovery (2026-12-08): /pricing stays in search; these three lists are noindex and out of the sitemap.
+  assert.ok(sitemap.includes('<loc>https://buildstack.tier11.com/pricing</loc>'))
+  for (const p of LISTS) assert.ok(!sitemap.includes(`<loc>https://buildstack.tier11.com${p}</loc>`), p)
+  for (const p of LISTS) assert.ok((await get(p)).html.includes('<meta name="robots" content="noindex, follow"/>'), p)
   const home = (await get('/')).html
   const log = (await get('/price-changes')).html
   const llms = (await get('/llms.txt')).html
