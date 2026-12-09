@@ -325,7 +325,7 @@ const SECTION_DATES = {
   '/best/ai-ugc-video-generator': '2026-12-08',
   '/guides/how-celebrity-deepfakes-are-made': '2026-11-13',
   '/submit': '2026-11-21',
-  '/money': '2026-11-21',
+  '/money': '2026-12-08',
   '/rank-changelog': '2026-11-23',
   '/vs': '2026-11-23',
   '/alternatives': '2026-11-19',
@@ -2319,7 +2319,7 @@ app.get('/privacy-policy', (c) => {
 
 app.get('/money', (c) => {
   const PD = pageDate('/money')
-  const description = `How BuildStack earns money: $0 today, what is planned, and what we will never do. Rank and search position are never sold. Updated ${fmtDate(PD)}.`
+  const description = `How BuildStack earns money: $0 today, no affiliate links, no sponsors, and what we will never do. Rank and search position are never sold. Updated ${fmtDate(PD)}.`
   const body = `
   <section class="hero">
     <h1>How BuildStack makes money</h1>
@@ -2327,10 +2327,10 @@ app.get('/money', (c) => {
     <p class="muted">As of ${fmtDate(PD)} · Edited by <a href="/about">Sampson Brueher</a></p>
   </section>
   <section class="panel prose">
-    <h2 style="margin-top:0">Planned</h2>
+    <h2 style="margin-top:0">Affiliate links and sponsors</h2>
     <ul class="clean">
-      <li><strong>Labeled affiliate links, starting about Dec 8, 2026.</strong> If a tool maker pays a commission when you sign up through us, its card and tool page show a visible "Affiliate link" label, the link is marked rel="sponsored", and <a href="/tools.json">/tools.json</a> sets affiliate to true for that tool. Search and ranking never read that flag, so an affiliate link cannot change a rank or a search result. No tool has an affiliate link yet.</li>
-      <li><strong>Possibly one labeled sponsor slot, from Jan 4, 2027, and only if BuildStack passes 1,000 human visits a month.</strong> If it happens, the slot carries a "Sponsor" label, sits outside ranked lists and search results, and changes no rank. If traffic is lower, there is no sponsor slot.</li>
+      <li><strong>None right now.</strong> BuildStack has no affiliate links and no sponsors.</li>
+      <li><strong>If that ever changes,</strong> an affiliate link gets a visible "Affiliate link" label, is marked rel="sponsored", and sets affiliate to true for that tool in <a href="/tools.json">/tools.json</a>. A sponsor is clearly marked "Sponsor" and sits outside ranked lists and search results. Ranking and search never depend on either.</li>
     </ul>
     <h2>Never</h2>
     <ul class="clean">

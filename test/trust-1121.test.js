@@ -159,13 +159,16 @@ test('affiliate label code exists on cards and tool pages, and no tool is affili
   assert.equal(src.includes('affiliate') && /rankTools[\s\S]{0,200}affiliate/.test(readFileSync(new URL('../src/search.js', import.meta.url), 'utf8')), false)
 })
 
-test('/money says $0 today, what is planned, and what we never do', async () => {
+test('/money says $0 today, no affiliate links or sponsors, and what we never do', async () => {
   const { status, html } = await get('/money')
   assert.equal(status, 200)
   const text = visible(html)
   assert.ok(text.includes('BuildStack earns $0 today.'))
-  assert.ok(text.includes('Dec 8, 2026') && text.includes('affiliate'))
-  assert.ok(text.includes('Jan 4, 2027') && text.includes('1,000 human visits a month'))
+  // Dec 8, 2026: affiliates and the sponsor slot are on hold, so no start dates are promised.
+  assert.ok(text.includes('BuildStack has no affiliate links and no sponsors.'))
+  assert.ok(text.includes('Ranking and search never depend on either.'))
+  assert.ok(text.includes('"Affiliate link" label') && text.includes('clearly marked "Sponsor"'))
+  for (const old of ['starting about Dec 8', 'Jan 4, 2027', '1,000 human visits', 'Planned']) assert.ok(!text.includes(old), old)
   for (const never of ['Paid rank', 'Listing fees', 'paid fast-track', 'Sponsored comparison pages', 'Sponsors inside ranked lists or search results']) assert.ok(text.toLowerCase().includes(never.toLowerCase()), never)
   assert.ok(html.includes('Last updated') === false && /As of [A-Z][a-z]{2} \d{1,2}, 2026/.test(text))
   assert.ok(/<footer[\s\S]*href="\/money"/.test((await get('/')).html), 'footer link')
