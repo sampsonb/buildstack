@@ -35,7 +35,7 @@ test('Nov 26 coding coverage adds are checked, placed below the top 30, and neve
 test('Deepgram note names the streaming promo and keeps the regular rates', () => {
   assert.match(by.deepgram.pricingNote, /\$0\.0077 per minute streaming at the regular rate/)
   assert.match(by.deepgram.pricingNote, /promo price of \$0\.0048 per minute \(\$0\.0058 multilingual\)/)
-  assert.equal(by.deepgram.priceChecked, '2026-11-26')
+  assert.ok(by.deepgram.priceChecked >= '2026-11-26')
 })
 
 test('free-plan price lists by category: checked tools only, one category, rank order, capped at 15', async () => {

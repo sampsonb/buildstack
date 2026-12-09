@@ -169,6 +169,7 @@ function categoryDescription(cat, list) {
 // category, then the description, trimmed at a word boundary so the snippet
 // never ends mid-word.
 function toolMetaDescription(t) {
+  if (GSC_META[t.slug]) return GSC_META[t.slug].description
   const label = CATEGORIES[t.category]?.label || t.category
   const full = `#${catRank(t)} in ${label} on ${NAME}. ${t.description}`
   if (full.length <= 155) return full
@@ -465,7 +466,33 @@ function titlePrice(t) {
   if (!/^(from|API from|API about|Credits from) (\$|\d)/.test(from)) return null
   return `${plan ? 'free plan' : 'no free plan'}, ${from}`
 }
+// Search Console rewrites (2026-12-09, 90 days of data): tool pages at average position 8 to 20
+// with real impressions get a title and snippet that answer the queries people typed. Every fact
+// is in that listing's pricingNote (test-pinned in test/day-1209.test.js). No dates in titles.
+const GSC_META = {
+  deepgram: {
+    title: 'Deepgram pricing: $200 free credit, then from $0.0043/min',
+    description: 'Deepgram gives $200 in free credit with no card, then Nova-3 pre-recorded audio from $0.0043 a minute and streaming from $0.0048 on promo. Growth from $4,000 a year.',
+  },
+  'inkling-2-small': {
+    title: 'Inkling 2 Small pricing: Tinker API from $0.30 per 1M input tokens',
+    description: 'Inkling 2 Small from Thinking Machines Lab runs on Tinker at $0.30 per 1M input tokens and $1.00 per 1M output; fine-tuning from $1.50. Inkling 2 Mini is listed separately.',
+  },
+  dia: {
+    title: 'Dia browser pricing: free browser, AI plans at $10 and $100 a month',
+    description: "Dia's Better Browser is free with no AI features. Better Answers is $10 a month and Better Days is $100 a month with 20 times the usage, with a 14-day trial for new users.",
+  },
+  zed: {
+    title: 'Is Zed free? Zed editor pricing: $0 Personal, Pro $10 a month',
+    description: "Yes. Zed's Personal plan is $0 with your own API keys or external agents. Pro is $10 per month with $5 of tokens, and Business is $30 per seat per month.",
+  },
+  vapi: {
+    title: 'Vapi pricing: $0.05 a minute plus model, voice, and phone costs',
+    description: 'Vapi charges $0.05 a minute for hosting plus pass-through model, transcriber, voice, and phone costs; Vapi says typical calls run about $0.08 to $0.13 a minute.',
+  },
+}
 function toolPageTitle(t) {
+  if (GSC_META[t.slug]) return `${GSC_META[t.slug].title} | ${NAME}`
   if (isGiant(t)) return `${t.name}: ${t.tagline} | ${NAME}`
   return `${t.name} pricing: ${titlePrice(t) || 'free plan and starting price'} | ${NAME}`
 }
@@ -2436,8 +2463,8 @@ app.get('/methodology', (c) => {
     <h2 id="who">Who does what</h2>
     <p>Sampson Brueher sets every rank. Write-ups and price checks are drafted with AI help and checked against the maker's pages, and Sampson reviews them. Comparison pages are drafted the same way. The drafts can contain mistakes, so please send corrections to <a href="mailto:buildstack@tier11.com">buildstack@tier11.com</a>.</p>
 
-    <h2 id="top30">Why the top ${top30.length} sit where they do</h2>
-    <p>One line for each of the first ${top30.length} ranks. The same line is on the tool's page and in <a href="/tools.json">/tools.json</a> as rankReason.</p>
+    <h2 id="top30">Why these ${top30.length} tools sit where they do</h2>
+    <p>One line for each tool with a written rank reason: all of the top 30, plus tools further down the list as their reasons are written. The same line is on the tool's page and in <a href="/tools.json">/tools.json</a> as rankReason.</p>
     <ul class="clean">${top30.map((t) => `<li>#${t.rank} <a href="/tool/${esc(t.slug)}">${esc(t.name)}</a>: ${esc(t.rankReason)}</li>`).join('')}</ul>
 
     <h2>Categories</h2>

@@ -31,7 +31,8 @@ test('Dec 2 adds are placed honestly, never read affiliate, and checked only whe
     assert.ok(t.rank > 30, s)
   }
   for (const s of ['hemingway-editor', 'rytr', 'comfyui', 'fish-audio-s3-pro']) assert.ok(by[s].priceChecked >= '2026-12-02', s)
-  for (const s of ['writer', 'wan-2-2', 'amazon-ergo']) assert.equal(by[s].priceChecked, null, s)
+  for (const s of ['wan-2-2', 'amazon-ergo']) assert.equal(by[s].priceChecked, null, s)
+  assert.ok(by.writer.priceChecked >= '2026-12-09')
   assert.equal(by.writer.priceFrom, 'See pricing')
   assert.match(by['amazon-ergo'].pricingNote, /\$1 per 1M input tokens, \$0\.03 cached input, and \$3 per 1M output/)
   assert.match(by['fish-audio-s3-pro'].pricingNote, /\$15 per 1M UTF-8 bytes/)

@@ -72,7 +72,7 @@ test('confirmed price checks today have official links and dates', () => {
   assert.equal(by['wix-studio-two'].pricingUrl, 'https://www.wix.com/studio/plans')
   assert.ok(by['wix-studio-two'].priceChecked >= '2026-11-21')
   const checked = tools.filter((t) => t.priceChecked && t.pricingUrl).length
-  assert.equal(checked, 171)
+  assert.equal(checked, 177)
   assert.equal(tools.length, 267)
 })
 

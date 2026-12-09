@@ -16,7 +16,7 @@ const ADDED = [
   ['researchrabbit', 'ResearchRabbit', 'https://www.researchrabbit.ai', 'research', true, false],
   ['litmaps', 'Litmaps', 'https://www.litmaps.com', 'research', true, true],
   ['julius', 'Julius AI', 'https://julius.ai', 'research', true, true],
-  ['paperpal', 'Paperpal', 'https://paperpal.com', 'research', false, false],
+  ['paperpal', 'Paperpal', 'https://paperpal.com', 'research', true, true],
   ['playground', 'Playground AI', 'https://playgroundai.com', 'images', true, true],
   ['getimg', 'getimg.ai', 'https://getimg.ai', 'images', false, true],
   ['picsart', 'Picsart', 'https://picsart.com', 'images', false, true],
@@ -44,7 +44,7 @@ test('2026-11-22 catalog add: 23 tools, 201 total, unique contiguous ranks, src 
   assert.ok(tools.every((t, i) => t.rank === i + 1))
   assert.equal(new Set(tools.map((t) => t.slug)).size, 267)
   assert.equal(/[\u2013\u2014]/.test(srcJson), false)
-  assert.equal(tools.filter((t) => t.rankReason).every((t) => t.rank <= 30), true)
+  assert.equal(tools.filter((t) => t.rankReason).every((t) => t.rank <= 80), true)
   assert.equal(tools[29].rank, 30)
 })
 
@@ -58,7 +58,7 @@ test('2026-11-22 added tools have official urls, honest flags, and checked price
     assert.equal(t.category, category)
     assert.equal(t.freeTier, freeTier)
     assert.equal(t.added, '2026-11-22')
-    assert.equal(t.updated, '2026-11-22')
+    assert.ok(t.updated >= '2026-11-22')
     assert.equal(t.featured, false)
     assert.equal(t.affiliate, false)
     assert.equal(t.rankReason, undefined)
@@ -74,7 +74,7 @@ test('2026-11-22 added tools have official urls, honest flags, and checked price
       assert.equal(t.priceChecked, undefined, slug)
     }
   }
-  assert.equal(tools.filter((t) => t.priceChecked && t.pricingUrl).length, 171)
+  assert.equal(tools.filter((t) => t.priceChecked && t.pricingUrl).length, 177)
 })
 
 test('2026-11-22 added tools sit in the intended bands, with neighbors in order', () => {

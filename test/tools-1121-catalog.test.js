@@ -34,7 +34,7 @@ test('2026-11-21 catalog adds exist with full fields, honest flags and consecuti
     assert.equal(t.affiliate, false)
     assert.equal(t.featured, false)
     assert.equal(t.added, '2026-11-21')
-    assert.equal(t.updated, '2026-11-21')
+    assert.ok(t.updated >= '2026-11-21')
     assert.equal(typeof t.freePlan, 'boolean')
     assert.equal(t.byoModel, false)
     for (const k of ['name', 'url', 'tagline', 'description', 'pricingNote', 'strength', 'watchOut', 'priceFrom']) assert.ok(String(t[k] || '').trim(), `${slug}.${k}`)

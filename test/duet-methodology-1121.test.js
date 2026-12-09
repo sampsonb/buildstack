@@ -27,14 +27,12 @@ test('Wix Studio Two, Qwen Code, and Junie sit below generally available coding 
   assert.equal(by['qwen-code'].rank, 32)
   assert.equal(by['junie'].rank, 33)
   assert.equal(by['wix-studio-two'].rankReason, undefined)
-  assert.equal(by['qwen-code'].rankReason, undefined)
-  assert.equal(by['junie'].rankReason, undefined)
   assert.ok(expo.rankReason)
   assert.ok(by['chatgpt-work'].rankReason)
   assert.ok(by['replit-agent'].rankReason)
   const withReason = tools.filter((t) => t.rankReason)
-  assert.equal(withReason.length, 30)
-  assert.ok(withReason.every((t) => t.rank <= 30))
+  assert.ok(withReason.length >= 30)
+  assert.ok(tools.filter((t) => t.rank <= 30).every((t) => t.rankReason))
 })
 
 test('Junie is marked retiring, Codex has a free tier, and Perplexity has an official pricing link', () => {

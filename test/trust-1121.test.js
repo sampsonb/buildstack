@@ -102,10 +102,10 @@ test('/get-featured is a permanent redirect to /submit, and the sitemap lists th
 
 test('top 30 have one-line reasons on the tool page, in tools.json, and on /methodology', async () => {
   const withReason = tools.filter((t) => t.rankReason)
-  assert.deepEqual(withReason.map((t) => t.slug).sort(), byRank.slice(0, 30).map((t) => t.slug).sort())
+  for (const t of byRank.slice(0, 30)) assert.ok(t.rankReason, t.slug)
   const meth = (await get('/methodology')).html
   const json = JSON.parse((await get('/tools.json')).html)
-  for (const t of byRank.slice(0, 30)) {
+  for (const t of withReason) {
     assert.ok(t.rankReason.length > 20 && t.rankReason.length <= 170, `${t.slug} length ${t.rankReason.length}`)
     assert.ok(!/[\u2013\u2014]/.test(t.rankReason), `${t.slug} dash`)
     assert.ok(/^[A-Z].*[.]$/.test(t.rankReason), `${t.slug} sentence`)

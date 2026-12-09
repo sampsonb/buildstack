@@ -863,7 +863,7 @@
     "rank": 32,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-21",
+    "updated": "2026-12-09",
     "added": "2026-11-13",
     "tagline": "Open-source terminal coding agent from Alibaba, now merged with the Qoder agent harness in a 1.0 preview",
     "description": "Qwen Code is Alibaba's open-source coding agent for your terminal. You ask it in plain language to understand code, implement features, investigate problems, and run tests, review permission prompts before it runs tool actions, and inspect its changes with /diff. On November 11, 2026, Alibaba released Qwen Code 1.0 Preview, which brings the agent harness from its Qoder coding tool into Qwen Code for code understanding, implementation, debugging, and testing. The preview works with a paid Qwen Plus or Pro plan, multiple model providers, and custom compatible endpoints, ships native packages for macOS, Linux, and Windows that do not need a separate Node.js install, and supports resuming sessions and non-interactive runs for scripts and automation. Alibaba says some interfaces, settings, and behaviors may change during the preview.",
@@ -878,12 +878,13 @@
     "freeTier": true,
     "priceFrom": "Free",
     "freePlan": true,
-    "byoModel": true
+    "byoModel": true,
+    "rankReason": "A free, Apache 2.0 terminal coding agent from Alibaba; the agent costs nothing, but it runs on a Qwen Plus or Pro plan or your own API key."
   },
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-21",
+    "updated": "2026-12-09",
     "added": "2026-11-19",
     "slug": "junie",
     "name": "Junie by JetBrains",
@@ -893,18 +894,19 @@
     "priceFrom": "from $10/mo",
     "priceChecked": "2026-12-08",
     "pricingUrl": "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html",
-    "tagline": "JetBrains' coding agent, now part of JetBrains Air; the standalone plugin stops Dec 3, 2026",
-    "description": "Junie is JetBrains' AI coding agent, now retiring as a standalone plugin and living on as the coding agent in JetBrains Air. The Junie plugin is already off in 2026.3 and stops working Dec 3, 2026 on 2026.2. Junie CLI runs in your terminal and Junie Local runs inside JetBrains IDEs, and it is built on the IntelliJ IDEA engine. JetBrains says it works with 10+ models through bring-your-own-key, keeps you in control by letting you review and approve changes, and has a top result on the SWE-Rebench benchmark. Junie uses the JetBrains AI subscription for its quota.",
+    "tagline": "JetBrains' coding agent, now part of JetBrains Air; the standalone plugin was due to stop Dec 3, 2026",
+    "description": "Junie is JetBrains' AI coding agent, now retired as a standalone plugin and living on as the coding agent in JetBrains Air. The Junie plugin was already off in 2026.3 and was due to stop working Dec 3, 2026 on 2026.2. Junie CLI runs in your terminal and Junie Local runs inside JetBrains IDEs, and it is built on the IntelliJ IDEA engine. JetBrains says it works with 10+ models through bring-your-own-key, keeps you in control by letting you review and approve changes, and has a top result on the SWE-Rebench benchmark. Junie uses the JetBrains AI subscription for its quota.",
     "bestFor": [
       "developers who already use IntelliJ, PyCharm, or other JetBrains IDEs",
       "a terminal coding agent with any model",
       "reviewing and approving each agent change"
     ],
-    "pricingNote": "JetBrains is retiring the standalone Junie plugin, which stops working Dec 3, 2026, and the coding agent now lives in JetBrains Air. The JetBrains AI plans for individuals are AI Pro at $10 a month (10 AI credits per 30 days) and AI Ultimate at $30 a month (35 credits); organizations pay $20 and $60.",
+    "pricingNote": "JetBrains retired the standalone Junie plugin, which was due to stop working Dec 3, 2026, and the coding agent now lives in JetBrains Air. The JetBrains AI plans for individuals are AI Pro at $10 a month (10 AI credits per 30 days) and AI Ultimate at $30 a month (35 credits); organizations pay $20 and $60.",
     "strength": "A coding agent from the maker of IntelliJ that runs in JetBrains IDEs or the terminal and works with the model you choose.",
-    "watchOut": "The standalone Junie plugin stops working Dec 3, 2026. Regular use needs a paid JetBrains AI plan for credits.",
+    "watchOut": "The standalone Junie plugin was due to stop working Dec 3, 2026. Regular use needs a paid JetBrains AI plan for credits.",
     "rank": 33,
-    "status": "retiring"
+    "status": "retiring",
+    "rankReason": "JetBrains' coding agent for teams already in IntelliJ and other JetBrains IDEs, now living in JetBrains Air, with AI plans from $10 a month."
   },
   {
     "featured": false,
@@ -1013,7 +1015,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-21",
+    "updated": "2026-12-09",
     "added": "2026-11-21",
     "byoModel": false,
     "slug": "acrobat-ai-assistant",
@@ -1039,7 +1041,8 @@
       "summarize a pdf",
       "pdf"
     ],
-    "rank": 38
+    "rank": 38,
+    "rankReason": "Cited answers and summaries from PDFs inside Acrobat, which most offices already use, but it needs Acrobat Studio at $24.99 a month billed yearly."
   },
   {
     "featured": false,
@@ -1132,7 +1135,7 @@
     "rank": 42,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-28",
+    "updated": "2026-12-09",
     "added": "2026-10-15",
     "tagline": "AI search across scientific papers",
     "description": "Consensus searches academic papers and summarizes findings so you can see what research says on a question.",
@@ -1147,7 +1150,8 @@
     "freeTier": true,
     "priceFrom": "from $20/mo",
     "pricingUrl": "https://consensus.app/pricing/",
-    "priceChecked": "2026-12-01"
+    "priceChecked": "2026-12-01",
+    "rankReason": "Searches scientific papers and sums up what the studies say with a link to each one, with a free plan and Pro at $20 a month."
   },
   {
     "slug": "elicit",
@@ -1399,26 +1403,28 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-22",
+    "updated": "2026-12-09",
     "added": "2026-11-22",
     "slug": "paperpal",
     "name": "Paperpal",
     "url": "https://paperpal.com",
     "category": "research",
-    "freeTier": false,
-    "priceFrom": "See pricing",
+    "freeTier": true,
+    "priceFrom": "from $25/mo",
     "pricingUrl": "https://paperpal.com/pricing",
     "tagline": "Academic writing and language checks for research papers",
-    "description": "Paperpal is an academic writing assistant for research papers, with language checks and related research tools. The official pricing page invites teams to start a free trial and to contact the company. Starting prices were not shown in the public pricing HTML today.",
+    "description": "Paperpal is an academic writing assistant for research papers, with language checks and related research tools. A free plan covers 200 grammar edits a month, Prime and Pro add the full toolset, and teams and institutions can contact Paperpal for a free trial.",
     "bestFor": [
       "language checks on a research paper",
       "academic writing assistance",
-      "a team trial if you contact Paperpal"
+      "a free plan for light grammar checks"
     ],
-    "pricingNote": "The pricing page offers a free trial for teams and a contact path. A starting price was not shown on the public page today, so the price is unchecked.",
+    "pricingNote": "Free plan at $0 with 200 grammar edits a month and no card needed; Prime is $25 a month, or $12 a month billed yearly ($144); Pro is $59 a month, or $29 a month billed yearly ($348); teams and institutions can contact Paperpal for a free trial",
     "strength": "An academic writing assistant with an official pricing page, though no starting price is published there today.",
-    "watchOut": "Starting prices were not shown on the official pricing page today, so the listing does not claim a number.",
-    "rank": 53
+    "watchOut": "The low Prime and Pro prices need yearly billing; paid monthly they cost about twice as much, and the free plan stops at 200 grammar edits a month.",
+    "rank": 53,
+    "priceChecked": "2026-12-09",
+    "freePlan": true
   },
   {
     "slug": "sciground",
@@ -1701,7 +1707,7 @@
     "category": "images",
     "freeTier": true,
     "priceFrom": "from $12/mo",
-    "priceChecked": "2026-11-25",
+    "priceChecked": "2026-12-09",
     "pricingUrl": "https://www.recraft.ai/docs/plans-and-billing/paid-plans",
     "tagline": "Image generator for design work that makes raster images and vector graphics",
     "description": "Recraft is an AI image generator aimed at designers and brands. Its current model, Recraft V4, is available on every plan including Free and makes both raster images and vector graphics, with a Pro version for higher quality. It is also available through an API.",
@@ -1800,7 +1806,7 @@
     "category": "images",
     "freeTier": true,
     "priceFrom": "from $0.01/credit",
-    "priceChecked": "2026-11-19",
+    "priceChecked": "2026-12-09",
     "pricingUrl": "https://docs.stability.ai/pricing",
     "tagline": "Open-weight image models from Stability AI, plus hosted Stable Image services through an API",
     "description": "Stable Diffusion is Stability AI's family of image models. Stable Diffusion 3.5 (Large, Large Turbo, and Medium) is available as downloadable weights under the Stability AI Community License, and the Stability AI API offers hosted services such as Stable Image Ultra, the flagship built on Stable Diffusion 3.5 Large, and Stable Image Core, plus editing, upscaling, and 3D tools. Stability AI's developer platform also offers Stable Audio.",
@@ -2020,7 +2026,7 @@
     "rank": 78,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-20",
+    "updated": "2026-12-09",
     "added": "2026-11-01",
     "tagline": "Design platform with AI for graphics, social posts, and presentations",
     "description": "Canva is a browser and mobile design platform for social graphics, presentations, videos, documents, and print, with templates, brand kits, and built-in AI through Canva AI. On October 29, 2026, Canva announced Canva Brush, a vision-language model for design built by its Canva Research lab. Brush handles supported design edits in Canva AI: it can restyle images, make changes across a multi-page design, and remix an asset into another format, such as turning a slide into an Instagram graphic, and everything it makes stays editable. Canva says Brush is up to 69% faster for general design edits and 46% lower in cost per edit than its previous design agent. It is available to Canva Pro subscribers by choosing Brush in the Canva AI model menu, with wider availability coming soon. A week earlier Canva launched Canva Craft, its first image generation model.",
@@ -2034,12 +2040,13 @@
     "watchOut": "Prices vary by region; Pro and Business add much more AI use than Free, with an optional AI Pass add-on.",
     "freeTier": true,
     "priceFrom": "See pricing",
-    "pricingUrl": "https://www.canva.com/pricing/"
+    "pricingUrl": "https://www.canva.com/pricing/",
+    "rankReason": "A free design platform with Canva AI inside templates, slides, and social posts; AI is one part of a design tool here, so it sits mid-list in Images."
   },
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-21",
+    "updated": "2026-12-09",
     "added": "2026-11-21",
     "byoModel": false,
     "slug": "adobe-express",
@@ -2066,7 +2073,8 @@
       "social posts",
       "flyer"
     ],
-    "rank": 79
+    "rank": 79,
+    "rankReason": "A free design app with Adobe Firefly generative tools for social posts and flyers, with Premium at $9.99 a month when you need more credits."
   },
   {
     "featured": false,
@@ -4285,7 +4293,7 @@
     "rank": 167,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-21",
+    "updated": "2026-12-09",
     "added": "2026-11-07",
     "tagline": "Thinking Machines model for agentic coding, vision, and fine-tuning on Tinker",
     "description": "Inkling 2 Small is the second-generation model from Thinking Machines Lab, introduced November 5, 2026. It is a mixture-of-experts model with 594B total parameters and 17B active, with image input and variable effort settings, trained for long-horizon agentic coding, visual web and game building, and knowledge work such as finance and legal tasks. At launch it runs on Tinker for inference and fine-tuning with closed weights; Thinking Machines says it intends to release the full weights under Apache 2.0 after external safety testing. It does not support audio, and the company notes it is less optimized for chat.",
@@ -4299,7 +4307,9 @@
     "watchOut": "Tinker serverless inference is in beta; fine-tuning is billed separately at $1.50 or $3.00 per 1M training tokens depending on context length.",
     "freeTier": false,
     "priceFrom": "API from $0.30/1M in",
-    "type": "api-model"
+    "type": "api-model",
+    "pricingUrl": "https://thinkingmachines.ai/tinker/pricing",
+    "priceChecked": "2026-12-09"
   },
   {
     "featured": false,
@@ -4615,7 +4625,7 @@
     "rank": 180,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-17",
+    "updated": "2026-12-09",
     "added": "2026-11-17",
     "tagline": "Proton's private AI assistant as a desktop agent with Connectors, Schedules, and Skills",
     "description": "Lumo Desktop is the Windows, macOS, and Linux app for Proton's privacy-focused Lumo assistant, released on November 17, 2026. It adds three features that turn Lumo into an agent. Connectors let it find information and take action in local tools (filesystem access, shell execution, and browser content fetching), Proton Mail through Proton Mail Bridge, services such as Google Drive, Dropbox, Slack, Jira, and Confluence, and your own local or remote MCP servers. For each connector you choose which actions run automatically, which ask first, and which are blocked. Schedules run a task once or on a recurring basis, such as a weekly inbox summary, and Skills save reusable instructions, templates, and reference files (Custom Lumos are migrated to Skills automatically). Proton says chats and connectors are covered by zero-access encryption and never used to train models, and it publishes the desktop source code.",
@@ -4624,12 +4634,13 @@
       "an assistant that asks before it sends or deletes",
       "connecting a desktop AI to your own MCP servers"
     ],
-    "pricingNote": "Free plan with usage limits on chats, uploads, images, and projects; Lumo Plus adds unlimited chats, extended history, and large file uploads; Lumo for Business is available through Lumo Professional or Proton Workspace",
+    "pricingNote": "Free plan with usage limits on chats, uploads, images, and projects; Lumo Plus is $12.99 a month, or $9.99 a month billed yearly ($119.88), with more Max model usage, more messages and chat history, more image generations, and unlimited projects; Lumo for Business is available through Lumo Professional or Proton Workspace",
     "strength": "Desktop agent with per-action permissions for every connector, plus schedules and reusable skills, from a privacy-first provider.",
     "watchOut": "Connector actions are set to auto-approve by default, so tighten permissions before connecting mail or shell access.",
     "freeTier": true,
-    "priceFrom": "See pricing",
-    "pricingUrl": "https://proton.me/lumo/pricing"
+    "priceFrom": "from $12.99/mo",
+    "pricingUrl": "https://proton.me/lumo/pricing",
+    "priceChecked": "2026-12-09"
   },
   {
     "slug": "joveo-tandem",
@@ -4689,7 +4700,7 @@
     "freeTier": false,
     "priceFrom": "from $0.05/min",
     "pricingUrl": "https://vapi.ai/pricing",
-    "priceChecked": "2026-11-25",
+    "priceChecked": "2026-12-09",
     "tagline": "Developer platform for building, deploying, and monitoring AI phone and voice agents",
     "description": "Vapi is a platform for building voice agents that make and take phone calls. You configure the voice, conversation flow, telephony, and tools, then test and monitor calls on a hosted platform. Model, transcriber, and voice costs are passed through at the provider price, plus a Vapi hosting fee. You start at $0 with $5 in free credits, then pay per minute, or add a Core, Pro, or Premier success package. There is no lasting free plan.",
     "bestFor": [
@@ -4939,7 +4950,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-21",
+    "updated": "2026-12-09",
     "added": "2026-11-21",
     "byoModel": false,
     "slug": "voiceflow",
@@ -4950,17 +4961,17 @@
     "freePlan": false,
     "priceFrom": "Contact sales",
     "pricingUrl": "https://www.voiceflow.com/pricing",
-    "priceChecked": "2026-11-21",
+    "priceChecked": "2026-12-09",
     "tagline": "Platform for building and shipping AI chat and phone assistants",
-    "description": "Voiceflow is a platform for building, testing, and shipping customer support chat and phone assistants. Teams write instructions, playbooks, and workflows, ground answers in a knowledge base, and deploy a chat widget, a phone number, SMS, or an API. Atlas can help build and improve an agent from a plain-language request. Voiceflow does not publish list prices; billing is a plan fee plus credits, and you request pricing or book a demo.",
+    "description": "Voiceflow is a platform for building, testing, and shipping customer support chat and phone assistants. Teams write instructions, playbooks, and workflows, ground answers in a knowledge base, and deploy a chat widget, a phone number, SMS, or an API. Atlas can help build and improve an agent from a plain-language request. Voiceflow does not publish list prices; you can start a free trial or contact sales.",
     "bestFor": [
       "building a customer support chatbot",
       "chat and phone assistants from one builder",
       "teams that want control over conversation flows"
     ],
-    "pricingNote": "No public list prices; billing is a monthly plan fee, optional add-ons, and usage credits across Free, Pro, Business, and Enterprise; the Free plan has a one-time credit grant that does not renew, so it is not a lasting free plan; request pricing or book a demo",
+    "pricingNote": "No public list prices; the official pricing page offers a free trial with no credit card required and a Contact sales path for businesses and enterprise teams",
     "strength": "One builder for chat and phone assistants, with workflows you can control and a knowledge base for answers.",
-    "watchOut": "List prices are not published, and the free credits are a one-time grant, so production use means talking to sales or paying a plan you can only see in the app.",
+    "watchOut": "List prices are not published, so production use means talking to sales or paying a plan you can only see in the app.",
     "keywords": [
       "customer support chatbot",
       "chatbot"
@@ -5679,7 +5690,7 @@
     "freeTier": false,
     "priceFrom": "from $0.0043/min",
     "pricingUrl": "https://deepgram.com/pricing",
-    "priceChecked": "2026-11-26"
+    "priceChecked": "2026-12-09"
   },
   {
     "featured": false,
@@ -6183,14 +6194,14 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-20",
+    "updated": "2026-12-09",
     "added": "2026-11-20",
     "slug": "quillbot",
     "name": "QuillBot",
     "url": "https://quillbot.com",
     "category": "writing",
     "freeTier": true,
-    "priceFrom": "See pricing",
+    "priceFrom": "from $8.33/mo",
     "pricingUrl": "https://quillbot.com/premium",
     "tagline": "Writing assistant for paraphrasing, grammar, and citations, with a free plan",
     "description": "QuillBot is a writing assistant used for paraphrasing, grammar checks, summaries, citations, and related writing tasks, with extensions for Chrome, Word, and desktop apps. It also adds AI chat and design tools in the same account. A free plan covers basic paraphrasing and summaries with word limits; Premium unlocks higher limits and extra modes. QuillBot says tens of millions of writers use it, including students and professionals.",
@@ -6199,10 +6210,11 @@
       "grammar and citation help",
       "drafting essays, emails, and reports"
     ],
-    "pricingNote": "Free plan with limited paraphrasing (up to 125 words) and summaries (up to 1,200 words); Premium is sold as monthly, quarterly, or annual plans, and the price varies by region on quillbot.com/premium",
+    "pricingNote": "Free plan with limited paraphrasing (up to 125 words) and summaries (up to 1,200 words); Premium is $8.33 USD a month billed annually (the page shows annual billing at 58% off); prices can vary by region",
     "strength": "A well-known free writing assistant for paraphrase, grammar, and citations, especially for students.",
-    "watchOut": "Free limits are tight, and Premium prices vary by region, so check the official Premium page for your local price.",
-    "rank": 241
+    "watchOut": "Free limits are tight, the $8.33 Premium price needs annual billing, and prices can vary by region.",
+    "rank": 241,
+    "priceChecked": "2026-12-09"
   },
   {
     "slug": "notion-ai",
@@ -6475,7 +6487,7 @@
     "freePlan": false,
     "priceFrom": "See pricing",
     "pricingUrl": "https://writer.com/plans/",
-    "priceChecked": null,
+    "priceChecked": "2026-12-09",
     "tagline": "Enterprise AI platform for on-brand content and agent workflows",
     "description": "WRITER is an enterprise AI platform where teams create on-brand content and run repeatable work through WRITER Agent, a single interface for chat and automation, and Playbooks that turn a task into a reusable workflow. Personality profiles, style guides, and data grounding keep output in the company voice and rules, with admin controls, approvals, and compliance reports (SOC 2 Type II, HIPAA) for larger companies.",
     "bestFor": [
@@ -6571,7 +6583,7 @@
     "rank": 256,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-10-20",
+    "updated": "2026-12-09",
     "added": "2026-10-20",
     "tagline": "Always-on agent that keeps your docs in sync with your code",
     "description": "Autopilot is Mintlify's always-on documentation agent, launched in beta October 20, 2026. It watches your repos and the systems around them, such as Slack, your project tracker, and support tickets, drafts doc updates when code merges or the same question keeps coming in, and opens a pull request for your team to review. Nothing publishes until someone merges, and it learns your team's tone and update habits from the PRs you review.",
@@ -6580,12 +6592,13 @@
       "drafting docs from merged code",
       "answering repeated support questions in docs"
     ],
-    "pricingNote": "Beta on Mintlify Pro and Enterprise plans; 250 credits per PR it opens or updates, and runs with nothing to update cost nothing",
+    "pricingNote": "Autopilot comes with Mintlify Starter ($150 a month billed annually or $180 monthly, with 5,000 credits a month), Pro ($450 billed annually or $540 monthly, with 10,000 credits), and Enterprise; each run that updates your docs costs 250 credits, runs with nothing to update cost nothing, and extra credits are $0.01 each; it is not on the Free plan; new accounts get a 14-day Pro trial with no card",
     "strength": "Always-on agent that keeps your docs in sync with your code, opening or updating PRs.",
-    "watchOut": "It is in beta on Mintlify Pro and Enterprise plans only; it uses 250 credits per PR it opens or updates.",
+    "watchOut": "It is not on the Free plan; Starter at $150 a month billed annually is the cheapest way in, and each docs update uses 250 credits.",
     "freeTier": false,
-    "priceFrom": "See pricing",
-    "pricingUrl": "https://www.mintlify.com/pricing"
+    "priceFrom": "from $150/mo",
+    "pricingUrl": "https://www.mintlify.com/pricing",
+    "priceChecked": "2026-12-09"
   },
   {
     "slug": "tk-medium",
