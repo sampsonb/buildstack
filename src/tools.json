@@ -948,7 +948,7 @@
     "freePlan": true,
     "priceFrom": "from $16/mo",
     "pricingUrl": "https://base44.com/pricing",
-    "priceChecked": "2026-11-26",
+    "priceChecked": "2026-12-10",
     "tagline": "AI app builder that turns a chat description into a working web app with a database and sign-in",
     "description": "Base44 builds full web apps from a plain-language description. Each app comes with authentication, a database, and backend functions built in, and you keep refining it by chatting. Paid plans add unlimited apps, in-app code edits, a choice of AI model, custom domains (with a free domain for the first year), and GitHub integration. Usage is counted in message credits for AI requests and integration credits for actions your app runs.",
     "bestFor": [
@@ -2210,7 +2210,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-05",
+    "updated": "2026-12-10",
     "added": "2026-12-05",
     "byoModel": false,
     "category": "images",
@@ -2220,8 +2220,8 @@
     "freeTier": true,
     "freePlan": true,
     "priceFrom": "from $12.49/mo",
-    "pricingUrl": null,
-    "priceChecked": null,
+    "pricingUrl": "https://creator.nightcafe.studio/pricing",
+    "priceChecked": "2026-12-10",
     "tagline": "AI art generator and community with many image and video models in one place",
     "description": "NightCafe is an AI image generator and creative community. It gives you 50+ image models, including Nano Banana Pro, GPT Image, Seedream, and Flux, plus AI video models, and adds daily challenges, a public feed, community fine-tuned models, consistent characters, and templates. You can use it free with credits earned through daily activity, or subscribe to NightCafe PRO for monthly fast credits and unlimited generations on selected models.",
     "bestFor": [
@@ -2320,7 +2320,7 @@
     "rank": 89,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-28",
+    "updated": "2026-12-10",
     "added": "2026-10-15",
     "tagline": "AI video generation from Kuaishou",
     "description": "Kling AI generates video from text and images with competitive motion quality for short-form creative clips. Paid plans add professional mode, watermark removal, video extension, and higher monthly credit allotments.",
@@ -2329,13 +2329,13 @@
       "image-to-video",
       "social content"
     ],
-    "pricingNote": "Free Basic plan; Standard $10 a month or $120 a year (660 credits a month); Pro $37 a month or $444 a year (3,000 credits); Premier $207 a month or $2,484 a year (18,000 credits, other credit sizes offered); Ultra+ $619 a month or $7,428 a year (57,000 credits); as of November 28, 2026 new subscribers get 50% off the first year or 35% off the first 3 months, and the offer text says monthly plans then renew at $8.80, $32.56, $181.99, and $544.99",
+    "pricingNote": "Free Basic plan; Standard $10 a month or $120 a year (660 credits a month); Pro $37 a month or $444 a year (3,000 credits); Premier $207 a month or $2,484 a year (18,000 credits, other credit sizes offered); Ultra+ $619 a month or $7,428 a year (57,000 credits); as of December 10, 2026 the page shows 34% off yearly plans ($79.20, $293.04, $1,639.99, and $4,902.99 a year, which it says then renew at those prices) and 30% off the first month of monthly plans ($6.99, $25.99, $144.99, and $432.99), after which monthly plans renew at $8.80, $32.56, $181.99, and $544.99",
     "strength": "AI video generation from Kuaishou for short clips, image-to-video, and social content.",
     "watchOut": "Paid plans are listed as yearly totals; professional mode, watermark removal, and video extension are on paid plans.",
     "freeTier": true,
     "priceFrom": "from $10/mo",
     "pricingUrl": "https://kling.ai/app/membership/membership-plan",
-    "priceChecked": "2026-11-28"
+    "priceChecked": "2026-12-10"
   },
   {
     "slug": "veo-3-1",
@@ -4784,7 +4784,7 @@
     "rank": 186,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-10-28",
+    "updated": "2026-12-10",
     "added": "2026-10-28",
     "tagline": "Visual automation and AI agents across 3,500+ apps",
     "description": "Make is a visual automation platform. You build workflows, called scenarios, and AI agents by prompting, dragging and dropping, or from an AI chat such as Claude or ChatGPT through the Make MCP server, then connect them to more than 3,500 apps or any service with an API. You can add JavaScript or Python where you need it, and Make shows every running workflow in one view. It is used by over 500,000 teams, according to Make.",
@@ -4793,11 +4793,11 @@
       "AI agents with tools and limits you set",
       "automations you can build from a chat"
     ],
-    "pricingNote": "Free plan with 1,000 credits a month, no card and no time limit (most actions use 1 credit); paid Core, Pro, and Teams plans add credits, and Enterprise is custom",
-    "strength": "Visual automation and AI agents across 3,500+ apps, with a lasting free plan and no card required.",
-    "watchOut": "The free plan includes 1,000 credits a month, and most actions use 1 credit; paid plan prices are not listed here.",
+    "pricingNote": "Free plan with 1,000 credits a month and a 15-minute minimum between runs (most actions use 1 credit); billed annually at 10,000 credits a month, Core is $12, Pro $21, and Teams $38 a month, and the page says annual billing saves 25%; plans with more credits cost more; Enterprise is custom",
+    "strength": "Visual automation and AI agents across 3,500+ apps, with a lasting free plan.",
+    "watchOut": "The free plan stops at 1,000 credits a month and runs scenarios at most every 15 minutes; paid prices scale with the credits you pick, and the $12 Core price needs annual billing.",
     "freeTier": true,
-    "priceFrom": "See pricing"
+    "priceFrom": "from $12/mo"
   },
   {
     "slug": "copilot-studio",
@@ -5424,7 +5424,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-22",
+    "updated": "2026-12-10",
     "added": "2026-11-22",
     "slug": "tldv",
     "name": "tl;dv",
@@ -5433,16 +5433,18 @@
     "freeTier": true,
     "priceFrom": "Free",
     "tagline": "Meeting recorder with a free forever plan for transcripts and clips",
-    "description": "tl;dv records and transcribes meetings, and it can turn them into clips and notes. The official homepage advertises a Free forever plan. Paid plan prices were not shown on the public pricing HTML today.",
+    "description": "tl;dv records and transcribes meetings, and it can turn them into clips and notes. Its Free forever plan includes unlimited recordings and transcription in 100+ languages; Pro and Business add unlimited AI notes, integrations, and team insights.",
     "bestFor": [
       "recording and transcribing meetings for free",
       "clipping highlights from a call",
       "meeting notes without a paid plan"
     ],
-    "pricingNote": "The official homepage advertises Free forever. Paid prices were not shown on the public pricing page today, so they are unchecked.",
-    "strength": "A meeting recorder whose official homepage advertises a lasting free plan.",
-    "watchOut": "Paid plan prices were not readable on the official pricing page today.",
-    "rank": 211
+    "pricingNote": "Free forever plan at $0 with unlimited recordings and transcription in 100+ languages, plus a limited number of meetings with AI notes and Ask AI queries (10 each, per the page); Pro is $18 and Business $29 a seat a month billed annually (the page says up to 40% off yearly); Enterprise is custom",
+    "strength": "A meeting recorder with a lasting free plan that keeps unlimited recordings and transcripts.",
+    "watchOut": "The free plan limits AI notes and Ask AI to a handful of meetings, and the $18 Pro and $29 Business prices are per seat with annual billing.",
+    "rank": 211,
+    "priceChecked": "2026-12-10",
+    "pricingUrl": "https://tldv.io/pricing/"
   },
   {
     "featured": false,
@@ -6529,7 +6531,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-19",
+    "updated": "2026-12-10",
     "added": "2026-11-19",
     "slug": "udio",
     "name": "Udio",
@@ -6544,10 +6546,12 @@
       "trying song ideas and styles",
       "sharing songs by link"
     ],
-    "pricingNote": "Free plan with 10 credits a day and a 100 credit monthly limit; Standard includes 2,400 credits a month and Pro includes 6,000 credits a month; credits reset monthly and do not roll over",
+    "pricingNote": "Free plan with 10 credits a day and a 100 credit monthly limit, no card required; Standard is $10 a month, or $8 a month billed annually ($96), with 2,400 credits a month and a free trial; Pro is $30 a month, or $24 a month billed annually ($288), with 6,000 credits a month; credits reset monthly and do not roll over; extra credits cost $3 for 100 or $25 for 1,000",
     "strength": "Song generation from a prompt with a free daily credit allowance and higher limits on paid plans.",
     "watchOut": "Downloads of audio, video, and stems are disabled on every plan, so songs can be shared by link but not saved as files.",
-    "rank": 254
+    "rank": 254,
+    "priceChecked": "2026-12-10",
+    "pricingUrl": "https://www.udio.com/pricing"
   },
   {
     "featured": false,
@@ -6657,7 +6661,7 @@
     "rank": 259,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-19",
+    "updated": "2026-12-10",
     "added": "2026-11-19",
     "tagline": "Browser app for writing novels with AI, now with an Autopilot mode that keeps the story going on its own",
     "description": "KudoNovel is a browser app for writing novels with its built-in AI, KudoAI. On November 18, 2026 it launched Autopilot: you press one button on an empty paragraph, it drafts where the story is heading (you can edit that direction or leave it to KudoAI), then writes three beats in a row in full prose, pausing so you can continue or take over. Every six beats it proposes a fresh direction to confirm. It writes with a story bible of characters, places, and events plus a running summary of the book, both kept up to date as you write. Everything it writes is ordinary editable text, and one step clears or undoes an Autopilot run. It works in modern browsers on computers and phones, in 22 languages.",
@@ -6666,11 +6670,13 @@
       "getting unstuck mid-chapter",
       "fan fiction and serialized stories"
     ],
-    "pricingNote": "Free sign-up with no card and one KudoAI credit after confirming your email; one-off credit packs from $3.50, no subscription",
+    "pricingNote": "Free sign-up with no card and one KudoAI credit after confirming your email; one-off credit packs of 100 credits for $3.50, 500 for $7.50, and 1,000 for $12.50, with no subscription, and credits never expire",
     "strength": "Writes a novel forward beat by beat from your story bible and book summary, with every word left editable and undoable.",
     "watchOut": "Runs on credits, and the free tier is a single credit; KudoNovel says it adds no content filter of its own.",
     "freeTier": true,
-    "priceFrom": "Credits from $3.50"
+    "priceFrom": "Credits from $3.50",
+    "priceChecked": "2026-12-10",
+    "pricingUrl": "https://kudonovel.com/pricing"
   },
   {
     "slug": "openai-whisper",

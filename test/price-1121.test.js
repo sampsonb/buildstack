@@ -72,7 +72,7 @@ test('RSS feed lists each change, has autodiscovery, and /feed.xml redirects to 
   assert.ok((await get('/llms.txt')).html.includes('https://buildstack.tier11.com/price-changes/rss.xml'))
 })
 
-test('non-giant tool pages use a pricing-intent title and a two-line answer; giants keep name and tagline', async () => {
+test('non-giant tool pages use a pricing-intent title and a two-line answer; giants keep name and tagline (answer only when checked, 2026-12-10)', async () => {
   for (const slug of GIANTS) {
     const t = tools.find((x) => x.slug === slug)
     assert.ok(t, slug)
@@ -80,7 +80,7 @@ test('non-giant tool pages use a pricing-intent title and a two-line answer; gia
     assert.equal(status, 200, slug)
     const title = decode(html.match(/<title>([^<]+)<\/title>/)[1])
     assert.equal(title, `${t.name}: ${t.tagline} | BuildStack`, slug)
-    assert.equal(html.includes('class="price-lead"'), false, slug)
+    assert.equal(html.includes('class="price-lead"'), Boolean(t.priceChecked && t.pricingUrl), slug)
     assert.match(html, new RegExp(`<h1>${t.name.replace(/[()]/g, '\\$&')}</h1>`))
   }
   const GSC_REWRITES = new Set(['deepgram', 'inkling-2-small', 'dia', 'zed', 'vapi'])

@@ -496,8 +496,11 @@ function toolPageTitle(t) {
   if (isGiant(t)) return `${t.name}: ${t.tagline} | ${NAME}`
   return `${t.name} pricing: ${titlePrice(t) || 'free plan and starting price'} | ${NAME}`
 }
+// Giants (2026-12-10) get the answer too, but only with a checked price and its official pricing
+// link, so the first two lines under the name always carry a verified answer; their titles stay
+// name plus tagline.
 function priceLead(t) {
-  if (isGiant(t)) return ''
+  if (isGiant(t) && !(t.priceChecked && t.pricingUrl)) return ''
   const plan = typeof t.freePlan === 'boolean' ? (t.freePlan ? 'yes' : 'no') : typeof t.freeTier === 'boolean' ? (t.freeTier ? 'yes' : 'no') : 'see the official site'
   const start = String(t.priceFrom || '').trim() || 'See pricing'
   const link = t.pricingUrl

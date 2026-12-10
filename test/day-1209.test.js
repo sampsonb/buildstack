@@ -53,7 +53,7 @@ test('Dec 9 price re-check facts', () => {
   assert.match(by['mintlify-autopilot'].pricingNote, /250 credits/)
   assert.doesNotMatch(by.junie.tagline, /stops Dec 3/)
   assert.equal(tools.length, 267)
-  assert.equal(tools.filter((t) => t.priceChecked && t.pricingUrl).length, 177)
+  assert.equal(tools.filter((t) => t.priceChecked && t.pricingUrl).length, 181)
   assert.equal(/[\u2013\u2014]/.test(JSON.stringify(tools)), false)
 })
 

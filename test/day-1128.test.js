@@ -51,8 +51,8 @@ test('price lists and vs price tables link a tool\'s logged price change', async
 })
 
 test('Kling note uses the official regular prices and names the launch offer', () => {
-  assert.equal(by.kling.priceChecked, '2026-11-28')
+  assert.ok(by.kling.priceChecked >= '2026-12-10')
   assert.equal(by.kling.priceFrom, 'from $10/mo')
   assert.ok(by.kling.pricingNote.includes('$120 a year'))
-  assert.ok(by.kling.pricingNote.includes('50% off the first year'))
+  assert.ok(by.kling.pricingNote.includes('34% off yearly plans'))
 })

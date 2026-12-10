@@ -28,7 +28,7 @@ const ADDED = [
   ['aider', 'Aider', 'https://aider.chat', 'coding', true, false],
   ['coderabbit', 'CodeRabbit', 'https://www.coderabbit.ai', 'coding', false, true],
   ['krisp', 'Krisp', 'https://krisp.ai', 'voice', false, true],
-  ['tldv', 'tl;dv', 'https://tldv.io', 'voice', true, false],
+  ['tldv', 'tl;dv', 'https://tldv.io', 'voice', true, true],
   ['notta', 'Notta', 'https://www.notta.ai', 'voice', true, true],
   ['murf', 'Murf', 'https://murf.ai', 'voice', true, false],
   ['speechify', 'Speechify', 'https://speechify.com', 'voice', true, true],
@@ -74,7 +74,7 @@ test('2026-11-22 added tools have official urls, honest flags, and checked price
       assert.equal(t.priceChecked, undefined, slug)
     }
   }
-  assert.equal(tools.filter((t) => t.priceChecked && t.pricingUrl).length, 177)
+  assert.equal(tools.filter((t) => t.priceChecked && t.pricingUrl).length, 181)
 })
 
 test('2026-11-22 added tools sit in the intended bands, with neighbors in order', () => {
