@@ -38,7 +38,7 @@ test('Dec 2 adds are placed honestly, never read affiliate, and checked only whe
   assert.match(by['fish-audio-s3-pro'].pricingNote, /\$15 per 1M UTF-8 bytes/)
   assert.match(by.rytr.pricingNote, /Personal \$19 a month .*Pro \$49 a month .*the \$9 Lite writing plan is no longer offered/)
   assert.match(by['hemingway-editor'].pricingNote, /\$25 a month or \$100 a year \(\$8\.33 a month\)/)
-  assert.equal(by.n8n.priceChecked, '2026-12-02')
+  assert.ok(by.n8n.priceChecked >= '2026-12-02')
   assert.match(by.n8n.pricingNote, /20 euros and Pro 50 euros/)
 })
 

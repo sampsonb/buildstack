@@ -30,7 +30,7 @@ test('every logged change points at a listed tool and an official https source, 
   const dates = [...block.matchAll(/date: '(\d{4}-\d{2}-\d{2})'/g)].map((m) => m[1])
   assert.ok(slugs.length >= 1 && slugs.length === dates.length)
   for (const s of slugs) assert.ok(tools.some((t) => t.slug === s), s)
-  for (const d of dates) assert.ok(d <= '2026-12-08', d)
+  for (const d of dates) assert.ok(d <= '2026-12-11', d)
   for (const m of block.matchAll(/source: '([^']+)'/g)) assert.match(m[1], /^https:\/\//)
 })
 

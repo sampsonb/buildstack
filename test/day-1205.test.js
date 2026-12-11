@@ -19,7 +19,8 @@ test('homepage shows the three latest logged price changes, each linked to its p
   assert.ok(sec.includes('<h2>Latest AI price changes</h2>'))
   const links = [...sec.matchAll(/<li><a href="(\/price-changes\/[a-z0-9-]+)">/g)].map((m) => m[1])
   assert.equal(links.length, 3)
-  assert.ok(links.includes('/price-changes/veed-2026-12-05') && links.includes('/price-changes/rytr-2026-12-05'))
+  // 2026-12-11: VEED's Dec 11 change is now newest, so the Dec 5 VEED entry dropped off the home list.
+  assert.ok(links.includes('/price-changes/veed-2026-12-11') && links.includes('/price-changes/rytr-2026-12-05'))
   // 2026-12-08: Ideogram is now the newest logged change, so Captions (Nov 30) dropped off the home list.
   assert.ok(links.includes('/price-changes/ideogram-2026-12-08'))
   assert.ok(sec.includes('href="/price-changes/rss.xml"'))
@@ -33,14 +34,16 @@ test('VEED and Rytr changes are logged with official sources and match the listi
   const v = (await get('/price-changes/veed-2026-12-05')).html
   assert.ok(v.includes('$29 per user a month billed yearly') && v.includes('$22 per user a month billed yearly'))
   assert.ok(v.includes('https://www.veed.io/pricing'))
-  assert.match(by.veed.pricingNote, /Pro is \$22 per user a month billed yearly/)
+  // 2026-12-11: Pro billed yearly moved again, to $23 (logged as /price-changes/veed-2026-12-11).
+  assert.match(by.veed.pricingNote, /Pro is \$23 per user a month billed yearly/)
   const r = (await get('/price-changes/rytr-2026-12-05')).html
   assert.ok(r.includes('Lite at $9 a month') && r.includes('Personal at $19 a month'))
   assert.ok(r.includes('https://rytr.me/pricing'))
   assert.equal(by.rytr.priceFrom, 'from $19/mo')
   for (const s of ['veed', 'rytr']) {
-    assert.equal(by[s].priceChecked, '2026-12-05', s)
-    assert.ok((await get(`/tool/${s}`)).html.includes(`/price-changes/${s}-2026-12-05`), s)
+    assert.ok(by[s].priceChecked >= '2026-12-05', s)
+    // 2026-12-11: the tool page shows the newest logged change (VEED: Dec 11).
+    assert.ok((await get(`/tool/${s}`)).html.includes(`/price-changes/${s}-${s === 'veed' ? '2026-12-11' : '2026-12-05'}`), s)
   }
   const feed = (await get('/price-changes/rss.xml')).html
   assert.ok(feed.includes('/price-changes/veed-2026-12-05') && feed.includes('/price-changes/rytr-2026-12-05'))

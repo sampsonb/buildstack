@@ -35,7 +35,8 @@ test('rank reasons below the top 30 only on pages that were already indexable', 
 
 test('sitemap is unchanged at 112 URLs and still has no dates in titles', async () => {
   const xml = (await get('/sitemap.xml')).html
-  assert.equal((xml.match(/<loc>/g) || []).length, 112)
+  // 2026-12-11: 113, the only addition is the VEED price-change permalink (/price-changes/veed-2026-12-11).
+  assert.equal((xml.match(/<loc>/g) || []).length, 113)
   for (const s of NEW) assert.ok(xml.includes(`/tool/${s}<`), s)
   assert.ok((await get('/tool/wix-studio-two')).html.includes(NOINDEX))
 })

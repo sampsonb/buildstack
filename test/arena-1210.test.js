@@ -50,5 +50,5 @@ test('pages render, indexing as before, no em dash', async () => {
     assert.equal(noindex, !['claude', 'chatgpt', 'gemini'].includes(s), s)
   }
   const sm = (await get('/sitemap.xml')).html
-  assert.equal((sm.match(/<loc>/g) || []).length, 112)
+  assert.equal((sm.match(/<loc>/g) || []).length, 113) // 2026-12-11: plus the VEED price-change permalink
 })

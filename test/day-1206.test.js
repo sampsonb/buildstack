@@ -32,7 +32,7 @@ test('Dec 6 adds are placed honestly, checked only where the official page match
   for (const s of ['liner', 'anara', 'paperguide']) {
     const t = by[s]
     assert.equal(t.category, 'research', s)
-    assert.equal(t.priceChecked, '2026-12-06', s)
+    assert.ok(t.priceChecked >= '2026-12-06', s)
     assert.match(t.pricingUrl, /^https:\/\//, s)
     assert.equal(t.affiliate, false, s)
     assert.equal(t.featured, false, s)

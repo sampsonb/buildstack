@@ -329,6 +329,11 @@ const SECTION_DATES = {
   '/money': '2026-12-08',
   '/rank-changelog': '2026-11-23',
   '/vs': '2026-11-23',
+  '/vs/otter-vs-fireflies': '2026-12-11',
+  '/vs/lovable-vs-bolt': '2026-12-11',
+  '/vs/cursor-vs-windsurf': '2026-12-11',
+  '/vs/runway-vs-kling': '2026-12-11',
+  '/vs/midjourney-vs-ideogram': '2026-12-11',
   '/alternatives': '2026-11-19',
   '/price-changes': '2026-12-02',
   '/pricing': '2026-11-26',
@@ -381,6 +386,12 @@ const PRICE_CHANGES = [
     note: 'We matched the old yearly prices on the official pricing page on December 3, 2026, and the Wayback Machine capture from December 6 at 5:02 AM CT shows the same prices. On December 8 the page listed the new yearly prices, a new Max plan, and a monthly credit allowance on each plan ($24 on Plus, $75 on Pro, $160 on Max, $36 per user on Team) that other models such as Seedance and Kling also draw from. Monthly billing did not change: Plus $20, Pro $60, and Team $30 per user. Ideogram has not published an effective date.',
     source: 'https://ideogram.ai/pricing',
     archived: 'https://web.archive.org/web/20261206110233/https://ideogram.ai/pricing' },
+  { date: '2026-12-11', slug: 'veed', tool: 'VEED',
+    item: 'Creator and Pro plans billed yearly',
+    oldPrice: 'Creator $12 and Pro $22 per user a month billed yearly (Pro with 18,000 credits a year)',
+    newPrice: 'Creator $13 and Pro $23 per user a month billed yearly (Pro with 30,000 credits a year)',
+    note: 'We matched the old yearly prices on the official pricing page on December 5, 2026. On December 11 the page showed Creator at $13 and Pro at $23 per user a month billed yearly, and Pro with 30,000 credits a year (it was 18,000). Monthly billing did not change: Creator is $25 with 500 credits a month and Pro is $45 with 1,500 credits a month. Creator still includes 6,000 credits a year. VEED has not published an effective date.',
+    source: 'https://www.veed.io/pricing' },
 ]
 const PRICE_RECHECK = {
   get date() { return maxDate(tools().filter((t) => t.pricingUrl).map((t) => t.priceChecked)) || UPDATED },
@@ -632,7 +643,7 @@ function pageDate(path) {
     return maxDate([SECTION_DATES[PRICE_LIST_PATH], ...lists.flatMap((l) => priceListTools(l).slice(0, PRICE_LIST_MAX).flatMap((t) => [t.updated, t.priceChecked]))]) || UPDATED
   }
   if (path === '/vs') return maxDate([SECTION_DATES['/vs'], ...vsPairs().map((p) => maxDate([p.a.updated, p.b.updated]))]) || UPDATED
-  if (path.startsWith('/vs/')) { const p = vsPairs().find((x) => x.path === path); return (p && maxDate([SECTION_DATES['/vs'], p.a.updated, p.b.updated, p.a.priceChecked, p.b.priceChecked])) || UPDATED }
+  if (path.startsWith('/vs/')) { const p = vsPairs().find((x) => x.path === path); return (p && maxDate([SECTION_DATES['/vs'], SECTION_DATES[path], p.a.updated, p.b.updated, p.a.priceChecked, p.b.priceChecked])) || UPDATED }
   if (path === '/alternatives') return maxDate([SECTION_DATES['/alternatives'], pageDate('/alternatives/cursor'), ...altPages().map((p) => pageDate(p.path))]) || UPDATED
   if (path.startsWith('/alternatives/') && altPageFor(path.slice(14))) { const p = altPageFor(path.slice(14)); return maxDate([SECTION_DATES['/alternatives'], ...[p.t, ...p.alts].flatMap((t) => [t.updated, t.priceChecked])]) || UPDATED }
   const fn = guideData()[path]
@@ -749,6 +760,27 @@ const GA_TAG = `<script async src="https://www.googletagmanager.com/gtag/js?id=$
 // Search Console exception (90 days to Dec 8, 2026): pages Google already showed stay indexable,
 // so a tool page with 5+ impressions stays in even without a rank reason.
 const INDEX_TOOLS_GSC = new Set(['deepgram', 'inkling-2-small', 'zendesk-ai', 'openai-codex', 'dia', 'copilot-studio', 'kling', 'zed', 'genspark', 'chatbase', 'qwen-code', 'lumo-desktop', 'openbot', 'bolt', 'mistral-vibe', 'junie', 'perplexity-comet', 'canva', 'consensus', 'tidio', 'jenni', 'kudonovel', 'vapi', 'adobe-express', 'github-agentic-workflows', 'opencode-browse', 'acrobat-ai-assistant', 'deepl-translator', 'google-translate', 'nano-banana', 'relevance-ai', 'replit-agent', 'topaz-labs', 'constant-contact-catalyst', 'kiro', 'momentic-mo', 'runway'])
+// Hand-written "How to choose" lines for the indexable vs pages (2026-12-11). The free-plan sentence
+// is generated from tools.json (freePlan or freeTier), never typed in, so it stays true when plans change.
+function vsFreeLine(a, b) {
+  const fa = hasFreePlan(a), fb = hasFreePlan(b)
+  if (fa && fb) return 'Both have a free plan, so you can try each on real work first.'
+  if (!fa && !fb) return 'Neither has a lasting free plan.'
+  const [x, y] = fa ? [a, b] : [b, a]
+  return `${x.name} has a lasting free plan and ${y.name} does not.`
+}
+const VS_CHOOSE = {
+  '/vs/otter-vs-fireflies': (a, b) => `Pick ${a.name} if you mostly go back to old meetings: it is built around searching past meetings and turning follow-ups into tasks. Pick ${b.name} if your notes need to land in other tools: it sends call notes to CRMs and Slack.`,
+  '/vs/lovable-vs-bolt': (a, b) => `Pick ${a.name} if you want a full-stack app built from plain-language prompts, such as an MVP. Pick ${b.name} if you want to build in the browser and publish from there: its free plan includes website hosting, with Bolt branding and no custom domain.`,
+  '/vs/cursor-vs-windsurf': (a, b) => `Pick ${a.name} if you want codebase-aware chat, tab completion, and multi-file agent edits in one editor; its cheapest paid plan is limited to Grok models. Pick ${b.name} if you want to run and manage several coding agents from one place.`,
+  '/vs/runway-vs-kling': (a, b) => `Pick ${a.name} if you want video generation and editing in one app, on credit plans. Pick ${b.name} if you mostly make short clips for social posts, including image-to-video.`,
+  '/vs/midjourney-vs-ideogram': (a, b) => `Pick ${a.name} for stylized, artistic images such as concept art. Pick ${b.name} when the image needs readable text, such as posters, logo drafts, or marketing graphics; images made on its free plan are public.`,
+}
+function vsChoose(path, a, b) {
+  const f = VS_CHOOSE[path]
+  return f ? `
+    <p class="vs-choose"><strong>How to choose:</strong> ${esc(f(a, b))} ${esc(vsFreeLine(a, b))}</p>` : ''
+}
 const INDEX_VS = new Set(['/vs/otter-vs-fireflies', '/vs/lovable-vs-bolt', '/vs/cursor-vs-windsurf', '/vs/runway-vs-kling', '/vs/midjourney-vs-ideogram'])
 const INDEX_PRICE_LISTS = new Set(['/pricing/free-ai-writing-tools', '/pricing/free-ai-coding-tools', '/pricing/free-ai-video-tools'])
 const INDEX_CATEGORIES = new Set(['/category/agents', '/category/writing'])
@@ -3122,7 +3154,7 @@ app.get('/vs/:pair', (c) => {
   <section class="hero">
     <div class="meta"><a class="tag" href="/category/${esc(a.category)}">${esc(lab(a))}</a>${sameCat ? '' : `<a class="tag" href="/category/${esc(b.category)}">${esc(lab(b))}</a>`}<span class="tag">Comparison</span></div>
     <h1>${esc(a.name)} vs ${esc(b.name)}</h1>
-    <p><strong>Short answer:</strong> ${link(hi)} ranks #${hi.rank} overall on ${NAME} and ${link(lo)} ranks #${lo.rank}${sameCat ? ` (#${catRankOf(hi)} and #${catRankOf(lo)} in ${esc(lab(a))})` : `, in different categories (${esc(lab(hi))} and ${esc(lab(lo))})`}. Pick ${esc(a.name)} for ${esc((a.bestFor || [])[0] || lab(a).toLowerCase())}; pick ${esc(b.name)} for ${esc((b.bestFor || [])[0] || lab(b).toLowerCase())}.</p>
+    <p><strong>Short answer:</strong> ${link(hi)} ranks #${hi.rank} overall on ${NAME} and ${link(lo)} ranks #${lo.rank}${sameCat ? ` (#${catRankOf(hi)} and #${catRankOf(lo)} in ${esc(lab(a))})` : `, in different categories (${esc(lab(hi))} and ${esc(lab(lo))})`}. Pick ${esc(a.name)} for ${esc((a.bestFor || [])[0] || lab(a).toLowerCase())}; pick ${esc(b.name)} for ${esc((b.bestFor || [])[0] || lab(b).toLowerCase())}.</p>${vsChoose(path, a, b)}
     <p class="muted">Last updated: ${fmtDate(PD)} · <a href="/methodology">How we rank</a> · Edited by <a href="/about">Sampson Brueher</a></p>
   </section>${priceTable ? `
   <section class="section">

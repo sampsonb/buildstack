@@ -1108,7 +1108,7 @@
     "added": "2026-11-29",
     "byoModel": false,
     "category": "research",
-    "priceChecked": "2026-12-05",
+    "priceChecked": "2026-12-11",
     "slug": "humata",
     "name": "Humata",
     "url": "https://www.humata.ai",
@@ -1177,7 +1177,7 @@
     "freeTier": true,
     "priceFrom": "from $49/mo",
     "pricingUrl": "https://elicit.com/pricing",
-    "priceChecked": "2026-12-06"
+    "priceChecked": "2026-12-11"
   },
   {
     "featured": false,
@@ -1379,7 +1379,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-22",
+    "updated": "2026-12-11",
     "added": "2026-11-22",
     "slug": "julius",
     "name": "Julius AI",
@@ -1388,7 +1388,7 @@
     "freeTier": true,
     "priceFrom": "from $16/mo",
     "pricingUrl": "https://julius.ai/pricing",
-    "priceChecked": "2026-12-06",
+    "priceChecked": "2026-12-11",
     "tagline": "AI data analyst for spreadsheets, charts, and research reports",
     "description": "Julius is an AI data analyst that can analyze files, make charts and reports, and do research. You can start for free. Plus adds more credits, frontier models, and controls, and it is the first paid plan.",
     "bestFor": [
@@ -1396,7 +1396,7 @@
       "charts and reports from your data",
       "a free starting plan for light analysis"
     ],
-    "pricingNote": "Start for free. Plus is $20 a month, or $16 a month billed annually, with 2,000 credits a month. The pricing page also lists a Pro plan above Plus.",
+    "pricingNote": "Start for free. Plus is $20 a month, or $16 a month billed annually, with 2,000 credits a month; Pro is $45 a month, or $37 billed annually, with 5,000 credits; Business is $450 a month, or $375 billed annually, with 60,000 credits and up to 50 team members.",
     "strength": "A free starting plan for AI data analysis, with Plus at $16 a month on yearly billing.",
     "watchOut": "The listed Plus price is for yearly billing, and heavier work burns credits quickly.",
     "rank": 52
@@ -1464,7 +1464,7 @@
     "freePlan": true,
     "priceFrom": "from $14.99/mo",
     "pricingUrl": "https://liner.com/pricing",
-    "priceChecked": "2026-12-06",
+    "priceChecked": "2026-12-11",
     "tagline": "AI search, academic research, and writing with cited answers",
     "description": "Liner is an AI research tool with three parts under one plan: Liner for everyday search with cited answers you can check in one click, Liner Scholar for academic research, and Liner Write for drafting. Paid plans add access to hundreds of AI models from other labs, plus image generation and Deep Research, and an API and MCP server are offered for developers.",
     "bestFor": [
@@ -1491,7 +1491,7 @@
     "freePlan": true,
     "priceFrom": "from $8/mo",
     "pricingUrl": "https://anara.com/pricing",
-    "priceChecked": "2026-12-06",
+    "priceChecked": "2026-12-11",
     "tagline": "AI workspace for searching, reading, and summarizing your research library",
     "description": "Anara is an AI workspace for researchers: upload papers and documents, or connect Zotero, Mendeley, PubMed, ClinicalTrials.gov, Google Drive, Notion, and OneDrive, then search, ask questions, and summarize across your whole library with answers tied to the sources. Paid plans raise upload limits, add text extraction from scanned documents, shared folders, and on the top plans Deep Search for multi-step research and Model Council, which asks several AI models the same question.",
     "bestFor": [
@@ -1954,7 +1954,7 @@
     "freeTier": false,
     "priceFrom": "from $15/mo",
     "pricingUrl": "https://getimg.ai/pricing",
-    "priceChecked": "2026-12-05",
+    "priceChecked": "2026-12-11",
     "tagline": "AI image generation with an official starting credit plan",
     "description": "getimg.ai is an AI image generator that sells monthly credit plans. Entry is the starting paid plan, billed yearly at the listed rate, and Core sits above it. A lasting free plan is not clearly listed on the pricing page today.",
     "bestFor": [
@@ -2819,7 +2819,7 @@
     "freeTier": false,
     "priceFrom": "from $30/mo",
     "pricingUrl": "https://lumalabs.ai/pricing",
-    "priceChecked": "2026-12-04"
+    "priceChecked": "2026-12-11"
   },
   {
     "featured": false,
@@ -2901,16 +2901,16 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-05",
+    "updated": "2026-12-11",
     "added": "2026-11-22",
     "slug": "veed",
     "name": "VEED",
     "url": "https://www.veed.io",
     "category": "video",
     "freeTier": true,
-    "priceFrom": "from $12/mo",
+    "priceFrom": "from $13/mo",
     "pricingUrl": "https://www.veed.io/pricing",
-    "priceChecked": "2026-12-05",
+    "priceChecked": "2026-12-11",
     "tagline": "Browser video editor with AI generation, avatars, dubbing, and auto subtitles",
     "description": "VEED is an online video editor that runs in the browser, with AI tools built in. You can generate videos, voices, avatars, and images from a prompt, clone yourself as a talking head, dub and translate videos, clean up audio, and add styled auto subtitles, then apply brand kits with your colors, fonts, and logos. It also covers everyday jobs such as trimming, compressing, converting, screen and webcam recording, and transcription, and offers a video API for developers.",
     "bestFor": [
@@ -2918,7 +2918,7 @@
       "quick edits in the browser",
       "dubbing and translating short videos"
     ],
-    "pricingNote": "Start for free; Creator is $12 per user a month billed yearly (6,000 credits a year) or $25 billed monthly (500 credits a month), with 1080p exports without the VEED logo; Pro is $22 per user a month billed yearly (18,000 credits a year) or $45 billed monthly (1,500 credits a month), with 4K exports and multiple brand kits; Enterprise is custom",
+    "pricingNote": "Start for free; Creator is $13 per user a month billed yearly (6,000 credits a year) or $25 billed monthly (500 credits a month), with 1080p exports without the VEED logo; Pro is $23 per user a month billed yearly (30,000 credits a year) or $45 billed monthly (1,500 credits a month), with 4K exports and brand kits; Enterprise is custom",
     "strength": "One browser app for subtitles, quick edits, AI generation, avatars, and dubbing, with no install.",
     "watchOut": "The listed prices are for yearly billing, and AI generation uses credits that are capped by plan.",
     "rank": 112
@@ -3032,7 +3032,7 @@
     "added": "2026-11-30",
     "byoModel": false,
     "category": "video",
-    "priceChecked": "2026-12-03",
+    "priceChecked": "2026-12-11",
     "slug": "vyond",
     "name": "Vyond",
     "url": "https://www.vyond.com",
@@ -4445,7 +4445,7 @@
     "rank": 173,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-10-31",
+    "updated": "2026-12-11",
     "added": "2026-10-15",
     "tagline": "Workflow automation with AI nodes",
     "description": "n8n is an open-source workflow automation tool with AI nodes so you can connect LLMs to APIs, databases, and SaaS apps.",
@@ -4454,13 +4454,13 @@
       "self-hosted AI pipelines",
       "connecting LLMs to apps"
     ],
-    "pricingNote": "Free self-hosted Community Edition; n8n Cloud Starter 20 euros and Pro 50 euros a month billed annually, with no card for the trial; Business 667 euros a month billed annually (self-hosted); Enterprise is custom",
+    "pricingNote": "Free self-hosted Community Edition; n8n Cloud Starter 20 euros and Pro 50 euros a month billed annually, with no card for the trial; Business 667 euros a month billed annually (self-hosted); US visitors see $20, $50, and $800 a month billed annually, or $24, $60, and $960 billed monthly; Enterprise is custom",
     "strength": "Workflow automation with AI nodes, including a free self-hosted Community Edition.",
     "watchOut": "Cloud Starter is 20 euros a month billed annually; Business is 667 euros a month billed annually for self-hosted.",
     "freeTier": true,
     "priceFrom": "from 20 euros/mo",
     "pricingUrl": "https://n8n.io/pricing/",
-    "priceChecked": "2026-12-02"
+    "priceChecked": "2026-12-11"
   },
   {
     "featured": false,
@@ -5987,7 +5987,7 @@
     "rank": 233,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-01",
+    "updated": "2026-12-11",
     "added": "2026-10-19",
     "tagline": "Text-to-speech you direct in plain language",
     "description": "Drama 3 is Fish Audio's most emotive text-to-speech model, released publicly October 13, 2026. You direct each line in plain words, add sighs, laughs, and pauses exactly where you want them, and scope effects like a whisper to specific words. It speaks 83 languages, handles multi-speaker scenes, and is available on fish.audio, the Fish Audio mobile apps, the API, and as open weights on Hugging Face. Fish Audio has extended the API launch price of $10 per million UTF-8 bytes (80% off the $50 list price) again, through December 14, 2026.",
@@ -5996,13 +5996,13 @@
       "audio drama and game dialogue",
       "expressive voiceovers for short video"
     ],
-    "pricingNote": "API $50 per 1M UTF-8 bytes of input text (about 180,000 English words), with a launch price of $10 through December 14, 2026; creator plans on fish.audio from free (8,000 credits a month) to Plus at $15 a month ($11 billed yearly) and Pro at $100 a month ($75 billed yearly); open weights free for commercial use under US$500K annual revenue",
+    "pricingNote": "API $50 per 1M UTF-8 bytes of input text (about 180,000 English words), with a launch price of $10 through December 14, 2026; creator plans on fish.audio from free (8,000 credits a month) to Plus at $15 a month, Pro at $100 a month, and Max at $999 a month, with 3 months off when billed yearly; open weights free for commercial use under US$500K annual revenue",
     "strength": "Text-to-speech you direct in plain language, including character dialogue and audiobook-style performances.",
     "watchOut": "The API launch price of $10 per 1M UTF-8 bytes runs through December 14, 2026 (until 00:00 PT on December 15), then $50 list; open weights are free for commercial use only under US$500K annual revenue.",
     "freeTier": true,
     "priceFrom": "from $15/mo",
     "pricingUrl": "https://fish.audio/plan/",
-    "priceChecked": "2026-12-02"
+    "priceChecked": "2026-12-11"
   },
   {
     "featured": false,
@@ -6425,7 +6425,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-02",
+    "updated": "2026-12-11",
     "added": "2026-12-02",
     "byoModel": false,
     "category": "writing",
@@ -6436,7 +6436,7 @@
     "freePlan": true,
     "priceFrom": "from $8.33/mo",
     "pricingUrl": "https://hemingwayapp.com/hemingway-editor-plus",
-    "priceChecked": "2026-12-05",
+    "priceChecked": "2026-12-11",
     "tagline": "Readability editor that flags hard sentences, with AI fixes in Editor Plus",
     "description": "Hemingway Editor highlights long, hard-to-read sentences, weak phrases, adverbs, and passive voice, and gives your text a readability grade. The online editor is free. Hemingway Editor Plus adds AI that rewrites the highlighted sentences for you, checks grammar, clarity, and consistency against a style guide you choose, and can change the tone of selected text.",
     "bestFor": [
@@ -6444,7 +6444,7 @@
       "readability grades for web and business copy",
       "plain-language edits with a style guide"
     ],
-    "pricingNote": "Free online editor; Editor Plus Individual 5K (5,000 AI sentences a month) is $25 a month or $100 a year ($8.33 a month), Individual 10K is $30 a month or $150 a year, Team 10K is $30 per seat a month or $150 per seat a year; 2-week free trial; Enterprise is custom; a 20% off first-year sale is not counted here",
+    "pricingNote": "Free online editor; Editor Plus Individual 5K (5,000 AI sentences a month) is $25 a month or $100 a year ($8.33 a month), Individual 10K is $30 a month or $150 a year, Team 10K is $30 per seat a month or $150 per seat a year; 2-week free trial; Enterprise is custom",
     "strength": "A long-trusted readability editor with a free version and a low yearly price for AI fixes.",
     "watchOut": "The AI rewrites, grammar checks, and style guides need Editor Plus, and each plan caps AI sentences per month.",
     "rank": 250
@@ -6463,7 +6463,7 @@
     "freePlan": true,
     "priceFrom": "from $19/mo",
     "pricingUrl": "https://rytr.me/pricing",
-    "priceChecked": "2026-12-05",
+    "priceChecked": "2026-12-11",
     "tagline": "AI follow-up assistant that drafts emails and messages in your voice",
     "description": "Rytr started as a low-cost AI writer and now pitches itself as a relationship and follow-up assistant. It connects to Gmail, Outlook, Slack, Google Calendar, Google Meet, and meeting notes such as Granola, sends morning and evening briefs, prepares you for meetings with what changed and what you promised, and drafts follow-ups in your voice that wait for your approval. A browser extension brings it into Gmail, Slack, and LinkedIn.",
     "bestFor": [
