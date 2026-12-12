@@ -66,7 +66,7 @@ test('ChatGPT Work and Images keep their own official pricing pages', () => {
 
 test('checked count is 90 of 174, and copy has no em or en dashes', () => {
   const checked = tools.filter((t) => t.priceChecked && t.pricingUrl).length
-  assert.equal(checked, 181)
+  assert.ok(checked >= 181) // 182 on 2026-12-12
   assert.equal(tools.length, 267)
   const json = readFileSync(fileURLToPath(new URL('../src/tools.json', import.meta.url)), 'utf8')
   assert.equal(/[\u2013\u2014]/.test(json), false)

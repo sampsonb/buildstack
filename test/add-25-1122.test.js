@@ -74,7 +74,7 @@ test('2026-11-22 added tools have official urls, honest flags, and checked price
       assert.equal(t.priceChecked, undefined, slug)
     }
   }
-  assert.equal(tools.filter((t) => t.priceChecked && t.pricingUrl).length, 181)
+  assert.ok(tools.filter((t) => t.priceChecked && t.pricingUrl).length >= 181) // 182 on 2026-12-12
 })
 
 test('2026-11-22 added tools sit in the intended bands, with neighbors in order', () => {

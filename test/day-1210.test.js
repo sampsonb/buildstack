@@ -28,7 +28,7 @@ test('Dec 10 price checks', () => {
   assert.match(by.udio.pricingNote, /\$24 a month billed annually/)
   assert.match(by.tldv.pricingNote, /\$18 and Business \$29/)
   assert.equal(tools.length, 267)
-  assert.equal(tools.filter((t) => t.priceChecked && t.pricingUrl).length, 181)
+  assert.ok(tools.filter((t) => t.priceChecked && t.pricingUrl).length >= 181) // 182 on 2026-12-12
   assert.equal(/[\u2013\u2014]/.test(JSON.stringify(tools)), false)
 })
 

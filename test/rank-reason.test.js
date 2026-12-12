@@ -25,7 +25,9 @@ test('each tool page has exactly one rank reason that matches its category place
     const list = byRank.filter((x) => x.category === t.category)
     const i = list.findIndex((x) => x.slug === t.slug)
     assert.ok(line.startsWith(`<strong>Why ${ord(i + 1)} in ${LABEL[t.category]}:</strong> `), t.slug)
-    assert.ok(line.includes(esc(t.strength.replace(/[.!?]$/, ''))), `${t.slug}: strength text`)
+    // 2026-12-12: five indexable tools carry a hand-written category reason (CAT_WHY) instead of the strength line.
+    const CAT_WHY_SLUGS = ['kling', 'deepgram', 'vapi', 'chatbase', 'topaz-labs']
+    if (!CAT_WHY_SLUGS.includes(t.slug)) assert.ok(line.includes(esc(t.strength.replace(/[.!?]$/, ''))), `${t.slug}: strength text`)
     const up = list[i - 1], down = list[i + 1]
     if (up) assert.ok(line.includes(`below <a href="/tool/${up.slug}">${esc(up.name)}</a>`), `${t.slug}: above neighbour`)
     if (down) assert.ok(line.includes(`above <a href="/tool/${down.slug}">${esc(down.name)}</a>`), `${t.slug}: below neighbour`)

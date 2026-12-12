@@ -113,6 +113,16 @@ function catPlace(t) {
 function overallPlace(t) {
   return `${ordinal(t.rank)} of ${tools().length} overall`
 }
+// Hand-written category reasons (Dec 12) for indexable tool pages without a rankReason, so the
+// category line no longer repeats the Strength line word for word. Facts come from tools.json.
+const CAT_WHY = {
+  kling: 'Strong short clips and image-to-video with a free Basic plan and paid plans from $10 a month; professional mode and watermark removal need a paid plan.',
+  deepgram: 'One developer API for speech to text, text to speech, and voice agents, from $0.0043 a minute with a $200 starting credit; it is built for developers, not everyday users.',
+  vapi: 'A full platform for building AI phone agents with a $5 starting credit, but the $0.05 a minute hosting fee is only part of the cost once speech, model, and phone providers are added.',
+  chatbase: 'Trains a support chatbot on your own content and publishes it to chat, email, and messaging with no per-seat fee, but plans start at $120 a month billed yearly and there is no free plan.',
+  'topaz-labs': 'Strong at upscaling and repairing photos, including AI images headed for print, but web image plans start at $19 a month and there is no free plan.',
+}
+
 // One-line rank reason for tool pages (SEO item 3, part 2). Built only from tools.json: the tool's
 // own strength line and the tools ranked directly above and below it in the same category.
 // Ranks stay an editorial call; this line never claims a score or a test.
@@ -126,7 +136,7 @@ function rankReason(t) {
   const where = up && down ? `Ranked below ${link(up)} and above ${link(down)} in ${esc(cat)}.`
     : down ? `Ranked above ${link(down)} and every other ${esc(cat)} tool.`
     : up ? `Ranked below ${link(up)} and the other ${esc(cat)} tools.` : ''
-  const why = String(t.strength || '').trim()
+  const why = String(CAT_WHY[t.slug] || t.strength || '').trim()
   if (!why && !where) return ''
   return `<p class="why"><strong>Why ${esc(ordinal(i + 1))} in ${esc(cat)}:</strong> ${why ? esc(/[.!?]$/.test(why) ? why : why + '.') + ' ' : ''}${where}</p>`
 }

@@ -288,7 +288,7 @@
     "freeTier": true,
     "priceFrom": "from $6/mo",
     "pricingUrl": "https://elevenlabs.io/pricing",
-    "priceChecked": "2026-12-06"
+    "priceChecked": "2026-12-12"
   },
   {
     "slug": "runway",
@@ -314,7 +314,7 @@
     "freeTier": false,
     "priceFrom": "from $12/mo",
     "pricingUrl": "https://runway.com/pricing",
-    "priceChecked": "2026-12-06"
+    "priceChecked": "2026-12-12"
   },
   {
     "slug": "claude-code",
@@ -912,7 +912,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-12",
     "added": "2026-11-23",
     "slug": "netlify",
     "name": "Netlify",
@@ -921,7 +921,7 @@
     "freeTier": true,
     "priceFrom": "Free",
     "pricingUrl": "https://www.netlify.com/pricing/",
-    "priceChecked": "2026-12-05",
+    "priceChecked": "2026-12-12",
     "tagline": "Describe an app and AI agents build, preview, and publish it on Netlify, with Git and the CLI still on the same project",
     "description": "Netlify, the web hosting and deploy platform, launched a new experience on November 18, 2026 that starts from a prompt: you write or dictate what you want, pick an agent and model, and Agent Runners build the app while you follow along in a live preview and ask or answer questions before changes land. Every change becomes a version you can preview, archive, or publish. Developers can work on the same app through Git, an IDE, the Netlify CLI, or their own coding agent, and databases, logins, forms, functions, and Netlify Server for back ends are built in. Connectors let the agent use services such as Notion, Stripe, Linear, and Airtable while it builds. The new experience went to most new users first, and existing users join a waitlist.",
     "bestFor": [
@@ -929,7 +929,7 @@
       "teams where non-developers prompt and developers use Git on one app",
       "apps that need a database, logins, and a back end built in"
     ],
-    "pricingNote": "Free plan at $0 forever with a 300 credit monthly limit; Personal $9 a month with 1,000 credits; Pro $20 a month with unlimited members, starting at 3,000 credits a month; extra credit packs are $5; one credit pool covers deploys, compute, bandwidth, web requests, and AI inference (180 credits per $1 of model usage); Enterprise is custom and billed annually",
+    "pricingNote": "Free plan at $0 forever with a 300 credit monthly limit; Personal $9 a month with 1,000 credits; Pro $20 a month with unlimited members, starting at 3,000 credits a month; extra credits are $5 per 500 on Personal and $10 per 1,500 on Pro; one credit pool covers deploys, compute, bandwidth, web requests, and AI inference (180 credits per $1 of model usage); Enterprise is custom and billed annually",
     "strength": "Goes from a prompt to a hosted, full-stack app on mature deploy infrastructure, and developers can keep working on the same project with Git and the CLI.",
     "watchOut": "The new AI experience is still rolling out (existing users join a waitlist), Agent Runners need a credit-based plan, and AI model usage draws down the same credits as hosting.",
     "rank": 34
@@ -1136,7 +1136,7 @@
     "rank": 42,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-09",
+    "updated": "2026-12-12",
     "added": "2026-10-15",
     "tagline": "AI search across scientific papers",
     "description": "Consensus searches academic papers and summarizes findings so you can see what research says on a question.",
@@ -1145,13 +1145,13 @@
       "evidence summaries",
       "academic writing support"
     ],
-    "pricingNote": "Free plan with basic paper search and 10 Pro messages a month; Pro is $20 per month ($12 billed annually, $144 a year) with unlimited Pro messages; Deep is $65 per month ($45 billed annually, $540 a year) for frequent literature reviews; extra API and MCP usage is $0.05 per credit",
+    "pricingNote": "Free plan with limited usage; Pro is $20 a month, or $12 a month billed annually ($144 a year), with expanded usage; Deep is $65 a month, or $45 a month billed annually ($540 a year), with maximum usage for frequent literature reviews; students, faculty, and US clinicians can get up to 40% off",
     "strength": "AI search across scientific papers that summarizes what the research says, with links to each study.",
-    "watchOut": "The free plan covers unlimited paper searches; Pro and Deep add paid review features.",
+    "watchOut": "The free plan has limited usage; Pro and Deep add more higher-effort analysis and let you keep going past the plan limit.",
     "freeTier": true,
     "priceFrom": "from $20/mo",
     "pricingUrl": "https://consensus.app/pricing/",
-    "priceChecked": "2026-12-01",
+    "priceChecked": "2026-12-12",
     "rankReason": "Searches scientific papers and sums up what the studies say with a link to each one, with a free plan and Pro at $20 a month."
   },
   {
@@ -2163,7 +2163,7 @@
     "rank": 83,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-08",
+    "updated": "2026-12-12",
     "added": "2026-11-04",
     "tagline": "AI upscaling and photo repair, now with the all-in-one Wonder 4 model",
     "description": "Topaz Labs makes AI image and video enhancement software, including desktop apps and the browser-based Topaz for Web. In its November 2026 release, published November 3, Topaz for Web added Wonder 4, an all-in-one mixture-of-experts model that upscales and repairs an image in a single pass: it handles upscaling, denoising, deblurring and sharpening, compression-artifact removal, and face recovery without manual settings. The same release added Image HDR, which turns standard images into HDR versions with a gain map. At launch Wonder 4 is available in Topaz for Web.",
@@ -2320,7 +2320,7 @@
     "rank": 89,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-10",
+    "updated": "2026-12-12",
     "added": "2026-10-15",
     "tagline": "AI video generation from Kuaishou",
     "description": "Kling AI generates video from text and images with competitive motion quality for short-form creative clips. Paid plans add professional mode, watermark removal, video extension, and higher monthly credit allotments.",
@@ -3577,7 +3577,7 @@
     "freeTier": false,
     "priceFrom": "API from $1.50/1M in",
     "pricingUrl": "https://www.qwencloud.com/models/qwen4-max",
-    "priceChecked": "2026-12-05"
+    "priceChecked": "2026-12-12"
   },
   {
     "slug": "mai-code-2",
@@ -4692,7 +4692,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-25",
+    "updated": "2026-12-12",
     "added": "2026-11-20",
     "slug": "vapi",
     "name": "Vapi",
@@ -4855,7 +4855,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-21",
+    "updated": "2026-12-12",
     "added": "2026-11-21",
     "byoModel": false,
     "slug": "chatbase",
@@ -5678,7 +5678,7 @@
     "rank": 221,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-26",
+    "updated": "2026-12-12",
     "added": "2026-11-02",
     "tagline": "Speech-to-text, text-to-speech, and voice agent APIs for developers",
     "description": "Deepgram is a speech AI platform with APIs for transcription, text-to-speech, voice agents, and audio intelligence. On October 23, 2026 its Nova-3 Multilingual model expanded to 55 languages in a single model, for both pre-recorded and streaming audio, with code-switching when speakers change languages mid-conversation and a new language_hint parameter to bias detection toward the languages you expect. In October it also added Nova-3 Medical Multilingual for medical audio in 10 languages. Other options include Flux for real-time speech recognition in voice agents, speaker diarization, smart formatting, and keyterm prompting, plus Flux TTS and Aura-2 text-to-speech and a Voice Agent API. Billing is per second with no rounding up, there is a dedicated EU endpoint, and Enterprise customers can self-host or sign a HIPAA BAA.",
@@ -6038,7 +6038,7 @@
     "rank": 235,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-10-29",
+    "updated": "2026-12-12",
     "added": "2026-10-29",
     "tagline": "Open-source text to speech that runs on your own device",
     "description": "Phonon is an open-source on-device text-to-speech model from Gradium, the voice AI company founded by the cofounders of the Kyutai research lab, released October 21, 2026. It comes in 31M and 40M parameter versions, small enough to ship inside a mobile app or load in a browser tab, and speaks English, French, German, Spanish, and Portuguese in one model. Speech is generated locally, so text and audio stay on the device. It includes ready-made voices, speed control, and integrations for Rust, Python, Swift, and the browser through WebAssembly.",
@@ -6047,12 +6047,13 @@
       "private text to speech inside apps",
       "speech in the browser and on embedded hardware"
     ],
-    "pricingNote": "Free open weights and code under Apache 2.0; voice cloning and voice design through the Gradium API",
+    "pricingNote": "Free open weights and code under Apache 2.0; the Gradium API has a free plan with 20,000 credits a month, then XS at $8 a month ($90 a year), S at $33 ($390 a year), M at $249 ($2,988 a year), and L at $667 ($8,004 a year); voice cloning and voice design are through the API, and pro voice cloning starts on M",
     "strength": "Open-source text to speech that runs on your own device under Apache 2.0.",
     "watchOut": "Voice cloning and voice design go through the Gradium API, whose price is not listed here.",
     "freeTier": true,
     "priceFrom": "Free",
-    "pricingUrl": "https://gradium.ai/pricing"
+    "pricingUrl": "https://gradium.ai/pricing",
+    "priceChecked": "2026-12-12"
   },
   {
     "featured": false,
@@ -6823,7 +6824,7 @@
     "freeTier": true,
     "priceFrom": "API from $0.30/1M in",
     "pricingUrl": "https://api-docs.deepseek.com/quick_start/pricing/",
-    "priceChecked": "2026-12-05"
+    "priceChecked": "2026-12-12"
   },
   {
     "slug": "capcut",

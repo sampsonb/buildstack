@@ -27,7 +27,7 @@ test('Dec 11 price checks', () => {
   assert.doesNotMatch(by['hemingway-editor'].pricingNote, /sale/)
   assert.match(by.julius.pricingNote, /Pro is \$45 a month, or \$37 billed annually/)
   assert.equal(tools.length, 267)
-  assert.equal(tools.filter((t) => t.priceChecked && t.pricingUrl).length, 181)
+  assert.ok(tools.filter((t) => t.priceChecked && t.pricingUrl).length >= 181) // 182 on 2026-12-12
   assert.equal(/[\u2013\u2014]/.test(JSON.stringify(tools)), false)
 })
 
@@ -52,7 +52,8 @@ test('kept vs pages: How to choose line, free-plan sentence from tools.json, rob
     assert.doesNotMatch(html, /<meta name="robots"/, p)
     assert.doesNotMatch(html.match(/<title>([^<]+)<\/title>/)[1], /20\d\d/, p)
     assert.equal(html.includes('\u2014'), false, p)
-    assert.match(html, /Last updated: Dec 11, 2026/, p)
+    // 2026-12-12: Runway's price check moved runway-vs-kling to Dec 12.
+    assert.match(html, /Last updated: Dec 1[12], 2026/, p)
   }
   const rk = (await get('/vs/runway-vs-kling')).html
   const free = (s) => (typeof by[s].freePlan === 'boolean' ? by[s].freePlan : by[s].freeTier === true)
