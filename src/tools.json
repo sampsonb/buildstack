@@ -555,7 +555,7 @@
     "pricingUrl": "https://lovable.dev/pricing",
     "freePlan": true,
     "byoModel": false,
-    "priceChecked": "2026-12-06"
+    "priceChecked": "2026-12-13"
   },
   {
     "slug": "bolt",
@@ -581,7 +581,7 @@
     "freeTier": true,
     "priceFrom": "from $25/mo",
     "pricingUrl": "https://bolt.new/pricing",
-    "priceChecked": "2026-12-06",
+    "priceChecked": "2026-12-13",
     "freePlan": true,
     "byoModel": false
   },
@@ -721,7 +721,7 @@
     "freeTier": true,
     "priceFrom": "from $10/mo",
     "pricingUrl": "https://zed.dev/pricing",
-    "priceChecked": "2026-12-06",
+    "priceChecked": "2026-12-13",
     "freePlan": true,
     "byoModel": true
   },
@@ -749,7 +749,7 @@
     "freeTier": true,
     "priceFrom": "from $20/mo",
     "pricingUrl": "https://kiro.dev/pricing/",
-    "priceChecked": "2026-12-06",
+    "priceChecked": "2026-12-13",
     "freePlan": true,
     "byoModel": false
   },
@@ -802,7 +802,7 @@
     "freeTier": false,
     "priceFrom": "from $20/mo",
     "pricingUrl": "https://replit.com/pricing",
-    "priceChecked": "2026-12-06",
+    "priceChecked": "2026-12-13",
     "rankReason": "An AI agent that builds, runs, and hosts apps inside Replit from a prompt, as part of Replit paid plans."
   },
   {
@@ -1518,7 +1518,7 @@
     "freePlan": true,
     "priceFrom": "from $8/mo",
     "pricingUrl": "https://paperguide.ai/pricing/",
-    "priceChecked": "2026-12-06",
+    "priceChecked": "2026-12-13",
     "tagline": "AI research assistant for literature reviews and systematic reviews",
     "description": "Paperguide is an AI research workspace that takes you from first search to cited draft: AI search over academic papers, a research agent, literature review and deep research reports, data extraction tables, chat with PDFs, a reference manager with Zotero and Mendeley import, an AI writer, a plagiarism checker, and auditable systematic reviews with dual reviewers on its team plan. It also offers an MCP server and a search API.",
     "bestFor": [
@@ -2876,7 +2876,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-22",
+    "updated": "2026-12-13",
     "added": "2026-11-22",
     "slug": "invideo",
     "name": "InVideo",
@@ -2885,7 +2885,7 @@
     "freeTier": false,
     "priceFrom": "from $10/mo",
     "pricingUrl": "https://invideo.io/pricing",
-    "priceChecked": "2026-11-22",
+    "priceChecked": "2026-12-13",
     "tagline": "AI video generator and editor for short marketing and social clips",
     "description": "InVideo is a web app that turns a prompt, script, or brief into a finished video, and it also edits footage you already have. The Starter plan covers short AI videos and a modest credit allowance, with Plus and Max adding more credits, longer videos, and more seats.",
     "bestFor": [
@@ -2893,7 +2893,7 @@
       "turning a script into a social clip",
       "editing AI and stock footage in one browser app"
     ],
-    "pricingNote": "Starter is $20 a seat a month, or $10 a seat a month billed annually (400 credits a seat a month). Plus is $60 a seat a month, or $30 a seat a month billed annually. Max starts at $250 a seat a month, or $62.50 a seat a month when billed for two years. A lasting free plan is not listed on the pricing page.",
+    "pricingNote": "Starter is $20 a seat a month, or $10 a seat a month billed annually (400 credits a seat a month). Plus is $60 a seat a month (2,000 credits). Max starts at $150 a seat a month with 5,000 credits, and its 8,000 and 10,000 credit levels cost more. On Dec 13, 2026 annual plans showed a limited 60% off offer (Plus $24 and Max $60 a seat a month, billed annually). A lasting free plan is not listed on the pricing page.",
     "strength": "Prompt-to-video and editor in one browser app, with an official starting price of $10 a seat a month on yearly billing.",
     "watchOut": "The listed starting price is for yearly billing, and credits are capped by plan.",
     "rank": 111
@@ -3003,7 +3003,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-22",
+    "updated": "2026-12-13",
     "added": "2026-11-22",
     "slug": "pictory",
     "name": "Pictory",
@@ -3012,7 +3012,7 @@
     "freeTier": false,
     "priceFrom": "from $29/mo",
     "pricingUrl": "https://pictory.ai/pricing",
-    "priceChecked": "2026-12-06",
+    "priceChecked": "2026-12-13",
     "tagline": "AI video editor that turns scripts and footage into short videos",
     "description": "Pictory is an AI video platform that turns a script or raw footage into a short video, with stock footage, AI voices, and a scene editor. Paid plans start at Starter, and the pricing page currently also shows a Black Friday sale. The regular Starter price is used here, not the sale.",
     "bestFor": [
@@ -3020,7 +3020,7 @@
       "short marketing videos with stock footage",
       "an AI scene editor for social clips"
     ],
-    "pricingNote": "Starter is $29 a month billed monthly (the regular rate is also $29 a month billed annually). The pricing page also showed a Black Friday sale, $14.50 a month or $12.50 a month billed annually, which is not used as the lasting price. Professional is $59 a month at the regular rate. Plans start with a free trial, and a lasting free plan is not listed.",
+    "pricingNote": "Starter is $29 a month billed monthly (the regular rate is also $29 a month billed annually). Professional is $59 a month, and Teams is $199 a month, at the regular rate. On Dec 13, 2026 the pricing page showed a limited annual offer (Starter $25 and Professional $35 a month, billed annually), which is not used as the lasting price. Plans start with a free trial, and a lasting free plan is not listed.",
     "strength": "Script-to-video and stock footage in one editor, with a published regular starting price of $29 a month.",
     "watchOut": "There is no lasting free plan, and the page also advertised a short-term sale that is not the lasting price used here.",
     "rank": 116
@@ -3168,7 +3168,7 @@
     "freeTier": true,
     "priceFrom": "from $25/mo",
     "pricingUrl": "https://hyperframes.studio/pricing",
-    "priceChecked": "2026-12-06",
+    "priceChecked": "2026-12-13",
     "tagline": "Open source AI video framework from HeyGen, plus a desktop studio",
     "description": "HyperFrames is HeyGen's free, open-source framework for making videos with AI, released under Apache 2.0. An agent writes each scene as HTML, and HyperFrames renders it to video. The HyperFrames Studio desktop app has a Free plan, and you can also use it from coding agents. Videos you render on your computer carry no watermark.",
     "bestFor": [
@@ -3263,7 +3263,7 @@
     "rank": 126,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-10-18",
+    "updated": "2026-12-13",
     "added": "2026-10-18",
     "tagline": "Video intelligence agent that searches and edits your footage",
     "description": "Jockey is TwelveLabs' video intelligence agent, generally available since October 15, 2026. It searches video and photo libraries by meaning, explains what happens in each clip, groups footage automatically, and assembles highlight reels or rough cuts. It works inside ChatGPT and Claude or through the TwelveLabs API.",
@@ -3272,12 +3272,13 @@
       "highlight reels and rough cuts",
       "ad and social video analysis"
     ],
-    "pricingNote": "Free plan to start; paid Plus and Pro plans on twelvelabs.io",
+    "pricingNote": "TwelveLabs plans: Free is $0 a month with 3 GB of storage; Plus is $29 a month with 50 GB; Pro is $99 a month with 200 GB and optional overage; Enterprise is custom; annual billing saves 17%",
     "strength": "Video intelligence agent that searches libraries by meaning and assembles highlight reels or rough cuts, including inside ChatGPT and Claude.",
-    "watchOut": "Paid Plus and Pro prices are not listed here.",
+    "watchOut": "Free and Plus usage is capped at plan limits; only Pro lets you pay for usage past the limit.",
     "freeTier": true,
-    "priceFrom": "See pricing",
-    "pricingUrl": "https://www.twelvelabs.io/pricing"
+    "priceFrom": "from $29/mo",
+    "pricingUrl": "https://www.twelvelabs.io/pricing",
+    "priceChecked": "2026-12-13"
   },
   {
     "slug": "viggle-jst-2",
@@ -3484,7 +3485,7 @@
     "rank": 135,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-10-30",
+    "updated": "2026-12-13",
     "added": "2026-10-30",
     "tagline": "Mistral's open-weight flagship for agentic coding and security work",
     "description": "Mistral Large 4, nicknamed Le Chonk, is Mistral's flagship open-weight model, with open weights released October 29, 2026 after a public preview earlier in the month. It is a natively multimodal mixture-of-experts model with about 1 trillion total parameters and roughly 52 billion active, a 1M-token context window, and text and image input. Mistral calls it the best open-weight model for coding and has trained it for defensive cybersecurity work such as reproducing and patching vulnerabilities. It has three reasoning effort settings (low, medium, and high) and runs in Mistral Studio, through the Mistral API, on OpenRouter, in Mistral's Vibe Code, or on your own servers with vLLM or SGLang.",
@@ -3498,7 +3499,8 @@
     "watchOut": "Model-as-a-Service providers need a separate commercial license under the Mistral Ecosystem Open-Weight license.",
     "freeTier": true,
     "priceFrom": "API from $0.70/1M in",
-    "pricingUrl": "https://mistral.ai/pricing/"
+    "pricingUrl": "https://docs.mistral.ai/models/mistral-large-4-0",
+    "priceChecked": "2026-12-13"
   },
   {
     "featured": false,
@@ -3951,7 +3953,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-20",
+    "updated": "2026-12-13",
     "added": "2026-11-20",
     "slug": "genspark",
     "name": "Genspark",
@@ -3999,7 +4001,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-21",
+    "updated": "2026-12-13",
     "added": "2026-11-19",
     "slug": "perplexity-comet",
     "name": "Perplexity Comet",
@@ -4027,7 +4029,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-21",
+    "updated": "2026-12-13",
     "added": "2026-11-21",
     "byoModel": false,
     "slug": "dia",
@@ -4887,7 +4889,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-21",
+    "updated": "2026-12-13",
     "added": "2026-11-21",
     "byoModel": false,
     "slug": "tidio",
@@ -4919,7 +4921,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-21",
+    "updated": "2026-12-13",
     "added": "2026-11-21",
     "byoModel": false,
     "slug": "zendesk-ai",

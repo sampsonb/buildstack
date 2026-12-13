@@ -121,6 +121,12 @@ const CAT_WHY = {
   vapi: 'A full platform for building AI phone agents with a $5 starting credit, but the $0.05 a minute hosting fee is only part of the cost once speech, model, and phone providers are added.',
   chatbase: 'Trains a support chatbot on your own content and publishes it to chat, email, and messaging with no per-seat fee, but plans start at $120 a month billed yearly and there is no free plan.',
   'topaz-labs': 'Strong at upscaling and repairing photos, including AI images headed for print, but web image plans start at $19 a month and there is no free plan.',
+  // Dec 13
+  dia: 'An AI browser that works across the pages and tools you connect, with a 14-day trial and Better Answers at $10 a month; the free browser has no AI features.',
+  genspark: 'Covers slides, docs, research, and a browser agent in one workspace, with a free plan of 100 credits a day; Plus is $19.99 a month billed annually, and heavy use burns credits fast.',
+  'perplexity-comet': 'A free AI browser that needs no Perplexity account; its assistant summarizes tabs and acts on sites, so check what it can reach in Settings before you hand it a task.',
+  tidio: 'Pairs live chat and a shared inbox with an AI agent that answers from your site or catalog; the free plan has 50 conversations a month, and Starter with Lyro AI is $33 a month billed yearly.',
+  'zendesk-ai': 'Adds AI support to a full helpdesk from $19 per agent a month billed yearly, with 5 automated resolutions per agent a month on Team plans and $1.50 to $2.00 for each one after that.',
 }
 
 // One-line rank reason for tool pages (SEO item 3, part 2). Built only from tools.json: the tool's
