@@ -66,7 +66,7 @@ CREATE TABLE IF NOT EXISTS lb_flags (
   published_date TEXT,
   first_seen_at TEXT NOT NULL,
   last_seen_at TEXT NOT NULL,
-  status TEXT NOT NULL DEFAULT 'open',
+  status TEXT NOT NULL DEFAULT 'open', -- open, resolved, dismissed (sticky), deferred (sticky until the model is listed)
   resolved_at TEXT,
   resolved_reason TEXT
 );

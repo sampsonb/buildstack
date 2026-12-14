@@ -150,12 +150,39 @@ function escapeRe(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
 
+// Board names that differ from how we list the same model. Rewritten before matching, so a newer
+// version still shows up as newer ("gemini nano banana 4" becomes "nano banana 4").
+const KEY_REWRITES = [
+  [/^gemini nano banana\b/, 'nano banana'],
+  [/^gemini 3\.1 flash image$/, 'nano banana 2']
+]
+
+// Model families we cover under one product listing without naming each version. A model in the
+// family at or below max counts as listed (older than what the listing leads with); anything above
+// max still raises a flag.
+const FAMILY_ALIASES = [
+  { family: 'claude sonnet #', slug: 'claude', max: [5, 5] },
+  { family: 'muse spark #', slug: 'meta-ai', max: [1, 3] },
+  { family: 'gemini # pro', slug: 'gemini', max: [3, 9] },
+  { family: 'gemini # flash', slug: 'gemini', max: [3, 9] },
+  { family: 'gemini # flash lite', slug: 'gemini', max: [3, 9] }
+]
+
+function rewriteKey(key) {
+  let k = String(key || '')
+  for (const [re, to] of KEY_REWRITES) k = k.replace(re, to)
+  return k
+}
+
 // Is this model key listed? Returns { status: 'listed' | 'listed-older' | 'newer' | 'unlisted', slug, listedVersion }.
-export function matchTool(index, key) {
+export function matchTool(index, rawKey) {
+  const key = rewriteKey(rawKey)
   if (!key) return { status: 'unlisted' }
   const hit = index.corpus.indexOf(' ' + key + ' ')
   if (hit >= 0) return { status: 'listed', slug: slugAt(index, hit + 1) }
   const { family, version } = parseVersion(key)
+  const alias = version && FAMILY_ALIASES.find((a) => a.family === family && compareVersions(version, a.max) <= 0 && index.spans.some((s) => s.slug === a.slug))
+  if (alias) return { status: 'listed-older', slug: alias.slug }
   if (!version) return { status: 'unlisted' }
   const parts = family.split(' ').map((t) => (t === '#' ? '([0-9]+(?:\\.[0-9]+)*)' : escapeRe(t)))
   const re = new RegExp(' ' + parts.join(' ') + ' ', 'g')

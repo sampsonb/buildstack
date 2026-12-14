@@ -3589,18 +3589,18 @@
     "rank": 139,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-19",
+    "updated": "2026-12-14",
     "added": "2026-11-19",
     "tagline": "Microsoft AI's coding models for everyday enterprise work, available in GitHub Copilot",
-    "description": "MAI Code 2 and MAI Code 2 Flash are coding models from Microsoft AI, released on November 17, 2026. MAI Code 2 targets deep debugging, multi-file implementation, repo-wide reasoning, and UI work; Code 2 Flash is a lighter model for code explanations, targeted edits, routine fixes, and fast iteration. Microsoft says MAI Code 2 reaches 98% of GPT-6.1 Sol's performance at 40% of the cost on four everyday coding benchmarks, and that the models are not yet tuned for harder science research or very long-horizon agent work; those figures are Microsoft's own. Both are in the GitHub Copilot model picker in VS Code, Visual Studio, JetBrains, Xcode, Eclipse, Copilot CLI, the Copilot cloud agent, and github.com, and Code 2 Flash is in limited-access preview in Microsoft Foundry.",
+    "description": "MAI Code 2 and MAI Code 2 Flash are coding models from Microsoft AI, released on November 17, 2026. MAI Code 2 targets deep debugging, multi-file implementation, repo-wide reasoning, and UI work; Code 2 Flash is a lighter model for code explanations, targeted edits, routine fixes, and fast iteration. Microsoft says MAI Code 2 reaches 98% of GPT-6.1 Sol's performance at 40% of the cost on four everyday coding benchmarks, and that the models are not yet tuned for harder science research or very long-horizon agent work; those figures are Microsoft's own. Both are in the GitHub Copilot model picker in VS Code, Visual Studio, JetBrains, Xcode, Eclipse, Copilot CLI, the Copilot cloud agent, and github.com, and Code 2 Flash is in limited-access preview in Microsoft Foundry. On December 10, 2026, Microsoft AI announced MAI Code 2.1, a newer version of MAI Code 2. Artificial Analysis scores it 53 on its Coding Agent Index in GitHub Copilot CLI, up 14 points from MAI Code 2 and level with GPT-6.2 Astra, and Microsoft says it costs about a tenth as much per task. Microsoft says it is bringing MAI Code 2.1 to developers through GitHub Copilot and Microsoft Foundry soon, and has not given a date.",
     "bestFor": [
       "everyday coding inside GitHub Copilot",
       "dashboards and visual front-end code",
       "routine fixes and targeted edits (Flash)"
     ],
-    "pricingNote": "In GitHub Copilot with usage-based billing: MAI Code 2 on Copilot Pro, Pro+, Max, Business, and Enterprise; MAI Code 2 Flash also on Copilot Free and Student; both for eligible subscribers on annual plans",
+    "pricingNote": "In GitHub Copilot with usage-based billing: MAI Code 2 on Copilot Pro, Pro+, Max, Business, and Enterprise; MAI Code 2 Flash also on Copilot Free and Student; both for eligible subscribers on annual plans; Microsoft has not published a price or a date for MAI Code 2.1, and the cost per task it cites comes from Artificial Analysis using promotional token prices",
     "strength": "Two price-focused coding models you can pick in GitHub Copilot across the major editors, with a Flash model on the Copilot Free plan.",
-    "watchOut": "Microsoft says they are not yet tuned for very long-horizon agent work, benchmark claims are its own, and access is limited to eligible annual Copilot plans.",
+    "watchOut": "Microsoft says they are not yet tuned for very long-horizon agent work, benchmark claims are its own, and access is limited to eligible annual Copilot plans. MAI Code 2.1 has been announced but has no published price or release date yet.",
     "freeTier": true,
     "priceFrom": "See pricing"
   },

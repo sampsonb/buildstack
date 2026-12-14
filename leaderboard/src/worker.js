@@ -236,14 +236,20 @@ export async function recompute(env, now) {
   const stmts = []
   if (flags.length) {
     const payload = JSON.stringify(flags.map((f) => ({ ...f, detail_json: JSON.stringify(f.detail || {}) })))
-    stmts.push(db.prepare("INSERT INTO lb_flags (flag_key, type, model_key, model_name, board_id, tool_slug, detail_json, snapshot_id, source_url, fetched_at, published_date, first_seen_at, last_seen_at, status) SELECT json_extract(value, '$.flag_key'), json_extract(value, '$.type'), json_extract(value, '$.model_key'), json_extract(value, '$.model_name'), json_extract(value, '$.board'), json_extract(value, '$.tool_slug'), json_extract(value, '$.detail_json'), json_extract(value, '$.snapshot_id'), json_extract(value, '$.source_url'), json_extract(value, '$.fetched_at'), json_extract(value, '$.published_date'), ?1, ?1, 'open' FROM json_each(?2) WHERE true ON CONFLICT(flag_key) DO UPDATE SET last_seen_at = excluded.last_seen_at, model_name = excluded.model_name, tool_slug = excluded.tool_slug, detail_json = excluded.detail_json, status = CASE WHEN lb_flags.status = 'dismissed' THEN 'dismissed' ELSE 'open' END, resolved_at = CASE WHEN lb_flags.status = 'dismissed' THEN lb_flags.resolved_at ELSE NULL END, resolved_reason = CASE WHEN lb_flags.status = 'dismissed' THEN lb_flags.resolved_reason ELSE NULL END").bind(at, payload))
+    stmts.push(db.prepare("INSERT INTO lb_flags (flag_key, type, model_key, model_name, board_id, tool_slug, detail_json, snapshot_id, source_url, fetched_at, published_date, first_seen_at, last_seen_at, status) SELECT json_extract(value, '$.flag_key'), json_extract(value, '$.type'), json_extract(value, '$.model_key'), json_extract(value, '$.model_name'), json_extract(value, '$.board'), json_extract(value, '$.tool_slug'), json_extract(value, '$.detail_json'), json_extract(value, '$.snapshot_id'), json_extract(value, '$.source_url'), json_extract(value, '$.fetched_at'), json_extract(value, '$.published_date'), ?1, ?1, 'open' FROM json_each(?2) WHERE true ON CONFLICT(flag_key) DO UPDATE SET last_seen_at = excluded.last_seen_at, model_name = excluded.model_name, tool_slug = excluded.tool_slug, detail_json = excluded.detail_json, status = CASE WHEN lb_flags.status IN ('dismissed', 'deferred') THEN lb_flags.status ELSE 'open' END, resolved_at = CASE WHEN lb_flags.status IN ('dismissed', 'deferred') THEN lb_flags.resolved_at ELSE NULL END, resolved_reason = CASE WHEN lb_flags.status IN ('dismissed', 'deferred') THEN lb_flags.resolved_reason ELSE NULL END").bind(at, payload))
   }
   // Resolve open flags whose model is now listed, top-of-board flags that dropped out, and old jumps.
-  const { results: open } = await db.prepare("SELECT flag_key, type, model_key, detail_json, first_seen_at FROM lb_flags WHERE status = 'open'").all()
+  const { results: open } = await db.prepare("SELECT flag_key, type, model_key, detail_json, first_seen_at, status FROM lb_flags WHERE status IN ('open', 'deferred')").all()
   const seen = new Set(flags.map((f) => f.flag_key))
   const resolve = []
   for (const f of open) {
     if (seen.has(f.flag_key)) continue
+    if (f.status === 'deferred') {
+      // Deferred flags wait for a listing (post-freeze backlog); they only close once the model is listed.
+      const dm = matchTool(toolsIndex, f.model_key)
+      if (dm.status === 'listed' || dm.status === 'listed-older') resolve.push({ k: f.flag_key, why: 'now in tools.json (' + (dm.slug || '') + ')' })
+      continue
+    }
     if (f.type === 'rank_jump') {
       if (now - Date.parse(f.first_seen_at) > JUMP_FLAG_DAYS * 24 * 60 * MIN) resolve.push({ k: f.flag_key, why: 'older than ' + JUMP_FLAG_DAYS + ' days' })
       continue
@@ -252,7 +258,7 @@ export async function recompute(env, now) {
     if (m.status === 'listed' || m.status === 'listed-older') resolve.push({ k: f.flag_key, why: 'now in tools.json (' + (m.slug || '') + ')' })
     else if (f.type === 'unlisted') resolve.push({ k: f.flag_key, why: 'no longer near the top of a major board' })
   }
-  if (resolve.length) stmts.push(db.prepare("UPDATE lb_flags SET status = 'resolved', resolved_at = ?1, resolved_reason = json_extract(j.value, '$.why') FROM (SELECT value FROM json_each(?2)) AS j WHERE lb_flags.flag_key = json_extract(j.value, '$.k') AND lb_flags.status = 'open'").bind(at, JSON.stringify(resolve)))
+  if (resolve.length) stmts.push(db.prepare("UPDATE lb_flags SET status = 'resolved', resolved_at = ?1, resolved_reason = json_extract(j.value, '$.why') FROM (SELECT value FROM json_each(?2)) AS j WHERE lb_flags.flag_key = json_extract(j.value, '$.k') AND lb_flags.status IN ('open', 'deferred')").bind(at, JSON.stringify(resolve)))
   stmts.push(db.prepare('INSERT INTO lb_heatmaps (computed_at, model_count, top10_json, data_json) VALUES (?, ?, ?, ?)').bind(at, heat.models.length, JSON.stringify(heat.top10), JSON.stringify(heat)))
   stmts.push(db.prepare('DELETE FROM lb_heatmaps WHERE id NOT IN (SELECT id FROM lb_heatmaps ORDER BY id DESC LIMIT 48)'))
   if (pending.length) stmts.push(db.prepare('UPDATE lb_snapshots SET processed = 1 WHERE processed = 0 AND id <= ?').bind(pending[pending.length - 1].id))
