@@ -16,7 +16,7 @@ const CHANGED = ['claude', 'chatgpt', 'gemini', 'gemini-4-neon', 'gpt-6-1-terra'
 test('Arena Multimodal Index lines, with Arena numbers', () => {
   for (const s of CHANGED) {
     assert.match(by[s].description, /Arena's Multimodal Index, launched December 9, 2026/, s)
-    assert.equal(by[s].updated, '2026-12-10', s)
+    assert.equal(by[s].updated, ['chatgpt', 'gpt-6-2-astra-sol'].includes(s) ? '2026-12-13' : '2026-12-10', s) // 2026-12-13: GPT-6.3 Astra update touched these two
   }
   assert.match(by.claude.description, /Claude Fable 5\.2 \(Max\) is first with a score of 1,449, 71 points ahead/)
   assert.match(by['gpt-6-1-terra'].description, /tenth with 1,250.*\$1\.35 per task/)

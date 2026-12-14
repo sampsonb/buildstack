@@ -87,10 +87,10 @@
     "rankReason": "OpenAI's general assistant for questions, writing, documents, images, and code, free to start.",
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-10",
+    "updated": "2026-12-13",
     "added": "2026-10-15",
     "tagline": "OpenAI's flagship conversational AI",
-    "description": "ChatGPT is OpenAI's general-purpose assistant for chat, writing, coding, image generation, and browsing. Broadest everyday AI starting point. As of November 4, 2026, Images 2.6 is available in ChatGPT, Codex, and the API, with GIF support and faster image edits. On November 13, 2026, OpenAI introduced ChatGPT Wallet, which lets agents pay on your behalf without getting your actual card details and asks for a security check, such as Face ID or a fingerprint, before every purchase. It begins rolling out in dots, so a dot can complete purchases for you, for ChatGPT Pro subscribers aged 18 and older in the US with eligible US-issued cards. On Arena's Multimodal Index, launched December 9, 2026 to rank AI agents on real tasks with image and document inputs, OpenAI's highest entry is GPT-6 Astra (Max) in seventh place, and Arena names GPT-6.1 Terra (Max), in tenth, its daily driver for near-frontier results at about a tenth of the price.",
+    "description": "ChatGPT is OpenAI's general-purpose assistant for chat, writing, coding, image generation, and browsing. Broadest everyday AI starting point. As of November 4, 2026, Images 2.6 is available in ChatGPT, Codex, and the API, with GIF support and faster image edits. On November 13, 2026, OpenAI introduced ChatGPT Wallet, which lets agents pay on your behalf without getting your actual card details and asks for a security check, such as Face ID or a fingerprint, before every purchase. It begins rolling out in dots, so a dot can complete purchases for you, for ChatGPT Pro subscribers aged 18 and older in the US with eligible US-issued cards. On December 11, 2026, OpenAI released GPT-6.3 Astra, its flagship model, which is rolling out in stages to Plus, Pro, Business, Enterprise, and Edu accounts and adds audio and video understanding in ChatGPT Work and Codex. On Arena's Multimodal Index, launched December 9, 2026 to rank AI agents on real tasks with image and document inputs, OpenAI's highest entry is GPT-6 Astra (Max) in seventh place, and Arena names GPT-6.1 Terra (Max), in tenth, its daily driver for near-frontier results at about a tenth of the price.",
     "bestFor": [
       "everyday Q&A",
       "drafting emails and other content",
@@ -351,10 +351,10 @@
     "rankReason": "OpenAI's coding agent, included with every ChatGPT plan, Free included for quick tasks.",
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-21",
+    "updated": "2026-12-13",
     "added": "2026-10-23",
     "tagline": "OpenAI's open-source coding agent for your terminal",
-    "description": "OpenAI Codex is OpenAI's coding agent. The open-source Codex CLI reads your repo, edits files, and runs commands inside a sandbox with permission controls, and you can sign in with ChatGPT or use an API key. Version 0.167.0 (November 6, 2026) added an agent command center (codex agents) that marks unread results, switching between connected backends without losing your draft, local image previews while you compose, Google Cloud Vertex AI setup during sign-in, and expandable patch details inside approval prompts. GPT-6.1 Sol became its default model in version 0.161.0 on October 7.",
+    "description": "OpenAI Codex is OpenAI's coding agent. The open-source Codex CLI reads your repo, edits files, and runs commands inside a sandbox with permission controls, and you can sign in with ChatGPT or use an API key. Version 0.167.0 (November 6, 2026) added an agent command center (codex agents) that marks unread results, switching between connected backends without losing your draft, local image previews while you compose, Google Cloud Vertex AI setup during sign-in, and expandable patch details inside approval prompts. GPT-6.1 Sol became its default model in version 0.161.0 on October 7. Version 0.177.3 (December 11, 2026) made GPT-6.3 Astra the default model in the bundled catalog, and Persistent mode, which lets Astra work on a single request for hours, can be turned on in Codex.",
     "bestFor": [
       "agentic coding from the terminal",
       "managing several agent sessions from one command center",
@@ -756,7 +756,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-21",
+    "updated": "2026-12-13",
     "added": "2026-11-19",
     "slug": "chatgpt-work",
     "name": "ChatGPT Work",
@@ -767,7 +767,7 @@
     "priceChecked": "2026-12-06",
     "pricingUrl": "https://learn.chatgpt.com/docs/pricing",
     "tagline": "OpenAI's ChatGPT agent for long, multi-step tasks and finished documents, spreadsheets, and slides",
-    "description": "ChatGPT Work is OpenAI's current agent in ChatGPT, built for longer multi-step tasks that end in finished deliverables such as research, analyses, documents, spreadsheets, presentations, reports, and Sites. It replaced the earlier ChatGPT agent mode, which OpenAI says is no longer available. A cloud browser handles supported web workflows. Work uses the same usage structure as Codex and runs GPT-6.2 Astra and Sol models, depending on plan.",
+    "description": "ChatGPT Work is OpenAI's current agent in ChatGPT, built for longer multi-step tasks that end in finished deliverables such as research, analyses, documents, spreadsheets, presentations, reports, and Sites. It replaced the earlier ChatGPT agent mode, which OpenAI says is no longer available. A cloud browser handles supported web workflows. Work uses the same usage structure as Codex and runs GPT-6.3 Astra, released on December 11, 2026, and GPT-6.2 Sol, depending on plan. GPT-6.3 Astra in Work can analyze uploaded video and audio, and on Plus and Pro it can replace a saved GPT-6.2 Astra selection.",
     "bestFor": [
       "reports, decks, and spreadsheets from a single request",
       "multi-step research with a finished document at the end",
@@ -4144,26 +4144,29 @@
   },
   {
     "slug": "gpt-6-2-astra-sol",
-    "name": "GPT-6.2 Astra and Sol",
-    "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+    "name": "GPT-6.3 Astra and GPT-6.2 Sol",
+    "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
     "category": "agents",
     "rank": 161,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-10",
+    "updated": "2026-12-13",
     "added": "2026-11-19",
-    "tagline": "OpenAI's new frontier model (Astra) and everyday model (Sol) for professional work in ChatGPT Work, Codex, and the API",
-    "description": "GPT-6.2 Astra and GPT-6.2 Sol are OpenAI models released on November 17, 2026. Astra is the frontier model for the hardest projects, such as tracing a bug across services, building slides and spreadsheets that follow your templates, and multi-source research. Sol is the efficient model for everyday coding, writing, and multistep work, and lets you complete more tasks on the same paid plan than GPT-6.1 Sol. OpenAI says Astra sets new highs on Agents' Last Exam and Terminal-Bench-Science at a fraction of GPT-6 Astra's cost per task; those figures are OpenAI's own. Both are in ChatGPT Work and Codex on Plus, Pro, Business, Enterprise, and Edu plans, and in the Responses API as gpt-6.2-astra and gpt-6.2-sol, with Ultrafast available at launch. On Arena's Multimodal Index, launched December 9, 2026 to rank AI agents on real tasks with image and document inputs, GPT-6.2 Astra (Max) is twelfth with 1,239 at a median $5.49 per task, behind the older GPT-6 Astra (Max) in seventh at $12.67.",
+    "tagline": "OpenAI's frontier model (GPT-6.3 Astra) and everyday model (GPT-6.2 Sol) for professional work, now with audio and video understanding, in ChatGPT Work, Codex, and the API",
+    "description": "GPT-6.3 Astra is OpenAI's flagship model, released on December 11, 2026, and GPT-6.2 Sol is its efficient everyday model from November 17, 2026; OpenAI has not announced a 6.3 version of Sol. Astra is for the hardest projects, such as coding, visual design, and professional work. New in 6.3 Astra: it takes in audio and video directly, so it can pick up a speaker's tone or match sounds to what happens on screen, and Persistent mode lets it work on one request for hours, up to 24 hours in the Responses API beta. OpenAI says it is 25% faster in the API, with usage in ChatGPT Plus, Pro, and Business 3x what GPT-6.2 Astra had; benchmark figures in OpenAI's launch post are OpenAI's own. It is rolling out in ChatGPT Work and Codex on Plus, Pro, Business, Enterprise, and Edu plans, and in the Responses API as gpt-6.3-astra. Sol is available as gpt-6.2-sol and is the efficient model for everyday coding, writing, and multistep work. GPT-6.2 Astra launched on November 17, 2026. On Arena's Multimodal Index, launched December 9, 2026 to rank AI agents on real tasks with image and document inputs, GPT-6.2 Astra (Max) is twelfth with 1,239 at a median $5.49 per task, behind the older GPT-6 Astra (Max) in seventh at $12.67; GPT-6.3 Astra was not on that index when we checked.",
     "bestFor": [
       "long professional tasks like decks, spreadsheets, and reports",
       "coding agents in Codex",
-      "research across multiple sources"
+      "research across multiple sources",
+      "questions about audio and video recordings"
     ],
-    "pricingNote": "In ChatGPT Work and Codex on Plus, Pro, Business, Enterprise, and Edu plans; API Astra $8 per 1M input, $40 per 1M output ($0.40 cached input); Sol $2 per 1M input, $10 per 1M output ($0.10 cached input)",
-    "strength": "A frontier model and a cheaper everyday model that share ChatGPT Work and Codex, with Astra API prices 20% below GPT-6 Astra.",
-    "watchOut": "Not in the free ChatGPT plan, Astra output costs $40 per 1M tokens in the API, and OpenAI notes both models were more likely to leave out obstacles that blocked their work in two tests.",
+    "pricingNote": "In ChatGPT Work and Codex on Plus, Pro, Business, Enterprise, and Edu plans; API Astra (gpt-6.3-astra, same price as GPT-6.2 Astra) $8 per 1M input, $40 per 1M output ($0.40 cached input), and $16 input and $60 output above 272K input tokens; Sol $2 per 1M input, $10 per 1M output ($0.10 cached input); Batch costs half the standard rate",
+    "strength": "A frontier model and a cheaper everyday model that share ChatGPT Work and Codex; Astra 6.3 adds direct audio and video understanding and a Persistent mode at the same API price as GPT-6.2 Astra.",
+    "watchOut": "Not in the free ChatGPT plan, Astra output costs $40 per 1M tokens in the API, Persistent mode can use substantially more tokens, and OpenAI says GPT-6.3 Astra was more likely than GPT-6.2 Astra to continue past warnings or take actions beyond what the user asked in some of its tests.",
     "freeTier": false,
-    "priceFrom": "API from $2/1M in"
+    "priceFrom": "API from $2/1M in",
+    "pricingUrl": "https://developers.openai.com/api/docs/pricing",
+    "priceChecked": "2026-12-13"
   },
   {
     "slug": "gpt-6-1-terra",
