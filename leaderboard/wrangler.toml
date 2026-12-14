@@ -1,0 +1,25 @@
+# buildstack-leaderboard: internal leaderboard collector, separate from the public site Worker.
+# No custom domain or route on buildstack.tier11.com. Deploy from the repo root with:
+#   npx wrangler deploy -c leaderboard/wrangler.toml
+name = "buildstack-leaderboard"
+main = "src/worker.js"
+compatibility_date = "2026-10-01"
+account_id = "a32e0b653b1be7c11c523ee35d43921e"
+workers_dev = true
+preview_urls = false
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "buildstack"
+database_id = "8f4d6b5b-c0d6-4e2a-99c0-56119b8ef851"
+
+# Read /tools.json from the public Worker without a public fetch.
+[[services]]
+binding = "SITE"
+service = "buildstack"
+
+[observability]
+enabled = true
