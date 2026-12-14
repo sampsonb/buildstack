@@ -42,8 +42,8 @@ test('Dec 14 price checks and the CodeRabbit change', async () => {
   assert.equal(by.coderabbit.freeTier, false)
   assert.ok(by.warp.pricingNote.includes('$45 a user a month billed yearly'))
   assert.ok(!by['pika-h3-flex'].pricingNote.includes('free daily H3 Flex'))
-  assert.ok(tools.filter((t) => t.priceChecked && t.pricingUrl).length >= 186)
-  assert.equal(tools.length, 267)
+  assert.ok(tools.filter((t) => t.priceChecked && t.pricingUrl).length >= 185) // 186 until Relevance AI was removed Dec 14
+  assert.equal(tools.length, 266)
   const log = await get('/price-changes')
   assert.ok(log.includes('/price-changes/coderabbit-2026-12-07'))
   const perma = await get('/price-changes/coderabbit-2026-12-07')
@@ -53,4 +53,54 @@ test('Dec 14 price checks and the CodeRabbit change', async () => {
   const tool = await get('/tool/coderabbit')
   assert.ok(tool.includes('coderabbit-2026-12-07'))
   assert.ok(!/[\u2013\u2014]/.test(log + perma + tool))
+})
+
+const res = async (p) => app.fetch(new Request('https://buildstack.tier11.com' + p), { STRIPE_MODE: 'test' })
+
+test('Dec 14 Relevance AI removed, ranks closed up, old URL redirects', async () => {
+  assert.equal(tools.length, 266)
+  assert.equal(by['relevance-ai'], undefined)
+  const ranks = tools.map((t) => t.rank).sort((a, b) => a - b)
+  assert.deepEqual(ranks, Array.from({ length: 266 }, (_, i) => i + 1))
+  for (const p of ['/tool/relevance-ai', '/alternatives/relevance-ai']) {
+    const r = await res(p)
+    assert.equal(r.status, 301, p)
+    assert.equal(new URL(r.headers.get('location'), 'https://buildstack.tier11.com').pathname, '/best/ai-agent-builder', p)
+  }
+  assert.ok(!(await get('/sitemap.xml')).includes('relevance'))
+  for (const p of ['/', '/best/ai-agent-builder', '/category/agents', '/best/ai-tools-for-small-business', '/llms.txt', '/llms-full.txt', '/tools.json', '/pricing/free-ai-agents', '/alternatives', '/vs', '/categories']) {
+    const html = await get(p)
+    assert.ok(!/relevance-ai|Relevance AI/.test(html), p)
+  }
+  assert.ok((await get('/llms.txt')).includes('Tools: 266'))
+  const log = await get('/rank-changelog')
+  assert.ok(log.includes('Relevance AI removed'))
+  const agent = await get('/best/ai-agent-builder')
+  assert.ok(agent.includes('Best for teams running many agents: Copilot Studio, AgentSpot, and Velozity'))
+  assert.ok(!/[\u2013\u2014]/.test(agent + log))
+})
+
+test('Dec 14 price-change dates say First seen unless the maker stated a date', async () => {
+  const stated = ['deepseek-2026-11-18', 'coderabbit-2026-12-07']
+  const seen = ['higgsfield-2026-11-28', 'captions-2026-11-30', 'veed-2026-12-05', 'rytr-2026-12-05', 'ideogram-2026-12-08', 'veed-2026-12-11']
+  for (const id of stated) {
+    const html = await get('/price-changes/' + id)
+    assert.ok(html.includes('<dt>Took effect</dt>'), id)
+    assert.ok(!html.includes('First seen'), id)
+  }
+  for (const id of seen) {
+    const html = await get('/price-changes/' + id)
+    assert.ok(html.includes('<dt>First seen</dt>'), id)
+    assert.ok(html.includes('<p class="muted">First seen '), id)
+    assert.ok(!html.includes('Took effect'), id)
+  }
+  assert.ok((await get('/price-changes/higgsfield-2026-11-28')).includes('<title>Higgsfield price change: Starter and Plus monthly plans | BuildStack</title>'))
+  const rss = await get('/price-changes/rss.xml')
+  assert.ok(rss.includes('First seen Nov 28, 2026') && rss.includes('Took effect Nov 18, 2026'))
+  const log = await get('/price-changes')
+  assert.equal((log.match(/<span class="muted">First seen<\/span>/g) || []).length, 6)
+  assert.equal((log.match(/<span class="muted">Took effect<\/span>/g) || []).length, 2)
+  assert.ok(log.includes('<title>AI Price Changes Log: Dated Changes From Official Pricing Pages | BuildStack</title>'))
+  assert.ok((await get('/llms-full.txt')).includes('2026-11-28 (first seen), Higgsfield'))
+  assert.ok(!/[\u2013\u2014]/.test(log + rss))
 })

@@ -24,5 +24,5 @@ test('Dec 12 price checks', () => {
   assert.ok(by.netlify.pricingNote.includes('$10 per 1,500 on Pro'))
   assert.ok(by.consensus.pricingNote.startsWith('Free plan with limited usage'))
   assert.ok(by['gradium-phonon'].pricingNote.includes('XS at $8 a month'))
-  assert.equal(tools.length, 267)
+  assert.equal(tools.length, 266)
 })

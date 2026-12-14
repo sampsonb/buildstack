@@ -37,7 +37,8 @@ test('sitemap is unchanged at 112 URLs and still has no dates in titles', async 
   const xml = (await get('/sitemap.xml')).html
   // 2026-12-11: 113, the only addition is the VEED price-change permalink (/price-changes/veed-2026-12-11).
   // 2026-12-14: 114, plus the CodeRabbit price-change permalink (/price-changes/coderabbit-2026-12-07).
-  assert.equal((xml.match(/<loc>/g) || []).length, 114)
+  // 2026-12-14: 113, /tool/relevance-ai left the sitemap when Relevance AI was removed (it 301s to /best/ai-agent-builder).
+  assert.equal((xml.match(/<loc>/g) || []).length, 113)
   for (const s of NEW) assert.ok(xml.includes(`/tool/${s}<`), s)
   assert.ok((await get('/tool/wix-studio-two')).html.includes(NOINDEX))
 })
@@ -54,7 +55,7 @@ test('Dec 9 price re-check facts', () => {
   assert.equal(by['mintlify-autopilot'].priceFrom, 'from $150/mo')
   assert.match(by['mintlify-autopilot'].pricingNote, /250 credits/)
   assert.doesNotMatch(by.junie.tagline, /stops Dec 3/)
-  assert.equal(tools.length, 267)
+  assert.equal(tools.length, 266)
   assert.ok(tools.filter((t) => t.priceChecked && t.pricingUrl).length >= 181) // 182 on 2026-12-12
   assert.equal(/[\u2013\u2014]/.test(JSON.stringify(tools)), false)
 })

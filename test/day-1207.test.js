@@ -61,15 +61,14 @@ test('Dec 7 adds are placed honestly, checked only where the official page match
   assert.equal(by.submagic.freeTier, false)
 })
 
-test('Relevance AI and Manus match their pricing pages', () => {
-  assert.equal(by['relevance-ai'].priceFrom, 'Contact sales')
-  assert.ok(!/\$19|\$234/.test(by['relevance-ai'].pricingNote))
+test('Manus matches its pricing page (Relevance AI was removed Dec 14)', () => {
+  assert.equal(by['relevance-ai'], undefined)
   assert.match(by.manus.pricingNote, /Max \$200 a month with 40,000 credits/)
-  for (const s of ['relevance-ai', 'manus']) assert.equal(by[s].priceChecked, '2026-12-07', s)
+  assert.equal(by.manus.priceChecked, '2026-12-07')
 })
 
 test('new tool pages render without em dashes', async () => {
-  for (const s of ['ltx-studio', 'submagic', 'lumen5', 'glm-5-4', 'relevance-ai', 'manus']) {
+  for (const s of ['ltx-studio', 'submagic', 'lumen5', 'glm-5-4', 'manus']) {
     const { status, html } = await get(`/tool/${s}`)
     assert.equal(status, 200, s)
     assert.ok(!/\u2014/.test(html), s)

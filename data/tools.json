@@ -5109,36 +5109,11 @@
     "priceChecked": "2026-12-06"
   },
   {
-    "slug": "relevance-ai",
-    "name": "Relevance AI",
-    "url": "https://relevanceai.com",
-    "category": "agents",
-    "rank": 198,
-    "featured": false,
-    "affiliate": false,
-    "updated": "2026-12-07",
-    "added": "2026-10-31",
-    "tagline": "Build and run teams of AI agents for sales, support, and ops",
-    "description": "Relevance AI is a platform for building AI agents and multi-agent workforces that run business processes such as account research, meeting prep, CRM updates, and support triage, connected to more than 1,000 apps. Invent 2.0, launched September 29, 2026, is a built-in agent that works like a solutions engineer: it interviews you about a process, builds the agents, tools, and integrations, sets tests before anything goes live, then watches production runs and proposes fixes when quality drops. Nothing goes live until a person publishes it, and every change is a named version you can roll back.",
-    "bestFor": [
-      "multi-agent workforces for sales and support teams",
-      "building agents by describing a process",
-      "tested, governed agents in production"
-    ],
-    "pricingNote": "The pricing page now lists only an Enterprise plan, priced through sales, with custom actions and vendor credits, unlimited agents, users, and projects, 2,000+ integrations, and SSO; the site also offers a \"Try for free\" sign-up; self-serve Pro and Team prices are no longer shown",
-    "strength": "Build and run teams of AI agents for sales, support, and ops, with model costs passed through or your own keys.",
-    "watchOut": "There is no public list price; the pricing page sends you to sales, so cost depends on your usage and contract.",
-    "freeTier": false,
-    "priceFrom": "Contact sales",
-    "pricingUrl": "https://relevanceai.com/pricing",
-    "priceChecked": "2026-12-07"
-  },
-  {
     "slug": "maia",
     "name": "MAIA by Zyphra",
     "url": "https://www.zyphra.com/maia",
     "category": "agents",
-    "rank": 199,
+    "rank": 198,
     "featured": false,
     "affiliate": false,
     "updated": "2026-11-08",
@@ -5161,7 +5136,7 @@
     "name": "AgentSpot by ThoughtSpot",
     "url": "https://www.thoughtspot.com/agentspot",
     "category": "agents",
-    "rank": 200,
+    "rank": 199,
     "featured": false,
     "affiliate": false,
     "updated": "2026-10-26",
@@ -5185,7 +5160,7 @@
     "name": "Velozity",
     "url": "https://getvelozity.com/",
     "category": "agents",
-    "rank": 201,
+    "rank": 200,
     "featured": false,
     "affiliate": false,
     "updated": "2026-10-16",
@@ -5208,7 +5183,7 @@
     "name": "Problembot",
     "url": "https://problembo.com/news/2026-11-problembot-a-personal-ai-agent",
     "category": "agents",
-    "rank": 202,
+    "rank": 201,
     "featured": false,
     "affiliate": false,
     "updated": "2026-11-14",
@@ -5231,7 +5206,7 @@
     "name": "Mercury 3 by Inception",
     "url": "https://www.inceptionlabs.ai/blog/introducing-mercury-3",
     "category": "agents",
-    "rank": 203,
+    "rank": 202,
     "featured": false,
     "affiliate": false,
     "updated": "2026-10-20",
@@ -5254,7 +5229,7 @@
     "name": "Otter.ai",
     "url": "https://otter.ai",
     "category": "voice",
-    "rank": 204,
+    "rank": 203,
     "featured": false,
     "affiliate": false,
     "updated": "2026-11-22",
@@ -5297,7 +5272,7 @@
     "pricingNote": "Basic is free with unlimited meetings; the app shows only the last 30 days of notes, and older notes are stored, not deleted. Business is $14 per user a month, billed monthly. Enterprise starts from $35 per user a month and can be billed monthly or annually. Billing is per active workspace member with no seat minimum. No plan has a daily transcription limit.",
     "strength": "Bot-free meeting notes from your own device audio, with a free plan, chat across meetings, and no daily transcription limit.",
     "watchOut": "The free plan only shows the last 30 days of notes in the app (older notes are stored, not deleted), and integrations beyond Slack, advanced models, and API access need Business at $14 a month.",
-    "rank": 205
+    "rank": 204
   },
   {
     "featured": false,
@@ -5322,14 +5297,14 @@
     "pricingNote": "Free plan with unlimited recordings, transcriptions, and instant summaries; Premium for individuals is about $16 to $20 a month; Team is $15 per user a month billed annually ($19 billed monthly, 2-user minimum); Business is $25 per user a month billed annually; Enterprise is custom",
     "strength": "A generous free plan with unlimited recordings and instant summaries, plus a bot-free option.",
     "watchOut": "Advanced summaries, action items, and full team features sit on paid plans, and bot-free capture is listed as beta on Mac.",
-    "rank": 206
+    "rank": 205
   },
   {
     "slug": "fireflies",
     "name": "Fireflies.ai",
     "url": "https://fireflies.ai",
     "category": "voice",
-    "rank": 207,
+    "rank": 206,
     "featured": false,
     "affiliate": false,
     "updated": "2026-10-26",
@@ -5372,7 +5347,7 @@
     "pricingNote": "Free for everyone, with weekly usage limits on the free Notetaker; Flow Pro is $15 per user a month, or $12 per user a month billed annually; students get 50% off Pro; Enterprise is custom",
     "strength": "Dictation that works in any app on Mac, Windows, iPhone, and Android, free to start, with a bot-free Notetaker included.",
     "watchOut": "The free plan has weekly meeting limits, the Notetaker is not on Android yet, and SSO and enforced HIPAA are Enterprise only.",
-    "rank": 208
+    "rank": 207
   },
   {
     "featured": false,
@@ -5399,7 +5374,7 @@
     "pricingNote": "Free plan with unlimited use of the Whisper models, meetings on Mac, and 100+ languages; Pro is $8.49 a month with cloud and local AI models, your own API keys, translation to English, and file transcription; yearly and lifetime Pro options; Enterprise is custom",
     "strength": "Dictation that can run fully on your own device, with a useful free plan and a low Pro price.",
     "watchOut": "Local models run best on Apple Silicon Macs (Intel Macs should use cloud models), and file transcription and cloud models need Pro.",
-    "rank": 209
+    "rank": 208
   },
   {
     "featured": false,
@@ -5424,7 +5399,7 @@
     "pricingNote": "7-day free trial, $0, no credit card required. Core is $16 per user a month, or $8 per user a month billed yearly. A lasting free plan is not listed.",
     "strength": "Bot-free transcription and noise cancellation, with Core starting at $8 a user a month on yearly billing.",
     "watchOut": "The free offer is a 7-day trial, not a lasting free plan, and the $8 starting price is for yearly billing.",
-    "rank": 210
+    "rank": 209
   },
   {
     "featured": false,
@@ -5447,7 +5422,7 @@
     "pricingNote": "Free forever plan at $0 with unlimited recordings and transcription in 100+ languages, plus a limited number of meetings with AI notes and Ask AI queries (10 each, per the page); Pro is $18 and Business $29 a seat a month billed annually (the page says up to 40% off yearly); Enterprise is custom",
     "strength": "A meeting recorder with a lasting free plan that keeps unlimited recordings and transcripts.",
     "watchOut": "The free plan limits AI notes and Ask AI to a handful of meetings, and the $18 Pro and $29 Business prices are per seat with annual billing.",
-    "rank": 211,
+    "rank": 210,
     "priceChecked": "2026-12-10",
     "pricingUrl": "https://tldv.io/pricing/"
   },
@@ -5474,7 +5449,7 @@
     "pricingNote": "Free plan with 5 meeting transcripts a month and meetings up to 1 hour; Pro is $15 per user a month billed annually ($19.75 monthly) with unlimited transcripts; Enterprise is $22.50 billed annually ($29.75 monthly) and adds audio and video playback; Enterprise+ is $29.75 billed annually ($39.75 monthly) and needs 5 or more licenses",
     "strength": "Notes, transcripts, and search across meetings and messages, with a free plan and apps on every major platform.",
     "watchOut": "The free plan stops at 5 transcripts a month, audio and video playback needs Enterprise, and the lowest prices are for yearly billing.",
-    "rank": 212
+    "rank": 211
   },
   {
     "featured": false,
@@ -5499,7 +5474,7 @@
     "pricingNote": "Free is $0, no credit card required. Pro is $8.17 a month, billed annually at $97.99 a year, with 1,800 transcription minutes a month and one seat.",
     "strength": "A lasting free transcription plan, with Pro starting at $8.17 a month on yearly billing.",
     "watchOut": "The listed Pro price is for yearly billing, and the free plan is capped well below Pro minutes.",
-    "rank": 213
+    "rank": 212
   },
   {
     "featured": false,
@@ -5524,7 +5499,7 @@
     "pricingNote": "Free plan with 45 AI transcription and caption minutes a month, English only, 1 user; Essentials is $25.49 per seat a month billed annually ($29.99 monthly) with 5,000 AI minutes per user; Pro is $47.99 per seat a month billed annually ($59.99 monthly) with 10,000 AI minutes per user and 37+ languages; Unlimited is custom; human transcription is $1.99 a minute and human captions start at $1.99 a minute",
     "strength": "One place for fast AI transcripts and paid human-verified transcripts and captions when accuracy has to be right.",
     "watchOut": "Paid plans are aimed at legal and investigative teams, the free plan is English only at 45 minutes a month, and human transcription is billed per minute on top.",
-    "rank": 214
+    "rank": 213
   },
   {
     "featured": false,
@@ -5547,7 +5522,7 @@
     "pricingNote": "Official FAQ: there is a free plan, typically with about 10 minutes, and it does not include a commercial license. Paid prices were not shown on the public pricing page today, so they are unchecked.",
     "strength": "A voiceover and conversational-voice platform with a limited free plan confirmed on the official site.",
     "watchOut": "The free plan has no commercial license, and paid prices were not readable on the official pricing page today.",
-    "rank": 215
+    "rank": 214
   },
   {
     "featured": false,
@@ -5572,14 +5547,14 @@
     "pricingNote": "Free plan includes listening up to 1.5x and 10 robotic voices. Premium is $29 a month, or $139 billed yearly, with 400 or more natural voices.",
     "strength": "A free listening plan plus Premium text to speech that works on documents, web pages, and mobile apps.",
     "watchOut": "The free plan is limited to slower speeds and robotic voices, and Premium is priced as a consumer subscription, not a studio voice API.",
-    "rank": 216
+    "rank": 215
   },
   {
     "slug": "deepl-voice",
     "name": "DeepL Voice",
     "url": "https://www.deepl.com/en/products/voice",
     "category": "voice",
-    "rank": 217,
+    "rank": 216,
     "featured": false,
     "affiliate": false,
     "updated": "2026-11-11",
@@ -5622,14 +5597,14 @@
     "pricingNote": "Free plan with 3,000 lifetime download credits (about 5 minutes) and attribution required; Basic $5 a month ($54 billed yearly) with 30,000 credits and a commercial license; Plus $19 ($204 yearly) with 40,000 credits; Pro $29 ($312 yearly) with 75,000 credits and emotion controls; Business $69 ($744 yearly) with 200,000 credits",
     "strength": "Cheap entry price for expressive AI voices, with free generation and playback on every plan.",
     "watchOut": "Free downloads are capped at about 5 minutes total and need attribution, and credit allowances are small on the lower plans.",
-    "rank": 218
+    "rank": 217
   },
   {
     "slug": "mistral-voxtral-3",
     "name": "Mistral Voxtral 3",
     "url": "https://mistral.ai/news/voxtral-3",
     "category": "voice",
-    "rank": 219,
+    "rank": 218,
     "featured": false,
     "affiliate": false,
     "updated": "2026-10-21",
@@ -5673,14 +5648,14 @@
     "pricingNote": "Gemini API free tier at no charge; paid tier per 1M tokens: input $0.75 text, $3.00 audio (or $0.005 a minute), $1.00 image and video; output $4.50 text and $12.00 audio (or $0.018 a minute), including thinking tokens; Google Search grounding has 5,000 free requests a month, then $14 per 1,000",
     "strength": "Google's newest live voice model, with a free API tier and low per-minute audio prices.",
     "watchOut": "It is in preview for developers, custom voice replication needs a Tier 3 Gemini API project, and the speed claims are Google's own.",
-    "rank": 220
+    "rank": 219
   },
   {
     "slug": "deepgram",
     "name": "Deepgram",
     "url": "https://deepgram.com",
     "category": "voice",
-    "rank": 221,
+    "rank": 220,
     "featured": false,
     "affiliate": false,
     "updated": "2026-12-12",
@@ -5725,7 +5700,7 @@
     "pricingNote": "Start free with $100 in credits; pre-recorded transcription from $0.16 an hour (Melia 1), Standard $0.30 and Enhanced $0.50 an hour; real-time from $0.27 an hour (Melia 1) and Enhanced $0.54; add-ons such as summaries $0.12 and translation $0.65 an hour; Enterprise is custom",
     "strength": "Low per-hour API prices and strong multilingual transcription, for both recorded and live audio.",
     "watchOut": "It is an API for developers, not an app; the free tier allows only 2 concurrent real-time sessions, and add-ons are billed per hour on top.",
-    "rank": 222
+    "rank": 221
   },
   {
     "featured": false,
@@ -5750,7 +5725,7 @@
     "pricingNote": "Free plan with 20K credits a month (about 27 minutes of Sonic text to speech) and $1 of prepaid agent usage; Pro $5 a month with 100K credits and a commercial use license; Startup $49 a month with 1.25M credits and pro voice cloning; Scale $299 a month with 8M credits; agent calls $0.03 a minute (previously $0.06), plus $0.014 a minute for Cartesia phone numbers; LLM usage on calls is billed separately; Enterprise is custom",
     "strength": "Cheap to start, with text to speech, speech to text, and voice agents on one credit plan from $5 a month.",
     "watchOut": "It is a developer platform, not a consumer app: you build with its API, the free plan has no commercial license, and LLM usage on agent calls is billed separately.",
-    "rank": 223
+    "rank": 222
   },
   {
     "featured": false,
@@ -5778,7 +5753,7 @@
     "pricingNote": "$0.10 per hour of audio, per the Microsoft AI launch post; billed through Microsoft Foundry, OpenRouter, or Vercel",
     "strength": "Very low price per hour, keyword biasing for up to 10,000 terms, and better speaker labels than the previous model.",
     "watchOut": "It is an API model for developers, not an app, and its accuracy and speed rankings are Microsoft's own claims.",
-    "rank": 224
+    "rank": 223
   },
   {
     "featured": false,
@@ -5805,14 +5780,14 @@
     "pricingNote": "Start free with $50 in credits; pre-recorded speech to text $0.15 an hour (Universal-2) or $0.21 an hour (AssemblyAI-STT-3.7); real-time $0.30 an hour, or $0.45 an hour for the voice agent model; add-ons such as speaker diarization $0.02 an hour and keyterm prompting $0.05 an hour; custom plans through sales",
     "strength": "Low per-hour prices and a broad set of speech models and add-ons for developers.",
     "watchOut": "It is an API for developers, not an app; the free credits are a one-time start, and add-ons are billed per hour on top.",
-    "rank": 225
+    "rank": 224
   },
   {
     "slug": "assemblyai-tts-1",
     "name": "AssemblyAI-TTS-1",
     "url": "https://www.assemblyai.com/blog/text-to-speech-api",
     "category": "voice",
-    "rank": 226,
+    "rank": 225,
     "featured": false,
     "affiliate": false,
     "updated": "2026-10-29",
@@ -5837,7 +5812,7 @@
     "name": "Phonic-1",
     "url": "https://phonic.ai/blog/phonic-1",
     "category": "voice",
-    "rank": 227,
+    "rank": 226,
     "featured": false,
     "affiliate": false,
     "updated": "2026-10-30",
@@ -5862,7 +5837,7 @@
     "name": "Zapier",
     "url": "https://zapier.com",
     "category": "agents",
-    "rank": 228,
+    "rank": 227,
     "featured": false,
     "affiliate": false,
     "updated": "2026-10-28",
@@ -5887,7 +5862,7 @@
     "name": "IBM Granite Speech 5.0",
     "url": "https://huggingface.co/blog/ibm-granite/granite-speech-5",
     "category": "voice",
-    "rank": 229,
+    "rank": 228,
     "featured": false,
     "affiliate": false,
     "updated": "2026-10-22",
@@ -5931,14 +5906,14 @@
     "pricingNote": "Free: weights released under the Apache 2.0 license on Hugging Face; you run it yourself, on one 80 GB NVIDIA H100 or H200 GPU in BF16",
     "strength": "An Apache 2.0 voice agent model that goes from speech to tool calls without a separate transcription step.",
     "watchOut": "It is English only, needs an 80 GB data center GPU, and the leaderboard rankings it cites are Salesforce's own claims.",
-    "rank": 230
+    "rank": 229
   },
   {
     "slug": "nvidia-nemotron-transcribe",
     "name": "NVIDIA Nemotron 3.5 Transcribe",
     "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
     "category": "voice",
-    "rank": 231,
+    "rank": 230,
     "featured": false,
     "affiliate": false,
     "updated": "2026-11-01",
@@ -5982,14 +5957,14 @@
     "pricingNote": "Free open weights under Apache 2.0 on Hugging Face; Cohere also points to OpenRouter at $0.000025 per second of audio for Transcribe 2 and $0.00000833 per second for Nano, plus the Cohere API and Model Vault for managed use",
     "strength": "A permissively licensed open model with strong reported accuracy, plus a 450M version small enough for devices.",
     "watchOut": "Accuracy figures are Cohere benchmarks, it covers 14 languages rather than 100, and you run it yourself unless you pay a host.",
-    "rank": 232
+    "rank": 231
   },
   {
     "slug": "fish-audio-drama-3",
     "name": "Fish Audio Drama 3",
     "url": "https://fish.audio/drama-3/",
     "category": "voice",
-    "rank": 233,
+    "rank": 232,
     "featured": false,
     "affiliate": false,
     "updated": "2026-12-11",
@@ -6033,14 +6008,14 @@
     "pricingNote": "API $15 per 1M UTF-8 bytes of input text (about 180,000 English words), the same price as S2.1 Pro; s3-pro-free serves the same model at no cost without the enterprise guarantees; latency, DPA, and zero data retention guarantees need an enterprise agreement",
     "strength": "Accurate, fast speech for voice agents at $15 per million bytes, with a free API variant.",
     "watchOut": "Its benchmark claims come from Fish Audio's launch post, and the free s3-pro-free variant has no latency or data retention guarantees.",
-    "rank": 234
+    "rank": 233
   },
   {
     "slug": "gradium-phonon",
     "name": "Gradium Phonon",
     "url": "https://gradium.ai/blog/gradium-releases-phonon",
     "category": "voice",
-    "rank": 235,
+    "rank": 234,
     "featured": false,
     "affiliate": false,
     "updated": "2026-12-12",
@@ -6085,7 +6060,7 @@
     "pricingNote": "Free: code under the MIT license; the pretrained open weights are CC BY-NC (non-commercial only) because of the Emilia training data; you run it yourself",
     "strength": "A widely used open-source voice cloning model you can run and fine-tune on your own hardware.",
     "watchOut": "The pretrained weights are for non-commercial use only, and you need a capable GPU and some Python setup to run it.",
-    "rank": 236
+    "rank": 235
   },
   {
     "featured": false,
@@ -6108,7 +6083,7 @@
     "pricingNote": "Free plan with 400 credits at signup that do not refill and up to 10 slides per prompt; Plus is $9 a month and Pro is $18 a month, both billed annually ($108 and $216 a year); Ultra is $90 a month billed annually; Business and Enterprise plans are for teams",
     "strength": "Fast AI presentations and documents with PowerPoint import and export, and a free plan to try it.",
     "watchOut": "Free credits run out and do not refill, free decks carry Gamma branding, and content on personal plans may train Gamma AI features unless you opt out.",
-    "rank": 237,
+    "rank": 236,
     "keywords": [
       "slide deck",
       "pitch deck",
@@ -6120,7 +6095,7 @@
     "name": "Grammarly",
     "url": "https://www.grammarly.com",
     "category": "writing",
-    "rank": 238,
+    "rank": 237,
     "featured": false,
     "affiliate": false,
     "updated": "2026-11-20",
@@ -6163,7 +6138,7 @@
     "pricingNote": "Free plan with 50,000 characters per month and 1 file translation up to 5 MB; DeepL Pro Individual from 7.49 euros a month, Team 24.99 and Business 49.99 euros per user a month, billed annually (German prices on deepl.com/en/pro); Enterprise is custom",
     "strength": "Purpose-built text and document translation that preserves formatting, with a usable free plan.",
     "watchOut": "Pro prices on the German pricing page are listed in euros and billed annually; file limits are tight on the free plan.",
-    "rank": 239,
+    "rank": 238,
     "keywords": [
       "translate pdf",
       "translate word document"
@@ -6198,7 +6173,7 @@
       "translate a document",
       "translate pdf"
     ],
-    "rank": 240
+    "rank": 239
   },
   {
     "featured": false,
@@ -6222,7 +6197,7 @@
     "pricingNote": "Free plan with limited paraphrasing (up to 125 words) and summaries (up to 1,200 words); Premium is $8.33 USD a month billed annually (the page shows annual billing at 58% off); prices can vary by region",
     "strength": "A well-known free writing assistant for paraphrase, grammar, and citations, especially for students.",
     "watchOut": "Free limits are tight, the $8.33 Premium price needs annual billing, and prices can vary by region.",
-    "rank": 241,
+    "rank": 240,
     "priceChecked": "2026-12-09"
   },
   {
@@ -6230,7 +6205,7 @@
     "name": "Notion AI",
     "url": "https://www.notion.com/product/ai",
     "category": "writing",
-    "rank": 242,
+    "rank": 241,
     "featured": false,
     "affiliate": false,
     "updated": "2026-11-01",
@@ -6274,7 +6249,7 @@
     "pricingNote": "Free plan; Premium is $30 a month billed monthly or $10 a month billed yearly; Premium Pro is $36 a month billed monthly or $12 a month billed yearly; lifetime plans are $399 (Premium) and $699 (Premium Pro); a Black Friday sale on Nov 24, 2026 took 50% off yearly and lifetime plans",
     "strength": "Goes past grammar into story structure, pacing, and chapter feedback, which suits novelists more than general grammar checkers.",
     "watchOut": "Monthly billing costs three times the yearly rate, and the deeper manuscript analysis runs on Story Credits.",
-    "rank": 243
+    "rank": 242
   },
   {
     "featured": false,
@@ -6300,7 +6275,7 @@
     "pricingNote": "Basic is free; Premium is $69.90 a year (about $5.83 a month), $49.90 a quarter, $24.90 billed monthly, or $119.80 for 2 years; team pricing is per user; prices include VAT",
     "strength": "Covers more than 30 languages, so it fits people who write in more than English.",
     "watchOut": "Monthly billing is much higher than the yearly rate, and the free Basic plan leaves out the advanced style checks.",
-    "rank": 244
+    "rank": 243
   },
   {
     "featured": false,
@@ -6326,7 +6301,7 @@
     "pricingNote": "Basic is free with 10 rewrites a day and 3 summaries a month; Advanced is $4.89 a month billed annually with 30 rewrites a day; Unlimited is $6.99 a month billed annually; paid plans start with a 3-day free trial",
     "strength": "Fast sentence-level rewrites with tone and length options, plus summaries, at a low yearly price.",
     "watchOut": "The free plan allows only 10 rewrites a day, and the listed prices are for annual billing.",
-    "rank": 245
+    "rank": 244
   },
   {
     "featured": false,
@@ -6351,7 +6326,7 @@
     "pricingNote": "Free is $0. Plus is $12 a month. Pro is $29 a month.",
     "strength": "A genuine free academic writing plan, with Plus starting at $12 a month.",
     "watchOut": "The free plan is limited, and this is a writing assistant, not a substitute for reading the sources you cite.",
-    "rank": 246
+    "rank": 245
   },
   {
     "featured": false,
@@ -6376,14 +6351,14 @@
     "pricingNote": "Chat is $29 a month, or $24 a month billed yearly ($288 a year), with 5 seats and unlimited words in chat. Growth starts at $1,000 a month billed yearly. The pricing page has a try-for-free link, but it does not list a lasting free plan.",
     "strength": "Team chat writing across OpenAI, Anthropic, and Gemini, with a published Chat plan starting at $24 a month on yearly billing.",
     "watchOut": "There is no lasting free plan on the pricing page, and the listed Chat price is for yearly billing.",
-    "rank": 247
+    "rank": 246
   },
   {
     "slug": "jasper",
     "name": "Jasper",
     "url": "https://www.jasper.ai",
     "category": "writing",
-    "rank": 248,
+    "rank": 247,
     "featured": false,
     "affiliate": false,
     "updated": "2026-11-01",
@@ -6426,7 +6401,7 @@
     "pricingNote": "Starter is $79 a month, billed annually, with 15 AI articles a month, 10 site audits, and one user. Basic is $199 a month, billed annually. Plans start with a free trial. A lasting free plan is not clearly listed.",
     "strength": "Combines AI article writing with official AI-search visibility tracking, at a published Starter price of $79 a month billed annually.",
     "watchOut": "There is no clearly listed lasting free plan, and the Starter price is billed annually.",
-    "rank": 249
+    "rank": 248
   },
   {
     "featured": false,
@@ -6453,7 +6428,7 @@
     "pricingNote": "Free online editor; Editor Plus Individual 5K (5,000 AI sentences a month) is $25 a month or $100 a year ($8.33 a month), Individual 10K is $30 a month or $150 a year, Team 10K is $30 per seat a month or $150 per seat a year; 2-week free trial; Enterprise is custom",
     "strength": "A long-trusted readability editor with a free version and a low yearly price for AI fixes.",
     "watchOut": "The AI rewrites, grammar checks, and style guides need Editor Plus, and each plan caps AI sentences per month.",
-    "rank": 250
+    "rank": 249
   },
   {
     "featured": false,
@@ -6480,7 +6455,7 @@
     "pricingNote": "Free plan with 1 connected source, 25 active relationships, 25 Engage actions a month, 3 person research runs, and a daily briefing; Personal $19 a month with 2 connected sources and 250 Engage actions; Pro $49 a month with all connected sources, 2,000 Engage actions, and morning and evening briefings; save 20% with yearly billing; the $9 Lite writing plan is no longer offered",
     "strength": "Drafts follow-ups in your voice from the context in your email, chat, and calendar, and sends nothing without your approval.",
     "watchOut": "It is no longer a cheap general AI writer: the $9 Lite plan is gone, and paid plans start at $19 a month.",
-    "rank": 251
+    "rank": 250
   },
   {
     "featured": false,
@@ -6507,14 +6482,14 @@
     "pricingNote": "Starter for up to 5 users, with monthly or annual per-seat plans with fixed credit limits and a 14-day free trial (no credit card); the seat price is not shown on the public plans page; Enterprise is custom with unlimited free collaborators; 20% off Starter and Enterprise for non-profits and schools",
     "strength": "Brand voice, style guide, and governance controls built for large marketing and content teams.",
     "watchOut": "It is priced and built for companies; the public plans page does not show a seat price, and Starter tops out at 5 users.",
-    "rank": 252
+    "rank": 251
   },
   {
     "slug": "suno",
     "name": "Suno",
     "url": "https://suno.com",
     "category": "voice",
-    "rank": 253,
+    "rank": 252,
     "featured": false,
     "affiliate": false,
     "updated": "2026-11-12",
@@ -6555,7 +6530,7 @@
     "pricingNote": "Free plan with 10 credits a day and a 100 credit monthly limit, no card required; Standard is $10 a month, or $8 a month billed annually ($96), with 2,400 credits a month and a free trial; Pro is $30 a month, or $24 a month billed annually ($288), with 6,000 credits a month; credits reset monthly and do not roll over; extra credits cost $3 for 100 or $25 for 1,000",
     "strength": "Song generation from a prompt with a free daily credit allowance and higher limits on paid plans.",
     "watchOut": "Downloads of audio, video, and stems are disabled on every plan, so songs can be shared by link but not saved as files.",
-    "rank": 254,
+    "rank": 253,
     "priceChecked": "2026-12-10",
     "pricingUrl": "https://www.udio.com/pricing"
   },
@@ -6584,14 +6559,14 @@
     "pricingNote": "Free and open source under the MIT license; you run it yourself (the base model needs under 4 GB of GPU memory, the XL models 12 GB or more); the project also links a free online version at acemusic.ai",
     "strength": "A free, MIT-licensed song generator that runs on modest hardware.",
     "watchOut": "Its quality comparisons with commercial music models are the team's own, and the XL models need a GPU with 12 GB of memory or more.",
-    "rank": 255
+    "rank": 254
   },
   {
     "slug": "mintlify-autopilot",
     "name": "Mintlify Autopilot",
     "url": "https://www.mintlify.com/blog/autopilot",
     "category": "writing",
-    "rank": 256,
+    "rank": 255,
     "featured": false,
     "affiliate": false,
     "updated": "2026-12-09",
@@ -6616,7 +6591,7 @@
     "name": "TK by Medium",
     "url": "https://tk.xyz",
     "category": "writing",
-    "rank": 257,
+    "rank": 256,
     "featured": false,
     "affiliate": false,
     "updated": "2026-11-10",
@@ -6657,14 +6632,14 @@
     "pricingNote": "Hobby and Student is $10 a month with 225,000 credits. Professional is $22 a month. Max is $44 a month. Each plan starts with a free trial and no credit card. A lasting free plan is not listed.",
     "strength": "A fiction-focused writing assistant with a published starting price of $10 a month.",
     "watchOut": "There is no lasting free plan, only a trial, and credit caps may be tight on longer novels.",
-    "rank": 258
+    "rank": 257
   },
   {
     "slug": "kudonovel",
     "name": "KudoNovel",
     "url": "https://kudonovel.com",
     "category": "writing",
-    "rank": 259,
+    "rank": 258,
     "featured": false,
     "affiliate": false,
     "updated": "2026-12-10",
@@ -6689,7 +6664,7 @@
     "name": "OpenAI Whisper",
     "url": "https://openai.com/index/whisper/",
     "category": "voice",
-    "rank": 260,
+    "rank": 259,
     "featured": false,
     "affiliate": false,
     "updated": "2026-11-02",
@@ -6732,14 +6707,14 @@
     "pricingNote": "Free and open source under the BSD-2-Clause license; a self-hosted speech pipeline you run on your own machine, best on an NVIDIA GPU",
     "strength": "Accurate word timestamps and speaker labels on top of Whisper, free to run yourself.",
     "watchOut": "Speaker labels need a Hugging Face token and acceptance of the pyannote model terms, and it is a command line tool, not an app.",
-    "rank": 261
+    "rank": 260
   },
   {
     "slug": "firecrawl",
     "name": "Firecrawl",
     "url": "https://www.firecrawl.dev",
     "category": "agents",
-    "rank": 262,
+    "rank": 261,
     "featured": false,
     "affiliate": false,
     "updated": "2026-11-21",
@@ -6765,7 +6740,7 @@
     "name": "Muse Spark Open",
     "url": "https://research.meta.ai/blog/muse-spark-open",
     "category": "coding",
-    "rank": 263,
+    "rank": 262,
     "featured": false,
     "affiliate": false,
     "updated": "2026-10-19",
@@ -6788,7 +6763,7 @@
     "name": "Reflection Beam",
     "url": "https://reflection.ai",
     "category": "coding",
-    "rank": 264,
+    "rank": 263,
     "featured": false,
     "affiliate": false,
     "updated": "2026-10-17",
@@ -6811,7 +6786,7 @@
     "name": "DeepSeek",
     "url": "https://www.deepseek.com",
     "category": "coding",
-    "rank": 265,
+    "rank": 264,
     "featured": false,
     "affiliate": false,
     "updated": "2026-12-14",
@@ -6836,7 +6811,7 @@
     "name": "CapCut",
     "url": "https://www.capcut.com",
     "category": "video",
-    "rank": 266,
+    "rank": 265,
     "featured": false,
     "affiliate": false,
     "updated": "2026-12-14",
@@ -6861,7 +6836,7 @@
     "name": "Hume AI",
     "url": "https://www.hume.ai",
     "category": "voice",
-    "rank": 267,
+    "rank": 266,
     "featured": false,
     "affiliate": false,
     "updated": "2026-10-15",

@@ -73,7 +73,7 @@ test('confirmed price checks today have official links and dates', () => {
   assert.ok(by['wix-studio-two'].priceChecked >= '2026-11-21')
   const checked = tools.filter((t) => t.priceChecked && t.pricingUrl).length
   assert.ok(checked >= 181) // 182 on 2026-12-12
-  assert.equal(tools.length, 267)
+  assert.equal(tools.length, 266)
 })
 
 test('index.js and tools.json have no em or en dashes', () => {

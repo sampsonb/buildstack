@@ -13,7 +13,7 @@ test('price changes page lists dated entries with old, new and official source',
   assert.equal(status, 200)
   assert.match(text, /<h1>AI Price Changes Log<\/h1>/)
   assert.match(text, /Edited by <a href="\/about">Sampson Brueher<\/a>/)
-  assert.match(text, /<tr id="deepseek-2026-11-18"><td><a href="\/price-changes\/deepseek-2026-11-18">2026-11-18<\/a><\/td><td><a href="\/tool\/deepseek">DeepSeek<\/a>/)
+  assert.match(text, /<tr id="deepseek-2026-11-18"><td><a href="\/price-changes\/deepseek-2026-11-18">2026-11-18<\/a><br><span class="muted">Took effect<\/span><\/td><td><a href="\/tool\/deepseek">DeepSeek<\/a>/)
   assert.ok(text.includes('$0.75 per 1,000 searches and $0.75 per 1,000 fetches'))
   assert.ok(text.includes('href="https://api-docs.deepseek.com/quick_start/pricing/"'))
   assert.ok(text.includes('href="https://web.archive.org/web/20261116200941/https://api-docs.deepseek.com/quick_start/pricing/"'))
@@ -38,7 +38,7 @@ test('price changes page is in the sitemap with its own date, llms files, home, 
   const sm = (await get('/sitemap.xml')).text
   assert.ok(sm.includes(`<loc>https://buildstack.tier11.com/price-changes</loc><lastmod>${latestCheck}</lastmod>`))
   assert.ok((await get('/llms.txt')).text.includes('https://buildstack.tier11.com/price-changes'))
-  assert.ok((await get('/llms-full.txt')).text.includes('2026-11-18, DeepSeek:'))
+  assert.ok((await get('/llms-full.txt')).text.includes('2026-11-18 (took effect), DeepSeek:'))
   assert.ok((await get('/')).text.includes('href="/price-changes"'))
   assert.ok((await get('/methodology')).text.includes('href="/price-changes"'))
   assert.ok((await get('/tool/deepseek')).text.includes('href="/price-changes/deepseek-2026-11-18"'))

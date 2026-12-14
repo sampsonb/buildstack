@@ -26,7 +26,7 @@ test('Dec 11 price checks', () => {
   assert.match(by.n8n.pricingNote, /US visitors see \$20, \$50, and \$800/)
   assert.doesNotMatch(by['hemingway-editor'].pricingNote, /sale/)
   assert.match(by.julius.pricingNote, /Pro is \$45 a month, or \$37 billed annually/)
-  assert.equal(tools.length, 267)
+  assert.equal(tools.length, 266)
   assert.ok(tools.filter((t) => t.priceChecked && t.pricingUrl).length >= 181) // 182 on 2026-12-12
   assert.equal(/[\u2013\u2014]/.test(JSON.stringify(tools)), false)
 })

@@ -81,7 +81,7 @@ test('Dec 8 adds are placed honestly, checked only where the official page match
   assert.equal(by['cohere-transcribe-2'].type, 'open-weight-model')
   assert.equal(by.creatify.freeTier, true)
   assert.equal(by.makeugc.freeTier, false)
-  assert.equal(tools.length, 267)
+  assert.equal(tools.length, 266)
 })
 
 test('Ideogram yearly price change is logged with a permalink, official source and archive, and the tool page shows it', async () => {

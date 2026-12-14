@@ -39,10 +39,10 @@ const ADDED = [
 ]
 
 test('2026-11-22 catalog add: 23 tools, 201 total, unique contiguous ranks, src matches data', () => {
-  assert.equal(tools.length, 267)
+  assert.equal(tools.length, 266)
   assert.equal(srcJson, dataJson)
   assert.ok(tools.every((t, i) => t.rank === i + 1))
-  assert.equal(new Set(tools.map((t) => t.slug)).size, 267)
+  assert.equal(new Set(tools.map((t) => t.slug)).size, 266)
   assert.equal(/[\u2013\u2014]/.test(srcJson), false)
   assert.equal(tools.filter((t) => t.rankReason).every((t) => t.rank <= 80), true)
   assert.equal(tools[29].rank, 30)
@@ -140,10 +140,10 @@ test('rank changelog leads with the 23-tool add, and new tool pages and counts w
     assert.ok(log.html.includes(`<a href="/tool/${slug}">${t.name}</a>, now #${t.rank} overall`), slug)
   }
   const llms = (await get('/llms.txt')).html
-  assert.ok(llms.includes('Tools: 267'))
+  assert.ok(llms.includes('Tools: 266'))
   const home = await get('/')
   assert.equal(home.status, 200)
-  assert.ok(home.html.includes('267') || home.html.replace(/<[^>]+>/g, ' ').includes('267'))
+  assert.ok(home.html.includes('266') || home.html.replace(/<[^>]+>/g, ' ').includes('266'))
   for (const slug of ['invideo', 'hyperframes', 'remotion', 'warp', 'jenni', 'researchrabbit']) {
     const page = await get(`/tool/${slug}`)
     assert.equal(page.status, 200, slug)

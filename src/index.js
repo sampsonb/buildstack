@@ -329,7 +329,7 @@ function editorReason(t) {
 // editorial change (SECTION_DATES, from the git history of that guide's code) and the newest
 // `updated` among the tools it shows. Bump a guide's SECTION_DATES entry when you edit its copy.
 const SECTION_DATES = {
-  '/methodology': '2026-11-21',
+  '/methodology': '2026-12-14',
   '/contact': '2026-12-07',
   '/privacy-policy': '2026-12-08',
   '/alternatives/cursor': '2026-10-30',
@@ -349,7 +349,7 @@ const SECTION_DATES = {
   '/guides/how-celebrity-deepfakes-are-made': '2026-11-13',
   '/submit': '2026-11-21',
   '/money': '2026-12-08',
-  '/rank-changelog': '2026-11-23',
+  '/rank-changelog': '2026-12-14',
   '/vs': '2026-11-23',
   '/vs/otter-vs-fireflies': '2026-12-11',
   '/vs/lovable-vs-bolt': '2026-12-11',
@@ -357,7 +357,7 @@ const SECTION_DATES = {
   '/vs/runway-vs-kling': '2026-12-11',
   '/vs/midjourney-vs-ideogram': '2026-12-11',
   '/alternatives': '2026-11-19',
-  '/price-changes': '2026-12-02',
+  '/price-changes': '2026-12-14',
   '/pricing': '2026-11-26',
 }
 
@@ -368,53 +368,56 @@ const SECTION_DATES = {
 // PRICE_RECHECK is generated from tools.json (traffic plan item 5, 2026-11-30), so the log, llms.txt,
 // and tool pages always agree: date is the latest priceChecked on a listing with an official pricing
 // page, pages is how many listings were matched that day, checked and total are the site-wide counts.
+// dateStated (2026-12-14): true only when the maker published the day the new price started, and the
+// entry then shows Took effect. When false, date is the day we first confirmed the new price on the
+// official page, and the entry shows First seen. Set it on every new entry.
 const PRICE_CHANGES = [
-  { date: '2026-11-18', slug: 'deepseek', tool: 'DeepSeek',
+  { date: '2026-11-18', slug: 'deepseek', tool: 'DeepSeek', dateStated: true,
     item: 'API: web search and web fetch calls the model makes during a request',
     oldPrice: '$0.75 per 1,000 searches and $0.75 per 1,000 fetches',
     newPrice: 'No per-call fee; the results count as model tokens',
     note: 'Took effect at 12:00 Beijing time (UTC+8) on November 18, 2026. The standalone Search and Fetch APIs still cost $0.75 per 1,000 requests.',
     source: 'https://api-docs.deepseek.com/quick_start/pricing/',
     archived: 'https://web.archive.org/web/20261116200941/https://api-docs.deepseek.com/quick_start/pricing/' },
-  { date: '2026-11-28', slug: 'higgsfield', tool: 'Higgsfield',
+  { date: '2026-11-28', slug: 'higgsfield', tool: 'Higgsfield', dateStated: false,
     item: 'Starter and Plus monthly plans',
     oldPrice: 'Starter $15 a month with 200 credits; Plus $49 a month with 1,000 credits',
     newPrice: 'Starter $19 a month with 270 credits; Plus $59 a month with 1,200 credits',
     note: 'We last matched the old prices on November 20, 2026. On November 26 the pricing page showed $19 and $59 as the regular prices next to Black Friday discounts, and on November 28 its monthly view listed Starter at $19 and said Plus renews at $59. Higgsfield has not published an exact effective date. Ultra ($129 a month, 3,000 credits), Team ($79 per seat), and Scale ($215 per seat) did not change.',
     source: 'https://higgsfield.ai/pricing' },
-  { date: '2026-11-30', slug: 'captions', tool: 'Captions',
+  { date: '2026-11-30', slug: 'captions', tool: 'Captions', dateStated: false,
     item: 'Max monthly plan',
     oldPrice: '$24.99 a month (500 credits, 2 seats)',
     newPrice: '$29.99 a month (500 credits, 2 seats)',
     note: 'We matched $24.99 on the official pricing page on the morning of November 30, 2026, and the Wayback Machine capture from November 27 shows the same price. The capture at 2:23 PM CT on November 30 and our December 3 check show $29.99. Captions has not published an exact effective date, and the page says its prices are for iOS plans. Frontier ($69.99, 2x $139.99, 4x $279.99 a month) did not change.',
     source: 'https://www.captions.ai/pricing',
     archived: 'https://web.archive.org/web/20261127070842/https://captions.ai/pricing' },
-  { date: '2026-12-05', slug: 'veed', tool: 'VEED',
+  { date: '2026-12-05', slug: 'veed', tool: 'VEED', dateStated: false,
     item: 'Pro plan billed yearly',
     oldPrice: '$29 per user a month billed yearly (18,000 credits a year)',
     newPrice: '$22 per user a month billed yearly (18,000 credits a year)',
     note: 'We matched $29 on the official pricing page on December 2, 2026, when the page also showed a Black Friday code. On December 5 it showed Pro at $22 per user a month billed yearly, or $45 billed monthly, with no sale label. The AI editing agent allowance on Pro went down at the same time, to 60 times the free usage (it was 100 times), and on Creator to 20 times (it was 40 times). VEED has not published an effective date. Creator ($12 per user a month billed yearly) did not change.',
     source: 'https://www.veed.io/pricing' },
-  { date: '2026-12-05', slug: 'rytr', tool: 'Rytr',
+  { date: '2026-12-05', slug: 'rytr', tool: 'Rytr', dateStated: false,
     item: 'Lite plan dropped',
     oldPrice: 'Lite at $9 a month (unlimited characters) was the cheapest paid plan',
     newPrice: 'Personal at $19 a month is the cheapest paid plan (Lite removed)',
     note: 'We matched the old plans on the official pricing page on December 2, 2026, when it said "Choose Free, Lite, Personal, or Pro" and the free plan included 10,000 characters a month and 40+ writing use cases. On December 5 it said "Choose Free, Personal, or Pro": Lite was gone, and the free plan no longer lists characters or writing use cases. Personal ($19 a month) and Pro ($49 a month) did not change, and yearly billing still saves 20%. Rytr has not published an effective date.',
     source: 'https://rytr.me/pricing' },
-  { date: '2026-12-08', slug: 'ideogram', tool: 'Ideogram',
+  { date: '2026-12-08', slug: 'ideogram', tool: 'Ideogram', dateStated: false,
     item: 'Plans billed yearly (new Max plan)',
     oldPrice: 'Plus $15, Pro $42, and Team $20 per user a month billed yearly ($180, $504, and $240 a year)',
     newPrice: 'Plus $16, Pro $48, and Team $24 per user a month billed yearly ($192, $576, and $288 a year); new Max plan at $99 a month billed yearly ($1,188) or $125 monthly',
     note: 'We matched the old yearly prices on the official pricing page on December 3, 2026, and the Wayback Machine capture from December 6 at 5:02 AM CT shows the same prices. On December 8 the page listed the new yearly prices, a new Max plan, and a monthly credit allowance on each plan ($24 on Plus, $75 on Pro, $160 on Max, $36 per user on Team) that other models such as Seedance and Kling also draw from. Monthly billing did not change: Plus $20, Pro $60, and Team $30 per user. Ideogram has not published an effective date.',
     source: 'https://ideogram.ai/pricing',
     archived: 'https://web.archive.org/web/20261206110233/https://ideogram.ai/pricing' },
-  { date: '2026-12-11', slug: 'veed', tool: 'VEED',
+  { date: '2026-12-11', slug: 'veed', tool: 'VEED', dateStated: false,
     item: 'Creator and Pro plans billed yearly',
     oldPrice: 'Creator $12 and Pro $22 per user a month billed yearly (Pro with 18,000 credits a year)',
     newPrice: 'Creator $13 and Pro $23 per user a month billed yearly (Pro with 30,000 credits a year)',
     note: 'We matched the old yearly prices on the official pricing page on December 5, 2026. On December 11 the page showed Creator at $13 and Pro at $23 per user a month billed yearly, and Pro with 30,000 credits a year (it was 18,000). Monthly billing did not change: Creator is $25 with 500 credits a month and Pro is $45 with 1,500 credits a month. Creator still includes 6,000 credits a year. VEED has not published an effective date.',
     source: 'https://www.veed.io/pricing' },
-  { date: '2026-12-07', slug: 'coderabbit', tool: 'CodeRabbit',
+  { date: '2026-12-07', slug: 'coderabbit', tool: 'CodeRabbit', dateStated: true,
     item: 'Code reviews moved from per-seat plans to per-review pricing',
     oldPrice: 'Essentials $24 and Team $48 per user a month billed yearly ($30 and $60 billed monthly)',
     newPrice: '$1 per review on Essentials and $3 per review on Advanced (1 Carrot is $1 at list price); Team merged into Essentials',
@@ -485,6 +488,9 @@ function priceChanges() {
   return PRICE_CHANGES
     .map((x) => ({ ...x, t: all.find((t) => t.slug === x.slug) || null, id: `${x.slug}-${x.date}` }))
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.tool.localeCompare(b.tool)))
+}
+function priceDateLabel(x) {
+  return x.dateStated === true ? 'Took effect' : 'First seen'
 }
 
 // The 20 well-known tools keep a name-and-tagline title. Every other tool page uses a pricing-intent
@@ -788,7 +794,7 @@ const GA_TAG = `<script async src="https://www.googletagmanager.com/gtag/js?id=$
 // gets a rankReason, and a monthly price roll-up once that month has 8 or more entries.
 // Search Console exception (90 days to Dec 8, 2026): pages Google already showed stay indexable,
 // so a tool page with 5+ impressions stays in even without a rank reason.
-const INDEX_TOOLS_GSC = new Set(['deepgram', 'inkling-2-small', 'zendesk-ai', 'openai-codex', 'dia', 'copilot-studio', 'kling', 'zed', 'genspark', 'chatbase', 'qwen-code', 'lumo-desktop', 'openbot', 'bolt', 'mistral-vibe', 'junie', 'perplexity-comet', 'canva', 'consensus', 'tidio', 'jenni', 'kudonovel', 'vapi', 'adobe-express', 'github-agentic-workflows', 'opencode-browse', 'acrobat-ai-assistant', 'deepl-translator', 'google-translate', 'nano-banana', 'relevance-ai', 'replit-agent', 'topaz-labs', 'constant-contact-catalyst', 'kiro', 'momentic-mo', 'runway'])
+const INDEX_TOOLS_GSC = new Set(['deepgram', 'inkling-2-small', 'zendesk-ai', 'openai-codex', 'dia', 'copilot-studio', 'kling', 'zed', 'genspark', 'chatbase', 'qwen-code', 'lumo-desktop', 'openbot', 'bolt', 'mistral-vibe', 'junie', 'perplexity-comet', 'canva', 'consensus', 'tidio', 'jenni', 'kudonovel', 'vapi', 'adobe-express', 'github-agentic-workflows', 'opencode-browse', 'acrobat-ai-assistant', 'deepl-translator', 'google-translate', 'nano-banana', 'replit-agent', 'topaz-labs', 'constant-contact-catalyst', 'kiro', 'momentic-mo', 'runway'])
 // Hand-written "How to choose" lines for the indexable vs pages (2026-12-11). The free-plan sentence
 // is generated from tools.json (freePlan or freeTier), never typed in, so it stays true when plans change.
 function vsFreeLine(a, b) {
@@ -1540,7 +1546,7 @@ app.get('/llms.txt', (c) => {
     `## AI price changes`,
     `Full log: ${SITE}${PRICE_PATH} (latest price check: ${PRICE_RECHECK.date}, ${PRICE_RECHECK.pages} official pricing pages matched that day; ${PRICE_RECHECK.checked} of ${PRICE_RECHECK.total} listings have a checked price)`,
     ...PRICE_LISTS.map((l) => `- ${l.name} (checked prices only, top ${PRICE_LIST_MAX} by rank): ${SITE}${priceListPath(l)}`),
-    ...priceChanges().map((x) => `- ${x.date}, ${x.tool}: ${x.item}. Was ${x.oldPrice}; now ${x.newPrice}. Source: ${x.source}`),
+    ...priceChanges().map((x) => `- ${x.date} (${priceDateLabel(x).toLowerCase()}), ${x.tool}: ${x.item}. Was ${x.oldPrice}; now ${x.newPrice}. Source: ${x.source}`),
     ``,
     `## Top tools by rank`,
     ...tools().map((t) => `- ${t.name} (${t.category}): ${t.tagline}  -  ${SITE}/tool/${t.slug}`),
@@ -1577,7 +1583,7 @@ app.get('/llms-full.txt', (c) => {
     '',
     `## AI price changes (official sources only)`,
     `Full log: ${SITE}${PRICE_PATH}. Latest price check: ${PRICE_RECHECK.pages} official pricing pages matched on ${PRICE_RECHECK.date}; ${PRICE_RECHECK.checked} of ${PRICE_RECHECK.total} listings have a checked price.`,
-    ...priceChanges().map((x) => `- ${x.date}, ${x.tool}: ${x.item}. Was ${x.oldPrice}; now ${x.newPrice}. ${x.note} Source: ${x.source}${x.archived ? ` (old page: ${x.archived})` : ''}`),
+    ...priceChanges().map((x) => `- ${x.date} (${priceDateLabel(x).toLowerCase()}), ${x.tool}: ${x.item}. Was ${x.oldPrice}; now ${x.newPrice}. ${x.note} Source: ${x.source}${x.archived ? ` (old page: ${x.archived})` : ''}`),
     '',
     `## Quick answers: which AI tool for which job`,
     ...quickAnswers().map((j) => `- ${j.job}: ${quickLine(j)}`),
@@ -2047,7 +2053,12 @@ const TOOL_V2_CSS = `
 }
 `
 
+// Tools removed from the directory (2026-12-14). Their old URLs 301 to the closest guide instead of
+// a 404. Removed tools are gone from tools.json, so they also leave the sitemap and every list.
+const RETIRED_TOOLS = { 'relevance-ai': '/best/ai-agent-builder' }
 app.get('/tool/:slug', (c) => {
+  const gone = RETIRED_TOOLS[c.req.param('slug')]
+  if (gone) return c.redirect(gone, 301)
   const t = bySlug(c.req.param('slug'))
   if (!t) return c.notFound()
   const related = tools().filter((x) => x.category === t.category && x.slug !== t.slug).slice(0, 4)
@@ -2176,6 +2187,11 @@ app.get('/tool/:slug', (c) => {
 // Trust pages (2026-11-21): free submissions at /submit (the old /get-featured redirects there),
 // how BuildStack earns at /money, and a dated rank changelog. Counts and dates come from tools.json.
 const RANK_CHANGELOG = [
+  {
+    date: '2026-12-14',
+    title: 'Relevance AI removed',
+    summary: 'Relevance AI was removed from the directory because its pricing page now lists only an Enterprise plan sold through sales, with no self-serve plan or public price. It was #198 overall, in AI agents. Every tool below it moved up one place, and the catalog went from 267 to 266 tools. Its old page now redirects to the best AI agent builders guide.',
+  },
   {
     date: '2026-11-23',
     title: 'Grok moved to the Research category',
@@ -2576,7 +2592,7 @@ app.get('/methodology', (c) => {
 
     <h2>Prices and pricing links</h2>
     <p>Pricing notes are short summaries in our own words. Where we have confirmed that the tool maker's own pricing page loads, the tool page, its FAQ, and its list card link to that page. When the prices in our note matched that page on the day we looked, the link carries a price checked date. A link without a date means the page is official but we have not yet matched every price on it. Right now ${coverageText()}, so ${pc.total - pc.checked} tools have no price checked date, and we do not claim they do. ${all.filter((t) => t.pricingUrl).length} tools have an official pricing link. A tool page's date in the sitemap is the later of its last listing change and its last price check.</p>
-    <p>When a tool maker changes a price, we record it on the <a href="/price-changes">AI price changes log</a> with the old price, the new price, the date it took effect, and a link to the official source. Launch prices of new models, limited-time discounts, and corrections of our own notes are not counted as changes.</p>
+    <p>When a tool maker changes a price, we record it on the <a href="/price-changes">AI price changes log</a> with the old price, the new price, the date it took effect (or the date we first saw it, when the maker gives no date), and a link to the official source. Launch prices of new models, limited-time discounts, and corrections of our own notes are not counted as changes.</p>
 
     <h2>New releases</h2>
     <p>Tools added to BuildStack in the last ${NEW_DAYS} days carry a New tag and appear in the New section of the homepage, newest first. Each tool page shows the day it was added. The tag does not change rank. ${newCount} tools carry it right now.</p>
@@ -2825,7 +2841,7 @@ function priceEntryBody(x) {
       <div><dt>What changed</dt><dd>${esc(x.item)}</dd></div>
       <div><dt>Old price</dt><dd>${esc(x.oldPrice)}</dd></div>
       <div><dt>New price</dt><dd>${esc(x.newPrice)}</dd></div>
-      <div><dt>Took effect</dt><dd>${esc(fmtDate(x.date))}</dd></div>
+      <div><dt>${priceDateLabel(x)}</dt><dd>${esc(fmtDate(x.date))}</dd></div>
       <div><dt>Official source</dt><dd><a href="${esc(x.source)}" rel="nofollow noopener noreferrer" target="_blank">Official pricing page</a>${x.archived ? ` · <a href="${esc(x.archived)}" rel="nofollow noopener noreferrer" target="_blank">Archived old page</a>` : ''}</dd></div>
     </dl>
     ${x.note ? `<p>${esc(x.note)}</p>` : ''}
@@ -2836,7 +2852,7 @@ function priceFeed() {
   const updated = pageDate(`${PRICE_PATH}/rss.xml`)
   const items = list.map((x) => {
     const link = `${SITE}${priceChangePath(x)}`
-    const desc = `${x.tool}: ${x.item}. Old price: ${x.oldPrice}. New price: ${x.newPrice}. Took effect ${fmtDate(x.date)}. Official source: ${x.source}`
+    const desc = `${x.tool}: ${x.item}. Old price: ${x.oldPrice}. New price: ${x.newPrice}. ${priceDateLabel(x)} ${fmtDate(x.date)}. Official source: ${x.source}`
     return `    <item>
       <title>${xmlEsc(priceChangeTitle(x))}</title>
       <link>${xmlEsc(link)}</link>
@@ -2850,7 +2866,7 @@ function priceFeed() {
   <channel>
     <title>${xmlEsc(`${NAME}: weekly AI price changes`)}</title>
     <link>${SITE}${PRICE_PATH}</link>
-    <description>${xmlEsc(`Dated AI tool price changes on ${NAME}, from official pricing pages only. Old price, new price, the day it took effect, and the official source.`)}</description>
+    <description>${xmlEsc(`Dated AI tool price changes on ${NAME}, from official pricing pages only. Old price, new price, the day it took effect or was first seen, and the official source.`)}</description>
     <language>en-us</language>
     <lastBuildDate>${rfc822Date(updated)}</lastBuildDate>
     <ttl>180</ttl>
@@ -2872,7 +2888,7 @@ app.get(`${PRICE_PATH}/:id`, (c) => {
     const label = monthLabel(id)
     const title = `AI price changes in ${label} | ${NAME}`
     const description = `${list.length} ${list.length === 1 ? 'dated price change' : 'dated price changes'} for AI tools listed on ${NAME} in ${label}, each with the old price, the new price, and the official source.`
-    const items = list.map((x) => `<li><a href="${priceChangePath(x)}"><strong>${esc(priceChangeTitle(x))}</strong></a>. ${esc(x.oldPrice)} → ${esc(x.newPrice)}.</li>`).join('')
+    const items = list.map((x) => `<li><a href="${priceChangePath(x)}"><strong>${esc(priceChangeTitle(x))}</strong></a>. ${esc(x.oldPrice)} → ${esc(x.newPrice)}. <span class="muted">(${priceDateLabel(x)})</span></li>`).join('')
     const body = `
   <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="${PRICE_PATH}">AI price changes</a> › <span aria-current="page">${esc(label)}</span></nav>
   <section class="hero">
@@ -2910,7 +2926,7 @@ app.get(`${PRICE_PATH}/:id`, (c) => {
   <section class="hero">
     <div class="meta"><span class="tag">Pricing</span>${x.t ? `<a class="tag" href="/tool/${esc(x.t.slug)}">${esc(x.tool)}</a>` : ''}</div>
     <h1>${esc(priceChangeTitle(x))}</h1>
-    <p class="muted">Took effect ${esc(fmtDate(x.date))} · Edited by <a href="/about">Sampson Brueher</a></p>
+    <p class="muted">${priceDateLabel(x)} ${esc(fmtDate(x.date))} · Edited by <a href="/about">Sampson Brueher</a></p>
   </section>
   <section class="panel prose">
     ${priceEntryBody(x)}
@@ -2965,13 +2981,13 @@ app.get(PRICE_PATH, (c) => {
   const toolCell = (x) => x.t ? `<a href="/tool/${esc(x.t.slug)}">${esc(x.tool)}</a>` : esc(x.tool)
   const months = priceMonths()
   const monthNav = months.length ? `<p class="muted">By month: ${months.map((m) => `<a href="${PRICE_PATH}/${m}">${esc(monthLabel(m))}</a>`).join(' · ')} · <a href="${PRICE_PATH}/rss.xml">RSS feed</a></p>` : `<p class="muted"><a href="${PRICE_PATH}/rss.xml">RSS feed</a></p>`
-  const rows = list.map((x) => `<tr id="${esc(x.id)}"><td><a href="${priceChangePath(x)}">${esc(x.date)}</a></td><td>${toolCell(x)}</td><td><a href="${priceChangePath(x)}">${esc(x.item)}</a>. ${esc(x.note)}</td><td>${esc(x.oldPrice)}</td><td>${esc(x.newPrice)}</td><td><a href="${esc(x.source)}" rel="nofollow">Official pricing page</a>${x.archived ? ` · <a href="${esc(x.archived)}" rel="nofollow">Archived old page</a>` : ''}</td></tr>`).join('\n        ')
+  const rows = list.map((x) => `<tr id="${esc(x.id)}"><td><a href="${priceChangePath(x)}">${esc(x.date)}</a><br><span class="muted">${priceDateLabel(x)}</span></td><td>${toolCell(x)}</td><td><a href="${priceChangePath(x)}">${esc(x.item)}</a>. ${esc(x.note)}</td><td>${esc(x.oldPrice)}</td><td>${esc(x.newPrice)}</td><td><a href="${esc(x.source)}" rel="nofollow">Official pricing page</a>${x.archived ? ` · <a href="${esc(x.archived)}" rel="nofollow">Archived old page</a>` : ''}</td></tr>`).join('\n        ')
   const body = `
   <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> › <span aria-current="page">AI price changes</span></nav>
   <section class="hero">
     <div class="meta"><span class="tag">Pricing</span></div>
     <h1>AI Price Changes Log</h1>
-    <p>A dated record of price changes for the AI tools listed on ${NAME}. Each entry shows the old price, the new price, the day the change took effect, and a link to the tool maker's own pricing page. We only log a change when the official source shows it.</p>
+    <p>A dated record of price changes for the AI tools listed on ${NAME}. Each entry shows the old price, the new price, the day the change took effect (or the day we first saw it, when the maker gives no date), and a link to the tool maker's own pricing page. We only log a change when the official source shows it.</p>
     <p class="muted">Last updated: ${fmtDate(PD)} · ${list.length} ${list.length === 1 ? 'change' : 'changes'} logged · Latest price check: ${fmtDate(PRICE_RECHECK.date)} · Edited by <a href="/about">Sampson Brueher</a></p>
     ${monthNav}
     <p class="muted">Price lists: ${PRICE_LISTS.filter((l) => !l.category).map((l) => `<a href="${priceListPath(l)}">${esc(l.name)}</a>`).join(' · ')} · <a href="${PRICE_LIST_PATH}#by-category">Free plans by category</a></p>
@@ -2993,7 +3009,7 @@ app.get(PRICE_PATH, (c) => {
       <h2 style="margin-top:0">How we keep this log</h2>
       <ul class="clean">
         <li><strong>Official sources only.</strong> A change counts when the tool maker's own pricing page or announcement shows it. When we have it, we also link an archived copy of the page before the change.</li>
-        <li><strong>Dated when it took effect.</strong> The date is the day the new price started, not the day we noticed it.</li>
+        <li><strong>Took effect or First seen.</strong> When the maker states the day a new price started, the entry says Took effect and uses that day. When the maker gives no date, the entry says First seen and uses the day we first confirmed the new price on the official page.</li>
         <li><strong>Not counted:</strong> launch prices of brand new models, limited-time discounts, regional prices, and corrections of our own pricing notes.</li>
         <li><strong>Re-checked.</strong> We re-check official pricing pages in daily batches. The latest batch, on ${fmtDate(PRICE_RECHECK.date)}, matched the prices in our notes with ${PRICE_RECHECK.pages} official pricing pages, and ${PRICE_RECHECK.checked} of ${PRICE_RECHECK.total} listings now have a checked price. Any real change we find is logged here.</li>
       </ul>
@@ -3426,6 +3442,8 @@ app.get('/alternatives', (c) => {
 })
 
 app.get('/alternatives/:slug', (c) => {
+  const gone = RETIRED_TOOLS[c.req.param('slug')]
+  if (gone) return c.redirect(gone, 301)
   const p = altPageFor(c.req.param('slug'))
   if (!p) return c.notFound()
   const { t, alts, total, path } = p
@@ -4488,7 +4506,7 @@ app.get(CODING_PATH, (c) => {
 // preview released 2026-11-10) added to the personal-agent section, tasks, and FAQ.
 const AGENT_PATH = '/best/ai-agent-builder'
 const AGENT_H1 = 'Best AI Agent Builders and Automation Tools in 2026'
-const AGENT_PRICE_CHECKED = ['lindy', 'manus', 'n8n', 'nod', 'firecrawl', 'local-code', 'copilot-studio', 'relevance-ai']
+const AGENT_PRICE_CHECKED = ['lindy', 'manus', 'n8n', 'nod', 'firecrawl', 'local-code', 'copilot-studio']
 const AGENT_TYPES = {
   'replit-agent': 'App-building agent (no code)',
   'claude-duet': 'Proactive personal agent (no code)',
@@ -4504,7 +4522,6 @@ const AGENT_TYPES = {
   make: 'Visual automation (no code)',
   'copilot-studio': 'No-code agent builder (Microsoft)',
   gumloop: 'No-code agent builder',
-  'relevance-ai': 'Agent workforce platform (low code)',
   agentspot: 'Team agent builder (no code)',
   velozity: 'Team workspace for agents (no code)',
   'mercury-3': 'Fast model for agents (technical, API)',
@@ -4530,8 +4547,7 @@ const AGENT_SECTIONS = [
     { slug: 'claude-duet', text: 'Claude Duet is Anthropic\'s proactive agent. It briefs you across email and calendar, works on tasks in the background, and asks before it takes an action.' },
     { slug: 'nod', text: 'Nod, released by n8n Labs on November 10, 2026, is a free, open-source personal agent you can download today for Mac or Windows. It works inside its own sandboxed computer and browser, so it can handle errands on websites with no integration, like cancelling a subscription or downloading invoices from a supplier portal, and you can message it on Telegram or WhatsApp. It is a separate app from n8n and does not need an n8n account.' },
   ], watch: 'Claude Duet left research preview on December 10, 2026 and is included in Claude Pro, Max, Ultra, and Team plans in more than 150 countries, but not yet in the EEA, the UK, or Switzerland. Nod is a research preview and needs your own AI provider through an API key or a ChatGPT plan, so you pay that provider for every task; set a monthly spending limit, and note that it stops when your laptop sleeps.' },
-  { id: 'teams', heading: 'Best for teams running many agents: Relevance AI, Copilot Studio, AgentSpot, and Velozity', items: [
-    { slug: 'relevance-ai', text: 'Relevance AI builds multi-agent workforces for sales, support, and ops. Its Invent 2.0 agent interviews you about a process, builds the agents, and sets tests before anything goes live.' },
+  { id: 'teams', heading: 'Best for teams running many agents: Copilot Studio, AgentSpot, and Velozity', items: [
     { slug: 'copilot-studio', text: 'Copilot Studio is the natural pick for companies on Microsoft 365. Agents publish to Teams, SharePoint, and Microsoft 365 Copilot, under the security and audit controls IT already uses.' },
     { slug: 'agentspot', text: 'AgentSpot lets a team build, share, and schedule agents on company data, with audit trails, and its free plan has no time limit.' },
     { slug: 'velozity', text: 'Velozity is a multiplayer AI office where people and agents work together in shared workspaces.' },
@@ -4551,7 +4567,7 @@ const AGENT_SECTIONS = [
 const AGENT_TASKS = [
   { task: 'Email triage and replies', first: 'lindy', also: ['gumloop', 'claude-duet'] },
   { task: 'Calendar and meeting prep', first: 'lindy', also: ['gumloop', 'claude-duet'] },
-  { task: 'CRM updates and sales follow-up', first: 'relevance-ai', also: ['zapier', 'make'] },
+  { task: 'CRM updates and sales follow-up', first: 'zapier', also: ['make', 'gumloop'] },
   { task: 'Research reports', first: 'manus', also: ['kimi-k3-1-pro'] },
   { task: 'Web data and scraping', first: 'firecrawl', also: ['n8n'] },
   { task: 'Connecting SaaS apps', first: 'zapier', also: ['make', 'n8n'] },
@@ -4580,7 +4596,7 @@ function agentFaq(d) {
     { q: 'Zapier or n8n: which should I use?',
       a: `${r('zapier')} is hosted and no-code, with a free plan of 100 tasks a month and Professional from $19.99 a month billed annually. ${r('n8n')} is more technical: you can self-host the free Community Edition or use n8n Cloud from 20 euros a month billed annually, and cloud plans charge per workflow execution. Pick Zapier for speed and simplicity, and n8n for control, custom code, and keeping data on your own servers.` },
     { q: 'Can I build an AI agent without coding?',
-      a: `Yes. ${r('lindy')}, ${r('gumloop')}, ${r('make')}, ${r('copilot-studio')}, and ${r('agentspot')} all let you build agents without writing code. ${r('relevance-ai')} goes a step further: its Invent agent builds agents for you after asking about your process. Nothing on that list needs a developer to get started.` },
+      a: `Yes. ${r('lindy')}, ${r('gumloop')}, ${r('make')}, ${r('copilot-studio')}, and ${r('agentspot')} all let you build agents without writing code. Nothing on that list needs a developer to get started.` },
     { q: 'Is n8n free?',
       a: `The self-hosted Community Edition of ${r('n8n')} is free to use; you pay only for your own server. n8n Cloud is paid, starting at 20 euros a month billed annually, with a free trial that needs no card. The Community Edition uses a fair-code license, so read the terms if you plan to build a commercial service on top of it.` },
     ...(find('nod') ? [{ q: 'Is there a free, open-source personal AI agent?',
@@ -4645,7 +4661,7 @@ app.get(AGENT_PATH, (c) => {
     <div class="panel prose">
       <h2 style="margin-top:0">Agent builder, automation tool, or autonomous agent?</h2>
       <p>An <strong>automation tool</strong> runs fixed steps you define: when something happens in one app, do these things in others. ${rl('zapier')}, ${rl('make')}, and ${rl('n8n')} started here, and all now add AI steps or agents inside workflows.</p>
-      <p>An <strong>agent builder</strong> lets you set up an AI agent with instructions, tools, and limits, then let it decide the steps for each case. ${rl('lindy')}, ${rl('gumloop')}, ${rl('relevance-ai')}, and ${rl('copilot-studio')} work this way, with no code or low code.</p>
+      <p>An <strong>agent builder</strong> lets you set up an AI agent with instructions, tools, and limits, then let it decide the steps for each case. ${rl('lindy')}, ${rl('gumloop')}, and ${rl('copilot-studio')} work this way, with no code or low code.</p>
       <p>An <strong>autonomous agent</strong> is ready to use: you give it a goal and it plans and does the work. ${rl('manus')} and ${rl('claude-duet')} are examples, and ${rl('local-code')} does the same on your own Mac. ${rl('nod')} is an open-source personal agent that runs in its own sandbox on your Mac or Windows PC with the AI provider you choose.</p>
       <p>Want an agent that builds a whole app? ${rl('replit-agent')} builds and deploys apps in Replit, and the <a href="/best/ai-coding-agent-for-beginners">best AI coding agents for beginners</a> compares it with other app builders.</p>
       <h2 id="how-we-rank">How we rank</h2>
