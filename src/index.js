@@ -127,6 +127,12 @@ const CAT_WHY = {
   'perplexity-comet': 'A free AI browser that needs no Perplexity account; its assistant summarizes tabs and acts on sites, so check what it can reach in Settings before you hand it a task.',
   tidio: 'Pairs live chat and a shared inbox with an AI agent that answers from your site or catalog; the free plan has 50 conversations a month, and Starter with Lyro AI is $33 a month billed yearly.',
   'zendesk-ai': 'Adds AI support to a full helpdesk from $19 per agent a month billed yearly, with 5 automated resolutions per agent a month on Team plans and $1.50 to $2.00 for each one after that.',
+  // Dec 14
+  'inkling-2-small': 'Built for long agentic coding and knowledge work, with image input and fine-tuning on Tinker; inference is $0.30 per 1M input tokens in beta, the weights are still closed, and it is less tuned for chat.',
+  openbot: 'Lets a team build shared Bots on the models and agents it already uses, with allow, ask, or deny rules for each action; the desktop app is free for personal use, and Business is up to $29 per active user a month.',
+  'lumo-desktop': 'Turns Proton\'s private Lumo assistant into a desktop agent with connectors, schedules, and skills; there is a free plan and Lumo Plus is $12.99 a month, but connector actions auto-approve by default.',
+  'copilot-studio': 'The natural fit for teams already on Microsoft 365, with more than 1,500 connectors and publishing to Teams and SharePoint; pay as you go is $0.01 per Copilot Credit and needs an Azure subscription.',
+  'constant-contact-catalyst': 'Plans, creates, and publishes weekly marketing across email, SMS, social, and ads for small businesses, and nothing goes live until you approve the plan; it is still early access with a waitlist and no published pricing.',
 }
 
 // One-line rank reason for tool pages (SEO item 3, part 2). Built only from tools.json: the tool's
@@ -332,8 +338,8 @@ const SECTION_DATES = {
   '/best/free-ai-tools': '2026-11-25',
   '/best/ai-voice-generator': '2026-12-01',
   '/best/ai-coding-assistant': '2026-11-21',
-  '/best/ai-agent-builder': '2026-11-21',
-  '/best/ai-tools-for-small-business': '2026-11-27',
+  '/best/ai-agent-builder': '2026-12-14',
+  '/best/ai-tools-for-small-business': '2026-12-14',
   '/best/ai-transcription-tool': '2026-11-21',
   '/best/ai-writing-tool': '2026-11-21',
   '/best/ai-image-generator': '2026-11-21',
@@ -408,6 +414,13 @@ const PRICE_CHANGES = [
     newPrice: 'Creator $13 and Pro $23 per user a month billed yearly (Pro with 30,000 credits a year)',
     note: 'We matched the old yearly prices on the official pricing page on December 5, 2026. On December 11 the page showed Creator at $13 and Pro at $23 per user a month billed yearly, and Pro with 30,000 credits a year (it was 18,000). Monthly billing did not change: Creator is $25 with 500 credits a month and Pro is $45 with 1,500 credits a month. Creator still includes 6,000 credits a year. VEED has not published an effective date.',
     source: 'https://www.veed.io/pricing' },
+  { date: '2026-12-07', slug: 'coderabbit', tool: 'CodeRabbit',
+    item: 'Code reviews moved from per-seat plans to per-review pricing',
+    oldPrice: 'Essentials $24 and Team $48 per user a month billed yearly ($30 and $60 billed monthly)',
+    newPrice: '$1 per review on Essentials and $3 per review on Advanced (1 Carrot is $1 at list price); Team merged into Essentials',
+    note: 'We matched the per-seat prices on the official pricing page on December 6, 2026, and the Wayback Machine capture from that evening shows the same plans. CodeRabbit announced usage-based pricing on its blog on December 7, 2026. A review on Essentials counts up to 25 files as one review and Advanced up to 50, so larger pull requests use more Carrots. Existing seat-based subscriptions keep their prices (Essentials $30 or $24, Team $60 or $48, Advanced $90 or $72 per developer a month), and pay as you go, monthly, and yearly commitments are available. We checked the new pricing on December 14, 2026.',
+    source: 'https://www.coderabbit.ai/pricing',
+    archived: 'https://web.archive.org/web/20261206225838/https://www.coderabbit.ai/pricing' },
 ]
 const PRICE_RECHECK = {
   get date() { return maxDate(tools().filter((t) => t.pricingUrl).map((t) => t.priceChecked)) || UPDATED },
@@ -4516,7 +4529,7 @@ const AGENT_SECTIONS = [
   { id: 'personal-agent', heading: 'Best personal agents: Claude Duet and Nod', items: [
     { slug: 'claude-duet', text: 'Claude Duet is Anthropic\'s proactive agent. It briefs you across email and calendar, works on tasks in the background, and asks before it takes an action.' },
     { slug: 'nod', text: 'Nod, released by n8n Labs on November 10, 2026, is a free, open-source personal agent you can download today for Mac or Windows. It works inside its own sandboxed computer and browser, so it can handle errands on websites with no integration, like cancelling a subscription or downloading invoices from a supplier portal, and you can message it on Telegram or WhatsApp. It is a separate app from n8n and does not need an n8n account.' },
-  ], watch: 'Both are research previews. Claude Duet has a waitlist for US Pro and Max subscribers, so most people cannot use it yet. Nod needs your own AI provider through an API key or a ChatGPT plan, so you pay that provider for every task; set a monthly spending limit, and note that it stops when your laptop sleeps.' },
+  ], watch: 'Claude Duet left research preview on December 10, 2026 and is included in Claude Pro, Max, Ultra, and Team plans in more than 150 countries, but not yet in the EEA, the UK, or Switzerland. Nod is a research preview and needs your own AI provider through an API key or a ChatGPT plan, so you pay that provider for every task; set a monthly spending limit, and note that it stops when your laptop sleeps.' },
   { id: 'teams', heading: 'Best for teams running many agents: Relevance AI, Copilot Studio, AgentSpot, and Velozity', items: [
     { slug: 'relevance-ai', text: 'Relevance AI builds multi-agent workforces for sales, support, and ops. Its Invent 2.0 agent interviews you about a process, builds the agents, and sets tests before anything goes live.' },
     { slug: 'copilot-studio', text: 'Copilot Studio is the natural pick for companies on Microsoft 365. Agents publish to Teams, SharePoint, and Microsoft 365 Copilot, under the security and audit controls IT already uses.' },
@@ -4707,7 +4720,7 @@ const SMB_SECTIONS = [
     { slug: 'zapier', text: 'Zapier connects the apps you already pay for. When a form is filled in, a payment comes through, or an email arrives, it can add a row, create a task, or send a message, with AI steps for sorting and drafting along the way.' },
     { slug: 'lindy', text: 'Lindy builds AI agents for admin that needs judgment, such as sorting the inbox, drafting replies, and handling scheduling, without code.' },
     { slug: 'claude-duet', text: 'Claude Duet is Anthropic\'s proactive agent. It sends a short brief from your connected apps, works on tasks in the background, and asks before it sends, pays, or deletes anything.' },
-  ], watch: 'Start with one small, low-risk workflow and check its results for a while before you let it contact customers on its own. Claude Duet is a research preview with a waitlist, so most people cannot use it yet.' },
+  ], watch: 'Start with one small, low-risk workflow and check its results for a while before you let it contact customers on its own. Claude Duet needs a paid Claude plan (Pro, Max, Ultra, or Team) and is not yet available in the EEA, the UK, or Switzerland.' },
   { id: 'social-and-graphics', heading: 'Social video and graphics: Canva, CapCut, Ideogram, and Adobe Firefly', items: [
     { slug: 'canva', text: 'Canva is the easiest starting point for small business graphics: social posts, flyers, presentations, and brand kits from templates, with Canva AI for edits. Canva Brush, announced October 29, 2026 for Canva Pro subscribers, can restyle an image or turn a slide into an Instagram graphic, and the result stays editable.' },
     { slug: 'capcut', text: 'CapCut is a popular editor for short-form social video, with AI captions and effects for quick edits.' },

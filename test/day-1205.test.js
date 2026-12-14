@@ -20,7 +20,8 @@ test('homepage shows the three latest logged price changes, each linked to its p
   const links = [...sec.matchAll(/<li><a href="(\/price-changes\/[a-z0-9-]+)">/g)].map((m) => m[1])
   assert.equal(links.length, 3)
   // 2026-12-11: VEED's Dec 11 change is now newest, so the Dec 5 VEED entry dropped off the home list.
-  assert.ok(links.includes('/price-changes/veed-2026-12-11') && links.includes('/price-changes/rytr-2026-12-05'))
+  // 2026-12-14: CodeRabbit (Dec 7) is now second newest, so Rytr (Dec 5) dropped off the home list.
+  assert.ok(links.includes('/price-changes/veed-2026-12-11') && links.includes('/price-changes/coderabbit-2026-12-07'))
   // 2026-12-08: Ideogram is now the newest logged change, so Captions (Nov 30) dropped off the home list.
   assert.ok(links.includes('/price-changes/ideogram-2026-12-08'))
   assert.ok(sec.includes('href="/price-changes/rss.xml"'))

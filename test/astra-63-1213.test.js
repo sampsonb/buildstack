@@ -45,7 +45,7 @@ test('listing stays noindex and out of the sitemap; no price-change page', async
   assert.equal(html.includes('\u2014'), false)
   const sm = (await get('/sitemap.xml')).html
   assert.equal(sm.includes('gpt-6-2-astra-sol'), false)
-  assert.equal((sm.match(/<loc>/g) || []).length, 113)
+  assert.equal((sm.match(/<loc>/g) || []).length, 114) // 2026-12-14: plus /price-changes/coderabbit-2026-12-07
 })
 
 test('indexable pages keep titles and have no em dash', async () => {

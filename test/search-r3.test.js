@@ -76,7 +76,7 @@ test('real catalog: release 3 data fields', () => {
   const t = (s) => tools.find((x) => x.slug === s)
   assert.equal(t('sora').status, 'discontinued')
   assert.equal(t('seedream-5-5').status, 'api-not-live')
-  assert.equal(t('claude-duet').status, 'waitlist')
+  assert.equal(t('claude-duet').status, 'live') // out of research preview Dec 10, 2026 (no waitlist)
   assert.equal(t('perplexity-comet').type, 'browser')
   assert.equal(t('opencode-browse').type, 'extension')
   assert.ok(t('gamma').keywords.includes('pitch deck'))

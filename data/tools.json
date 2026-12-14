@@ -220,10 +220,10 @@
     "rankReason": "Our pick for stylized concept art and visual exploration. Paid plans only, from $10 a month.",
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-04",
+    "updated": "2026-12-14",
     "added": "2026-10-15",
     "tagline": "Artistic AI image generation",
-    "description": "Midjourney generates high-quality artistic images from text prompts, widely used for concept art, marketing visuals, and exploration.",
+    "description": "Midjourney generates high-quality artistic images from text prompts, widely used for concept art, marketing visuals, and exploration. V9 has been the default version since December 9, 2026: Midjourney says it follows prompts more closely, takes prompts up to four times longer than V8.2, and renders text more reliably. It adds a Thinking mode (--thinking) for complex prompts and a 4K upscaler that brings images to 4096px, replacing the Subtle and Creative upscalers.",
     "bestFor": [
       "concept art",
       "stylized marketing visuals",
@@ -1608,21 +1608,21 @@
     "rank": 61,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-21",
+    "updated": "2026-12-14",
     "added": "2026-10-22",
     "tagline": "Anthropic's proactive agent that briefs you, works on its own while you're away, and asks before acting",
-    "description": "Claude Duet is a new app from Anthropic where Claude works as a proactive agent, opened as a research preview on October 21, 2026. Built around Claude Opus 5.5, it sends a short morning brief from your connected apps, checks them every few hours, and messages you only when something needs attention. It runs on its own cloud computer with a browser, so tasks keep going when your devices are off, and it can use the 6,000 plus connectors in the Claude Marketplace. It shows you exactly what it will do and waits for approval before it sends a message, makes a payment, signs a document, or deletes anything. Available on iOS, Android, and claude.ai by waitlist.",
+    "description": "Claude Duet is a new app from Anthropic where Claude works as a proactive agent, opened as a research preview on October 21, 2026 and out of research preview since December 10, 2026. Built around Claude Opus 5.5, it sends a short morning brief from your connected apps, checks them every few hours, and messages you only when something needs attention. It runs on its own cloud computer with a browser, so tasks keep going when your devices are off, and it can use the 6,000 plus connectors in the Claude Marketplace. It shows you exactly what it will do and waits for approval before it sends a message, makes a payment, signs a document, or deletes anything. It is included in Claude Pro, Max, Ultra, and Team plans in more than 150 countries with no waitlist, on iOS, Android, and macOS; Anthropic says the EEA, the UK, and Switzerland come next, and Enterprise is in private beta.",
     "bestFor": [
       "daily briefs across email and calendar",
       "background admin and business tasks",
       "dashboards, forecasts, and prototypes"
     ],
-    "pricingNote": "Research preview by waitlist for US Pro and Max subscribers; included in the plan and uses its usage limits",
+    "pricingNote": "Included in Claude Pro, Max, Ultra, and Team plans in more than 150 countries, with no waitlist, and uses the plan's usage limits; not yet in the EEA, the UK, or Switzerland; Enterprise by private beta through sales",
     "strength": "A proactive Anthropic agent that briefs you, works on its own while you're away, and asks before acting.",
-    "watchOut": "Research preview by waitlist for US Pro and Max subscribers only; it uses that plan's usage limits.",
+    "watchOut": "It needs a paid Claude plan (Pro, Max, Ultra, or Team) and uses that plan's usage limits; it is not yet available in the EEA, the UK, or Switzerland.",
     "freeTier": false,
     "priceFrom": "See pricing",
-    "status": "waitlist"
+    "status": "live"
   },
   {
     "slug": "ideogram",
@@ -2597,7 +2597,7 @@
     "rank": 100,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-05",
+    "updated": "2026-12-14",
     "added": "2026-10-30",
     "tagline": "Fast open-weight video model with synced audio and up to 12 references",
     "description": "Pika H3 Flex is Pika's post-trained version of the MiniMax H3 video model, released October 29, 2026. It generates video with synchronized stereo audio at 480p or 768p in six steps instead of 50, and Pika says a 15-second 768p clip can take as little as seven seconds of model compute. You can combine up to 12 reference images, videos, and audio files in one generation, edit parts of a shot while keeping the performance, and upscale a chosen clip to 1080p, 2K, or 4K. Through the Pika API you can also get separate dialogue, music, and effect audio stems as WAV files. The generator weights and inference code are released for you to run on your own hardware.",
@@ -2606,7 +2606,7 @@
       "reference-guided shots from images, video, and audio",
       "self-hosted open-weight video generation"
     ],
-    "pricingNote": "Pika API from $0.02 per output second at 480p ($0.04 at 768p, $0.07 at 1080p, $0.16 at 4K), and from $0.06 per second for reference to video; the 50% API Club launch discount and 15 free API Club generations a day ended November 5, 2026; audio stems $0.001 per second; open weights on Hugging Face and GitHub; on pika.art, Free plus Starter $10 a month ($8 yearly), Creator $35 ($28 yearly), Fancy from $95 ($76 yearly), with limited-time free daily H3 Flex generations on Creator and Fancy",
+    "pricingNote": "Pika API from $0.02 per output second at 480p ($0.04 at 768p, $0.07 at 1080p, $0.16 at 4K), and from $0.06 per second for reference to video; the 50% API Club launch discount and 15 free API Club generations a day ended November 5, 2026; audio stems $0.001 per second; open weights on Hugging Face and GitHub; on pika.art, Free plus Starter $10 a month ($8 yearly), Creator $35 ($28 yearly), Fancy from $95 ($76 yearly)",
     "strength": "Fast open-weight video model with synced audio and up to 12 references, including self-hosted weights.",
     "watchOut": "The 50% API Club launch discount and 15 free API Club generations a day ended November 5, 2026.",
     "freeTier": true,
@@ -3330,7 +3330,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-22",
+    "updated": "2026-12-14",
     "added": "2026-11-22",
     "slug": "warp",
     "name": "Warp",
@@ -3339,7 +3339,7 @@
     "freeTier": true,
     "priceFrom": "from $18/mo",
     "pricingUrl": "https://www.warp.dev/pricing",
-    "priceChecked": "2026-12-06",
+    "priceChecked": "2026-12-14",
     "tagline": "AI-powered terminal with a free plan and a built-in coding agent",
     "description": "Warp is a terminal with a built-in AI agent. The Free plan is $0 a month, with a cap of 10 team members and no included agent usage. Build is the first paid plan and includes $20 of agent usage a month. Max and Business sit above it.",
     "bestFor": [
@@ -3347,7 +3347,7 @@
       "a free plan for everyday terminal work",
       "included agent usage on the Build plan"
     ],
-    "pricingNote": "Free is $0 a month. Build is $20 a month, or $18 a month billed yearly, and includes $20 of agent usage. Max is $200 a month, or $180 a month billed yearly. Business is $50 a user a month.",
+    "pricingNote": "Free is $0 a month. Build is $20 a month, or $18 a month billed yearly, and includes $20 of agent usage. Max is $200 a month, or $180 a month billed yearly. Business is $50 a user a month, or $45 a user a month billed yearly, for up to 25 seats.",
     "strength": "A real free terminal plan, with Build starting at $18 a month on yearly billing and including agent usage.",
     "watchOut": "Free includes no agent usage, and the listed Build price of $18 a month is for yearly billing.",
     "rank": 129
@@ -3389,7 +3389,7 @@
     "freePlan": true,
     "priceFrom": "from $20/mo",
     "pricingUrl": "https://ampcode.com/pricing",
-    "priceChecked": "2026-12-06",
+    "priceChecked": "2026-12-14",
     "tagline": "Frontier coding agent that runs each task in its own cloud machine and keeps working after you close your laptop",
     "description": "Amp is a coding agent and development environment. Each agent can get its own orb, a cloud computer where it works remotely, so agents keep running after you close your laptop and you can check in from your phone. Teams share threads, portals, plugins, and skills, with pooled credits and SSO. You can use your own ChatGPT or Claude subscription or your own API keys with no Amp token fees, or buy Amp credits for any model. Self-hosted orbs and runners on your own infrastructure are free.",
     "bestFor": [
@@ -3416,7 +3416,7 @@
     "freePlan": true,
     "priceFrom": "from $20/mo",
     "pricingUrl": "https://factory.ai/pricing",
-    "priceChecked": "2026-12-06",
+    "priceChecked": "2026-12-14",
     "tagline": "Droid coding agents for planning, building, and reviewing software across desktop, terminal, web, and CLI",
     "description": "Factory makes Droid, a model-agnostic coding agent that plans, builds, reviews, and validates code changes from a desktop app, the terminal, the web, a CLI, or an SDK. It is aimed at engineering teams and enterprises, with admin controls, SSO, audit logs, zero data retention, on-premise options, and data residency on higher plans. The free plan works with your own inference: sign in with ChatGPT, GitHub Copilot, OpenRouter, or Vercel AI Gateway, or connect your own API keys.",
     "bestFor": [
@@ -3725,26 +3725,26 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-22",
+    "updated": "2026-12-14",
     "added": "2026-11-22",
     "slug": "coderabbit",
     "name": "CodeRabbit",
     "url": "https://www.coderabbit.ai",
     "category": "coding",
     "freeTier": false,
-    "priceFrom": "from $24/mo",
+    "priceFrom": "from $1/review",
     "pricingUrl": "https://www.coderabbit.ai/pricing",
-    "priceChecked": "2026-12-06",
+    "priceChecked": "2026-12-14",
     "tagline": "AI code review in pull requests, the CLI, and the IDE",
-    "description": "CodeRabbit reviews pull requests with an agent that can also run in the CLI, the IDE, and agent loops. Essentials is the starting paid plan for developers. There is a 14-day trial, and the pricing page does not list a lasting free plan.",
+    "description": "CodeRabbit reviews pull requests with an agent that can also run in the CLI, the IDE, and agent loops. Since December 7, 2026, new customers pay per review in CodeRabbit credits called Carrots ($1 each at list price) instead of per seat, and the same balance pays for security scans, app testing, and CodeRabbit Agent tasks. There is a 14-day trial of Advanced.",
     "bestFor": [
       "AI reviews on every pull request",
       "code review from the CLI or IDE",
       "agentic review in a development loop"
     ],
-    "pricingNote": "14-day trial. Essentials is $30 per user a month, or $24 per user a month billed annually. Team is $60 per user a month, or $48 per user a month billed annually. A lasting free plan is not listed.",
-    "strength": "Agentic code reviews that run in pull requests, the CLI, and the IDE, with a published starting price of $24 a user a month on yearly billing.",
-    "watchOut": "There is no lasting free plan, and the $24 starting price is for yearly billing.",
+    "pricingNote": "Usage-based since December 7, 2026: 1 Carrot is $1 at list price. Essentials is 1 Carrot per review (up to 25 files) and Advanced, which adds security review on every PR, is 3 Carrots per review (up to 50 files); bigger reviews use more. Pay as you go, or prepay monthly or yearly for a volume discount. Enterprise is custom. Team was merged into Essentials. Existing seat-based subscriptions keep their prices (Essentials $30 or $24 a user a month billed annually, Team $60 or $48, Advanced $90 or $72). 14-day Advanced trial with no card; a free plan covers limited CLI reviews of local changes, and public repositories get free PR reviews.",
+    "strength": "Agentic code reviews that run in pull requests, the CLI, and the IDE, priced per review from $1 with no per-seat fee.",
+    "watchOut": "Each review is billed (from $1 on Essentials and $3 on Advanced), large PRs count as more than one review, and the free plan only covers limited CLI reviews plus public repositories.",
     "rank": 145
   },
   {
@@ -4299,7 +4299,7 @@
     "rank": 167,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-09",
+    "updated": "2026-12-14",
     "added": "2026-11-07",
     "tagline": "Thinking Machines model for agentic coding, vision, and fine-tuning on Tinker",
     "description": "Inkling 2 Small is the second-generation model from Thinking Machines Lab, introduced November 5, 2026. It is a mixture-of-experts model with 594B total parameters and 17B active, with image input and variable effort settings, trained for long-horizon agentic coding, visual web and game building, and knowledge work such as finance and legal tasks. At launch it runs on Tinker for inference and fine-tuning with closed weights; Thinking Machines says it intends to release the full weights under Apache 2.0 after external safety testing. It does not support audio, and the company notes it is less optimized for chat.",
@@ -4606,7 +4606,7 @@
     "rank": 179,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-14",
     "added": "2026-11-12",
     "tagline": "Open-source, self-hostable workspace for AI coworkers that uses the models and agents you choose",
     "description": "OpenBot is an agent workspace from CopilotKit; version 1.0 launched on November 10, 2026. You create Bots for specific jobs, each with its own instructions, tools, and a conversation you can come back to, and keep them personal or share them with a team. Bots can use models from OpenAI, Anthropic, Google, or xAI, any OpenAI-compatible endpoint, or a local model in Ollama or vLLM, and you can connect agents your engineers already built with LangGraph, Google ADK, or the Claude Agent SDK through the AG-UI protocol. Tools connect through MCP, with Notion, Google Drive, and web search plugins plus hundreds of apps through Composio and Arcade, and Bots also get a browser, files, and a shell; you can watch the browser and take over to sign in yourself. You can allow, require approval for, or deny each action, and activity is kept in an audit trail. The desktop app runs on Mac and Windows, and OpenBot for Business deploys on infrastructure your organization runs.",
@@ -4631,7 +4631,7 @@
     "rank": 180,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-09",
+    "updated": "2026-12-14",
     "added": "2026-11-17",
     "tagline": "Proton's private AI assistant as a desktop agent with Connectors, Schedules, and Skills",
     "description": "Lumo Desktop is the Windows, macOS, and Linux app for Proton's privacy-focused Lumo assistant, released on November 17, 2026. It adds three features that turn Lumo into an agent. Connectors let it find information and take action in local tools (filesystem access, shell execution, and browser content fetching), Proton Mail through Proton Mail Bridge, services such as Google Drive, Dropbox, Slack, Jira, and Confluence, and your own local or remote MCP servers. For each connector you choose which actions run automatically, which ask first, and which are blocked. Schedules run a task once or on a recurring basis, such as a weekly inbox summary, and Skills save reusable instructions, templates, and reference files (Custom Lumos are migrated to Skills automatically). Proton says chats and connectors are covered by zero-access encryption and never used to train models, and it publishes the desktop source code.",
@@ -4812,7 +4812,7 @@
     "rank": 187,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-10-31",
+    "updated": "2026-12-14",
     "added": "2026-10-31",
     "tagline": "Microsoft's no-code builder for agents, workflows, and apps",
     "description": "Copilot Studio is Microsoft's platform for building custom agents, workflows, and apps with no code, using natural language or a visual designer. Agents can answer questions, take actions, or run business processes on their own, connect through more than 1,500 prebuilt connectors and MCP servers, and hand work to each other in multi-agent setups. You can publish them to Microsoft 365 Copilot, Teams, SharePoint, websites, and other channels, with Microsoft Entra ID security, Purview audit logs, and dev, test, and production release controls. It includes what was formerly Power Virtual Agents.",
@@ -5019,7 +5019,7 @@
     "rank": 194,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-13",
+    "updated": "2026-12-14",
     "added": "2026-11-13",
     "tagline": "AI marketing agent for small businesses that plans, creates, and runs campaigns you approve",
     "description": "Catalyst is an AI marketing agent from Constant Contact, announced on November 12, 2026, for small businesses, nonprofits, and franchises. It reviews your online presence to learn your products, brand, and tone of voice, then builds a weekly marketing plan you can review, edit, and brainstorm on in a chat interface. After you approve, it creates and publishes the work across email, SMS, Facebook and Instagram, ads, your Google Business Profile, and your website, and it connects to tools you already use, such as point-of-sale systems, so each week's results shape the next plan. You choose which channels it can use, can turn off access to any channel, and approve the plan before anything goes live.",
@@ -5880,7 +5880,7 @@
     "freeTier": true,
     "priceFrom": "from $19.99/mo",
     "pricingUrl": "https://zapier.com/pricing",
-    "priceChecked": "2026-12-04"
+    "priceChecked": "2026-12-14"
   },
   {
     "slug": "ibm-granite-speech-5",
@@ -6814,22 +6814,22 @@
     "rank": 265,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-20",
+    "updated": "2026-12-14",
     "added": "2026-10-15",
     "tagline": "High-value coding and reasoning models",
-    "description": "DeepSeek offers competitive chat and coding models with strong price-to-performance via web and API access.",
+    "description": "DeepSeek offers competitive chat and coding models with strong price-to-performance via web and API access. On December 14, 2026, DeepSeek updated V4.1 Flash to DeepSeek-V4.1-Flash-1214 across the web, app, and API, with stronger agent and computer-use abilities and parallel tool calls that cut waiting on long tasks; the API model name (deepseek-flash) and prices did not change. DeepSeek reports 61.1 on Terminal Bench 4.1 and 83.3 on OSWorld V2.1 for the new version; those are its own numbers. deepseek-flash has a 1M-token context window.",
     "bestFor": [
       "cost-efficient coding models",
       "reasoning tasks",
       "API experimentation"
     ],
-    "pricingNote": "Free web access; API deepseek-flash (DeepSeek-V4.1-Flash) $0.30 per 1M input tokens (cache miss) and $1.20 per 1M output tokens at peak, and deepseek-v4-pro $1.32 input and $3.96 output at peak; off-peak rates are half; peak hours are 01:00 to 04:00 and 06:00 to 10:00 UTC on weekdays; since November 18, 2026, web search and fetch calls the model makes are no longer billed per call (their results count as tokens), while the standalone Search and Fetch APIs cost $0.75 per 1,000 requests",
+    "pricingNote": "Free web access; API deepseek-flash (now DeepSeek-V4.1-Flash-1214) $0.30 per 1M input tokens (cache miss) and $1.20 per 1M output tokens at peak, and deepseek-v4-pro $1.32 input and $3.96 output at peak; off-peak rates are half; peak hours are 01:00 to 04:00 and 06:00 to 10:00 UTC on weekdays; since November 18, 2026, web search and fetch calls the model makes are no longer billed per call (their results count as tokens), while the standalone Search and Fetch APIs cost $0.75 per 1,000 requests",
     "strength": "High-value coding and reasoning models, with free web access and usage-based API pricing that drops by half off-peak.",
     "watchOut": "API prices listed are peak rates; peak hours are 01:00 to 04:00 and 06:00 to 10:00 UTC on weekdays.",
     "freeTier": true,
     "priceFrom": "API from $0.30/1M in",
     "pricingUrl": "https://api-docs.deepseek.com/quick_start/pricing/",
-    "priceChecked": "2026-12-12"
+    "priceChecked": "2026-12-14"
   },
   {
     "slug": "capcut",
@@ -6839,7 +6839,7 @@
     "rank": 266,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-10-15",
+    "updated": "2026-12-14",
     "added": "2026-10-15",
     "tagline": "Popular editor with AI video tools",
     "description": "CapCut is a widely used video editor with AI features for captions, effects, and short-form social content.",
@@ -6848,12 +6848,13 @@
       "auto captions",
       "quick edits"
     ],
-    "pricingNote": "Free with Pro upgrades on capcut.com",
+    "pricingNote": "Free plan; Pro $19.99 a month or $179.99 a year with 1,200 monthly AI credits; Ultra $79 a month or $900 a year with 8,645 monthly AI credits; Team $12.49 per seat a month or $107.50 per seat a year (2 seats to start); capcut.com says the prices shown are for reference and final prices appear after sign-in",
     "strength": "Popular editor with AI video tools, available free with Pro upgrades.",
-    "watchOut": "Pro upgrade prices are not listed here; check capcut.com.",
+    "watchOut": "AI video generation draws on monthly AI credits, and the prices on capcut.com are reference prices that can differ by account after sign-in.",
     "freeTier": true,
     "priceFrom": "Free",
-    "pricingUrl": "https://www.capcut.com/pricing"
+    "pricingUrl": "https://www.capcut.com/pricing",
+    "priceChecked": "2026-12-14"
   },
   {
     "slug": "hume",
