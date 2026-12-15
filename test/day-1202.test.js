@@ -59,8 +59,8 @@ test('offers with an end date come from tools.json, soonest first, and drop once
     assert.ok(r.t.pricingNote.includes(r.clause), r.t.slug)
     assert.equal(srcPromoDates(r.clause).some((p) => p.date === r.date), true, r.t.slug)
   }
-  const fish = rows.find((r) => r.t.slug === 'fish-audio-drama-3')
-  assert.equal(fish.date, '2026-12-14')
+  // Dec 15: the Fish Audio Drama 3 launch price ended, so its note no longer carries an offer clause.
+  assert.ok(!rows.some((r) => r.t.slug === 'fish-audio-drama-3'))
   assert.ok(!upcomingOffers(tools, '2026-12-15').some((r) => r.t.slug === 'fish-audio-drama-3'))
   assert.equal(promoDates, srcPromoDates)
   const page = await get('/price-changes')

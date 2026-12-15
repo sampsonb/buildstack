@@ -36,10 +36,10 @@
     "rankReason": "Our pick for long documents, careful writing, and coding help. Its top model leads Arena's index for agents on images and documents. Free plan to start.",
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-10",
+    "updated": "2026-12-15",
     "added": "2026-10-15",
     "tagline": "Anthropic assistant for reasoning, writing, and code",
-    "description": "Claude is Anthropic's AI assistant known for long-context analysis, careful writing, and strong coding help across chat and projects. On November 9, 2026, Anthropic released Claude Fable 5.2, its most capable model for demanding technical work in coding, finance, and the sciences. Fable 5.2 has a 1M-token context window, generates output up to 30% faster than Fable 5.1, and costs less on the API at $8 per million input tokens and $40 per million output tokens (down from $10 and $50). In the Claude apps it is available on the paid Pro, Max, Ultra, Team, and Enterprise plans from the model picker, and it is also in Claude Code and Cowork. On November 10, 2026, Anthropic added Claude Whiteboards (a shared board Claude turns into timelines and action items) and Claude Sheets (spreadsheets with tabs, formulas, and drop-downs that Claude builds and edits with you) in beta on all paid plans, made Claude Data generally available, and launched Claude Meetings in beta on Team and Enterprise plans, which adds Claude to Google Meet calls as a visible participant. On Arena's Multimodal Index, launched December 9, 2026 to rank AI agents on real tasks with image and document inputs, Claude Fable 5.2 (Max) is first with a score of 1,449, 71 points ahead of Claude Opus 5.5 (Max), though it is also the costliest model there at a median $18.97 per task.",
+    "description": "Claude is Anthropic's AI assistant known for long-context analysis, careful writing, and strong coding help across chat and projects. On November 9, 2026, Anthropic released Claude Fable 5.2, its most capable model for demanding technical work in coding, finance, and the sciences. Fable 5.2 has a 1M-token context window, generates output up to 30% faster than Fable 5.1, and costs less on the API at $8 per million input tokens and $40 per million output tokens (down from $10 and $50). In the Claude apps it is available on the paid Pro, Max, Ultra, Team, and Enterprise plans from the model picker, and it is also in Claude Code and Cowork. On November 10, 2026, Anthropic added Claude Whiteboards (a shared board Claude turns into timelines and action items) and Claude Sheets (spreadsheets with tabs, formulas, and drop-downs that Claude builds and edits with you) in beta on all paid plans, made Claude Data generally available, and launched Claude Meetings in beta on Team and Enterprise plans, which adds Claude to Google Meet calls as a visible participant. On Arena's Multimodal Index, launched December 9, 2026 to rank AI agents on real tasks with image and document inputs, Claude Fable 5.2 (Max) is first with a score of 1,449, 71 points ahead of Claude Opus 5.5 (Max), though it is also the costliest model there at a median $18.97 per task. On December 14, 2026, Anthropic added Home Screen widgets in beta to the Claude app on Pro, Max, and Ultra plans: you describe a widget in a chat and Claude builds it, and each widget can use one connected app or websites you approve. They need iOS or iPadOS 26.4 or later, or Android 12 or later, and making widgets and their requests to Claude count toward your usage limits.",
     "bestFor": [
       "long document and PDF analysis",
       "nuanced writing and emails",
@@ -87,10 +87,10 @@
     "rankReason": "OpenAI's general assistant for questions, writing, documents, images, and code, free to start.",
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-13",
+    "updated": "2026-12-15",
     "added": "2026-10-15",
     "tagline": "OpenAI's flagship conversational AI",
-    "description": "ChatGPT is OpenAI's general-purpose assistant for chat, writing, coding, image generation, and browsing. Broadest everyday AI starting point. As of November 4, 2026, Images 2.6 is available in ChatGPT, Codex, and the API, with GIF support and faster image edits. On November 13, 2026, OpenAI introduced ChatGPT Wallet, which lets agents pay on your behalf without getting your actual card details and asks for a security check, such as Face ID or a fingerprint, before every purchase. It begins rolling out in dots, so a dot can complete purchases for you, for ChatGPT Pro subscribers aged 18 and older in the US with eligible US-issued cards. On December 11, 2026, OpenAI released GPT-6.3 Astra, its flagship model, which is rolling out in stages to Plus, Pro, Business, Enterprise, and Edu accounts and adds audio and video understanding in ChatGPT Work and Codex. On Arena's Multimodal Index, launched December 9, 2026 to rank AI agents on real tasks with image and document inputs, OpenAI's highest entry is GPT-6 Astra (Max) in seventh place, and Arena names GPT-6.1 Terra (Max), in tenth, its daily driver for near-frontier results at about a tenth of the price.",
+    "description": "ChatGPT is OpenAI's general-purpose assistant for chat, writing, coding, image generation, and browsing. Broadest everyday AI starting point. As of November 4, 2026, Images 2.6 is available in ChatGPT, Codex, and the API, with GIF support and faster image edits. On November 13, 2026, OpenAI introduced ChatGPT Wallet, which lets agents pay on your behalf without getting your actual card details and asks for a security check, such as Face ID or a fingerprint, before every purchase. It begins rolling out in dots, so a dot can complete purchases for you, for ChatGPT Pro subscribers aged 18 and older in the US with eligible US-issued cards. On December 11, 2026, OpenAI released GPT-6.3 Astra, its flagship model, which is rolling out in stages to Plus, Pro, Business, Enterprise, and Edu accounts and adds audio and video understanding in ChatGPT Work and Codex. On Arena's Multimodal Index, launched December 9, 2026 to rank AI agents on real tasks with image and document inputs, OpenAI's highest entry is GPT-6 Astra (Max) in seventh place, and Arena names GPT-6.1 Terra (Max), in tenth, its daily driver for near-frontier results at about a tenth of the price. On December 14, 2026, OpenAI introduced Skydive in the ChatGPT desktop app for macOS: you speak or type a task, and it sees your screen and clicks, types, and moves through your apps in real time while you watch and redirect it. It is rolling out to Pro users outside the EEA, the UK, and Switzerland and to Business Premium seats everywhere, but not to Plus or Business Standard, and its use counts against your ChatGPT and Codex usage limits.",
     "bestFor": [
       "everyday Q&A",
       "drafting emails and other content",
@@ -113,10 +113,10 @@
     "rankReason": "Google's assistant for multimodal research, with Gmail help on Google AI Plus and Docs help on Google AI Pro. Free plan to start.",
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-10",
+    "updated": "2026-12-15",
     "added": "2026-10-15",
     "tagline": "Google's multimodal AI across web and Workspace",
-    "description": "Gemini is Google's AI assistant with deep Google ecosystem ties, multimodal understanding, and strong research workflows. On November 10, 2026, Google released Gemini 4 Carbon, its strongest model, built for long, multi-step work such as complex coding and debugging, dense document analysis, and scientific research; it uses more tokens than Gemini 4 Argon to reason and verify, while Argon remains Google's pick for most everyday work. Carbon is rolling out to Google AI Ultra subscribers in the Gemini app, AI Mode in Search, and Google Antigravity, and it is on the Gemini API paid tier at $4 per million input tokens and $20 per million output tokens since December 1, 2026, after an introductory $2 and $10 that ended November 30. On November 11, 2026, Google also introduced the Gemini Decisions API, powered by its new Gemini Decision 1 model, which answers up to 1,000 yes or no, multiple-choice, and rubric-scoring questions about one text, image, audio, video, or PDF input in a single pass, at $0.10 per million input tokens with no output tokens billed. On November 12, 2026, Google released Gemini 4 Hydrogen, a fast model for everyday coding and agent work and its upgrade from Gemini 3.8 Flash. It is rolling out to everyone in the Gemini app model menu and in Google Search, free Gemini app users get it through automatic model selection, and the Gemini API price is $1.50 per million input tokens and $7.50 per million output tokens, flat across its 1 million token context window. On Arena's Multimodal Index, launched December 9, 2026 to rank AI agents on real tasks with image and document inputs, Gemini 4 Carbon (High) is third with 1,323 at a median $3.67 per task, about a fifth of the first-place model's cost, and Gemini 4 Neon and Gemini 4 Hydrogen place fourth and ninth on preliminary scores.",
+    "description": "Gemini is Google's AI assistant with deep Google ecosystem ties, multimodal understanding, and strong research workflows. On November 10, 2026, Google released Gemini 4 Carbon, its strongest model, built for long, multi-step work such as complex coding and debugging, dense document analysis, and scientific research; it uses more tokens than Gemini 4 Argon to reason and verify, while Argon remains Google's pick for most everyday work. Carbon is rolling out to Google AI Ultra subscribers in the Gemini app, AI Mode in Search, and Google Antigravity, and it is on the Gemini API paid tier at $4 per million input tokens and $20 per million output tokens since December 1, 2026, after an introductory $2 and $10 that ended November 30. On November 11, 2026, Google also introduced the Gemini Decisions API, powered by its new Gemini Decision 1 model, which answers up to 1,000 yes or no, multiple-choice, and rubric-scoring questions about one text, image, audio, video, or PDF input in a single pass, at $0.10 per million input tokens with no output tokens billed. On November 12, 2026, Google released Gemini 4 Hydrogen, a fast model for everyday coding and agent work and its upgrade from Gemini 3.8 Flash. It is rolling out to everyone in the Gemini app model menu and in Google Search, free Gemini app users get it through automatic model selection, and the Gemini API price is $1.50 per million input tokens and $7.50 per million output tokens, flat across its 1 million token context window. On Arena's Multimodal Index, launched December 9, 2026 to rank AI agents on real tasks with image and document inputs, Gemini 4 Carbon (High) is third with 1,323 at a median $3.67 per task, about a fifth of the first-place model's cost, and Gemini 4 Neon and Gemini 4 Hydrogen place fourth and ninth on preliminary scores. On December 14, 2026, Google introduced the new Gemini agent, an Agent tab that keeps quick questions, ongoing plans, and background errands in one continuous conversation, with a morning brief and nudges from Gmail and Calendar once you connect them; it shows its progress and checks with you before it acts. It is free and rolling out to people 18 and older with personal Google accounts in the U.S., Canada, Australia, and South Korea on web, Android, iOS, and desktop.",
     "bestFor": [
       "Google Workspace workflows",
       "multimodal research",
@@ -813,7 +813,7 @@
     "rank": 30,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-13",
+    "updated": "2026-12-15",
     "added": "2026-11-13",
     "tagline": "Cloud iOS simulators and Android emulators that let AI coding agents build, run, and check mobile app fixes",
     "description": "Expo Simulators, launched by Expo on November 12, 2026, gives AI coding agents cloud iOS simulators and Android emulators, so an agent can reproduce a reported bug, write and test a fix, and check it on both platforms before a developer reviews it. Each session leaves a screen recording, screenshots, and logs on the pull request, and anyone on the team can open the running build from a link without a TestFlight build. It works with the agents teams already use, including Cursor, Claude Code, and Codex, and adds no AI model of its own. No Mac is needed, so the iOS simulator can run from Linux, from Windows through WSL, or in a cloud sandbox. It sits alongside Expo's builds, CI/CD, app store submission, over-the-air updates, and monitoring.",
@@ -822,13 +822,13 @@
       "iOS simulator testing without a Mac",
       "pull requests with recordings and logs as proof"
     ],
-    "pricingNote": "Available on Expo paid plans; usage-based at $0.10 per simulator minute for iOS and Android, with 60 minutes a month included on the Starter, Production, and Enterprise plans",
+    "pricingNote": "Available on Expo paid plans; usage-based at $0.10 per simulator minute for iOS and Android, with 60 minutes a month included until 2027 on the Starter, Production, and Enterprise plans",
     "strength": "Cloud iOS simulators and Android emulators that let coding agents build, run, and check mobile app fixes.",
     "watchOut": "Available on Expo paid plans only; Starter, Production, and Enterprise include 60 minutes a month.",
     "freeTier": false,
     "priceFrom": "from $0.10/min",
     "pricingUrl": "https://expo.dev/pricing",
-    "priceChecked": "2026-12-06",
+    "priceChecked": "2026-12-15",
     "rankReason": "Cloud iOS and Android simulators that let coding agents test mobile fixes and attach recordings to a pull request."
   },
   {
@@ -1794,7 +1794,8 @@
     "watchOut": "The community license excludes the US, EU, UK, and South Korea; the 50% off 4K images is a limited-time offer with no listed end date.",
     "freeTier": false,
     "priceFrom": "API from $2.30/1M text in",
-    "pricingUrl": "https://platform.minimax.io/docs/pricing/overview"
+    "pricingUrl": "https://platform.minimax.io/docs/pricing/overview",
+    "priceChecked": "2026-12-15"
   },
   {
     "featured": false,
@@ -2320,10 +2321,10 @@
     "rank": 89,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-12",
+    "updated": "2026-12-15",
     "added": "2026-10-15",
     "tagline": "AI video generation from Kuaishou",
-    "description": "Kling AI generates video from text and images with competitive motion quality for short-form creative clips. Paid plans add professional mode, watermark removal, video extension, and higher monthly credit allotments.",
+    "description": "Kling AI generates video from text and images with competitive motion quality for short-form creative clips. Paid plans add professional mode, watermark removal, video extension, and higher monthly credit allotments. On December 14, 2026, Kling released Kling 4.5 Preview to subscribers, with API access only for select enterprise customers and developers, plus MCP and CLI support. It makes text-to-video and image-to-video clips of 3 to 45 seconds in one generation, follows prompts of up to 16,000 tokens, improves dialogue, music, and sound, and adds a lower-cost 480p Draft Mode before a 1080p final.",
     "bestFor": [
       "short AI video clips",
       "image-to-video",
@@ -3193,7 +3194,7 @@
     "freeTier": true,
     "priceFrom": "Free",
     "pricingUrl": "https://www.remotion.dev/docs/license/pricing",
-    "priceChecked": "2026-12-06",
+    "priceChecked": "2026-12-15",
     "tagline": "Programmatic video in React, free for individuals and teams of up to three",
     "description": "Remotion is a toolkit for making videos programmatically in React. Individuals and companies with up to three people can use the free license. Companies with more people pay for Creators at $25 a seat a month, and Automators is $0.01 a render with a $100 a month minimum.",
     "bestFor": [
@@ -4214,7 +4215,7 @@
     "freeTier": false,
     "priceFrom": "API from $2/1M in",
     "pricingUrl": "https://platform.kimi.ai/docs/pricing/chat",
-    "priceChecked": "2026-12-06"
+    "priceChecked": "2026-12-15"
   },
   {
     "slug": "tencent-hy4",
@@ -4289,7 +4290,7 @@
     "freeTier": false,
     "priceFrom": "API from $0.15/1M in",
     "pricingUrl": "https://platform.minimax.io/docs/pricing/overview",
-    "priceChecked": "2026-12-06"
+    "priceChecked": "2026-12-15"
   },
   {
     "slug": "inkling-2-small",
@@ -4365,7 +4366,7 @@
     "freeTier": true,
     "priceFrom": "Free",
     "pricingUrl": "https://www.liquid.ai/pricing",
-    "priceChecked": "2026-12-06",
+    "priceChecked": "2026-12-15",
     "type": "open-weight-model"
   },
   {
@@ -4560,7 +4561,7 @@
     "freePlan": true,
     "priceFrom": "Pay as you go",
     "pricingUrl": "https://browser-use.com/pricing",
-    "priceChecked": "2026-12-06",
+    "priceChecked": "2026-12-15",
     "tagline": "Open-source library and cloud for AI agents that use websites",
     "description": "Browser Use lets AI agents operate a web browser: open pages, click, type, fill forms, log in, and pull data. The open-source library is free and runs with your own Chrome; Browser Use Cloud adds hosted stealth browsers, home-IP proxies, CAPTCHA solving, and its own fast agent models, billed pay as you go.",
     "bestFor": [
@@ -5066,7 +5067,7 @@
     "rank": 196,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-06",
+    "updated": "2026-12-15",
     "added": "2026-11-06",
     "tagline": "AI QA engineer that tests web, iOS, and Android apps from a plain-English prompt",
     "description": "Mo is Momentic's AI QA engineer, generally available as of early November 2026. You describe a flow in plain English and Mo tests it against your web app or hosted iOS and Android devices, then reports bugs after a separate agent reproduces each one. It can run from a coding agent, a PR comment, or the qa CLI and post a review on the pull request. Mo sessions draw agent, hosting, and inference cost from the same Momentic usage balance as other Momentic features.",
@@ -5967,22 +5968,22 @@
     "rank": 232,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-11",
+    "updated": "2026-12-15",
     "added": "2026-10-19",
     "tagline": "Text-to-speech you direct in plain language",
-    "description": "Drama 3 is Fish Audio's most emotive text-to-speech model, released publicly October 13, 2026. You direct each line in plain words, add sighs, laughs, and pauses exactly where you want them, and scope effects like a whisper to specific words. It speaks 83 languages, handles multi-speaker scenes, and is available on fish.audio, the Fish Audio mobile apps, the API, and as open weights on Hugging Face. Fish Audio has extended the API launch price of $10 per million UTF-8 bytes (80% off the $50 list price) again, through December 14, 2026.",
+    "description": "Drama 3 is Fish Audio's most emotive text-to-speech model, released publicly October 13, 2026. You direct each line in plain words, add sighs, laughs, and pauses exactly where you want them, and scope effects like a whisper to specific words. It speaks 83 languages, handles multi-speaker scenes, and is available on fish.audio, the Fish Audio mobile apps, the API, and as open weights on Hugging Face. The API launch price of $10 per million UTF-8 bytes ended on December 14, 2026, and the API now bills Drama 3 at the $50 list price.",
     "bestFor": [
       "audiobooks and narration",
       "audio drama and game dialogue",
       "expressive voiceovers for short video"
     ],
-    "pricingNote": "API $50 per 1M UTF-8 bytes of input text (about 180,000 English words), with a launch price of $10 through December 14, 2026; creator plans on fish.audio from free (8,000 credits a month) to Plus at $15 a month, Pro at $100 a month, and Max at $999 a month, with 3 months off when billed yearly; open weights free for commercial use under US$500K annual revenue",
+    "pricingNote": "API $50 per 1M UTF-8 bytes of input text (about 180,000 English words), the list price since the $10 launch price ended on December 14, 2026; creator plans on fish.audio from free (8,000 credits a month) to Plus at $15 a month, Pro at $100 a month, and Max at $999 a month, with 3 months off when billed yearly; open weights free for commercial use under US$500K annual revenue",
     "strength": "Text-to-speech you direct in plain language, including character dialogue and audiobook-style performances.",
-    "watchOut": "The API launch price of $10 per 1M UTF-8 bytes runs through December 14, 2026 (until 00:00 PT on December 15), then $50 list; open weights are free for commercial use only under US$500K annual revenue.",
+    "watchOut": "The $10 API launch price has ended, so the API now costs $50 per 1M UTF-8 bytes, more than three times Fish Audio S3 Pro at $15; open weights are free for commercial use only under US$500K annual revenue.",
     "freeTier": true,
     "priceFrom": "from $15/mo",
     "pricingUrl": "https://fish.audio/plan/",
-    "priceChecked": "2026-12-11"
+    "priceChecked": "2026-12-15"
   },
   {
     "featured": false,
@@ -6118,7 +6119,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-21",
+    "updated": "2026-12-15",
     "added": "2026-11-20",
     "slug": "deepl-translator",
     "name": "DeepL Translator",
@@ -6147,7 +6148,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-21",
+    "updated": "2026-12-15",
     "added": "2026-11-21",
     "byoModel": false,
     "slug": "google-translate",
@@ -6306,7 +6307,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-22",
+    "updated": "2026-12-15",
     "added": "2026-11-22",
     "slug": "jenni",
     "name": "Jenni",
@@ -6642,7 +6643,7 @@
     "rank": 258,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-10",
+    "updated": "2026-12-15",
     "added": "2026-11-19",
     "tagline": "Browser app for writing novels with AI, now with an Autopilot mode that keeps the story going on its own",
     "description": "KudoNovel is a browser app for writing novels with its built-in AI, KudoAI. On November 18, 2026 it launched Autopilot: you press one button on an empty paragraph, it drafts where the story is heading (you can edit that direction or leave it to KudoAI), then writes three beats in a row in full prose, pausing so you can continue or take over. Every six beats it proposes a fresh direction to confirm. It writes with a story bible of characters, places, and events plus a running summary of the book, both kept up to date as you write. Everything it writes is ordinary editable text, and one step clears or undoes an Autopilot run. It works in modern browsers on computers and phones, in 22 languages.",

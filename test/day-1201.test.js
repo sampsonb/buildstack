@@ -29,7 +29,7 @@ test('promo date finder reads end dates and skips past-tense sentences', () => {
 })
 
 test('Dec 1 promo fixes match the official pages read that day', async () => {
-  assert.match(by['fish-audio-drama-3'].pricingNote, /\$10 through December 14, 2026/)
+  assert.match(by['fish-audio-drama-3'].pricingNote, /\$10 launch price ended on December 14, 2026/) // Dec 15: launch price ended
   assert.match(by.heygen.watchOut, /3 free generations/)
   assert.doesNotMatch(by.heygen.watchOut, /free through November 30/)
   assert.match(by.gemini.description, /\$4 per million input tokens and \$20 per million output tokens since December 1, 2026/)
@@ -38,7 +38,7 @@ test('Dec 1 promo fixes match the official pages read that day', async () => {
   assert.match(by['google-antigravity'].watchOut, /only Gemini 4 Hydrogen/)
   assert.match(by['tencent-hy4'].watchOut, /has ended/)
   const guide = (await get('/best/ai-voice-generator')).html
-  assert.ok(guide.includes('through December 14, 2026'))
+  assert.ok(guide.includes('launch price ended on December 14, 2026'))
   assert.ok(!guide.includes('through November 30, 2026'))
 })
 
