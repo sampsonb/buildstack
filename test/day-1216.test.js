@@ -70,3 +70,23 @@ test('Dec 16 Search Console rewrites: no dates, facts from the listing, snippets
     assert.ok(!html.includes(NOINDEX), s)
   }
 })
+
+test('Dec 16 blog searches rank on blog words, not loose article matches', async () => {
+  const { rankTools, topShown } = await import('../src/search.js')
+  const top = (q, n = 3) => topShown(rankTools(tools, q), n).map((t) => t.slug)
+  for (const q of ['write blog posts', 'write blog post', 'ai for writing blog posts', 'write a blog', 'blog writing', 'blog']) {
+    const t = top(q)
+    assert.equal(t[0], 'claude', q + ': ' + t.join(', '))
+    assert.ok(!t.includes('writesonic'), q + ': ' + t.join(', '))
+    assert.ok(t.includes('grammarly'), q + ': ' + t.join(', '))
+  }
+  // A listing that says "articles" is still found for a blog search, just not ranked on that word.
+  assert.ok(rankTools(tools, 'write blog posts').some((t) => t.slug === 'writesonic'))
+  // Searches that literally say articles or SEO still lead with Writesonic.
+  assert.equal(top('write articles')[0], 'writesonic')
+  assert.equal(top('seo blog posts')[0], 'writesonic')
+  const home = await get('/')
+  const shelf = home.slice(home.indexOf('id="sample-h"'))
+  const names = [...shelf.slice(0, shelf.indexOf('</ol>')).matchAll(/<h3><a href="\/tool\/([a-z0-9-]+)">/g)].map((m) => m[1])
+  assert.deepEqual(names, ['claude', 'grammarly', 'quillbot'])
+})

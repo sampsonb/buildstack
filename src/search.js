@@ -35,6 +35,19 @@ const SYNONYM_GROUPS = [
   ['blog', 'blogs', 'article', 'articles'],
 ]
 
+// Loose synonyms: listing words that match a search word but are too broad to rank on. In this
+// catalog "articles" also means scholarly papers and articles you listen to or turn into video, so
+// a blog search still finds a listing that says "articles", but only as a mention: no field score,
+// no specific-word credit, and no blog posts concept hit.
+const LOOSE_SYNONYMS = { blog: ['article', 'articles'], blogs: ['article', 'articles'] }
+
+function looseOnly(term, value) {
+  const loose = LOOSE_SYNONYMS[term]
+  if (!loose) return false
+  const words = wordsOf(value, false)
+  return words.some((word) => loose.includes(word)) && !words.some((word) => !loose.includes(word) && formsMatch(term, word))
+}
+
 // Two-word ideas that count as one matched word (R1) when a listing says them any of these ways.
 // Query-side patterns follow the Nov 21 synonym map (search phrase -> also match).
 const CONCEPTS = [
@@ -46,7 +59,7 @@ const CONCEPTS = [
   { query: /\bphone[\s-]+calls?\b/i, listing: /\b(phone[\s-]+calls?|voice[\s-]+agents?|outbound[\s-]+calls?|receptionists?|calling)\b/i },
   { query: /\bremove[\s-]+backgrounds?\b|\bbackground[\s-]+removers?\b/i, listing: /\b(remove[\s-]+backgrounds?|background[\s-]+removers?|cutouts?|transparent[\s-]+backgrounds?)\b/i },
   { query: /\blanding[\s-]+pages?\b/i, listing: /\b(landing[\s-]+pages?|web[\s-]+pages?)\b/i },
-  { query: /\bblog[\s-]+posts?\b/i, listing: /\b(blog[\s-]+posts?|articles?|blogs?)\b/i },
+  { query: /\bblog[\s-]+posts?\b/i, listing: /\b(blog[\s-]+posts?|blogs?)\b/i },
   { query: /\bchatbots?\b|\bchat[\s-]+bots?\b|\blive[\s-]+chats?\b|\bsupport[\s-]+agents?\b/i, listing: /\b(chatbots?|chat[\s-]+bots?|live[\s-]+chats?|support[\s-]+agents?|helpdesks?)\b/i },
 ]
 
@@ -550,8 +563,8 @@ export function rankTools(list, query) {
       const rawName = nameTokenBonus(term, tool, exact)
       // R2: a name match on the word for the chosen category scores as a category match.
       const name = rawName && !exact && intent && categorySlug(term) === intent ? 4 : rawName
-      const bestHit = textHit(term, best)
-      const kwHit = keywords.length ? textHit(term, kw) : false
+      const bestHit = textHit(term, best) && !looseOnly(term, best)
+      const kwHit = keywords.length ? (textHit(term, kw) && !looseOnly(term, kw)) : false
       const category = textHit(term, tool.category)
       const anywhere = textHit(term, hay, true)
       if (name) score += name
