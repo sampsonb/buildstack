@@ -562,6 +562,12 @@ const GSC_META = {
     title: 'Google Translate pricing: free app, API $20 per million characters',
     description: 'Google Translate is free on the web and in the app. Developers who need translation inside their own apps pay for the Cloud Translation API at $20 per million characters.',
   },
+  // Freeze hold (2026-12-16): /tool/chatbase has Search Console impressions, so its title stays
+  // the pre-correction wording until Jan 20, 2027. The page body already shows the $32 Hobby plan.
+  chatbase: {
+    title: 'Chatbase pricing: no free plan, from $120/mo',
+    description: '#41 in Agents on BuildStack. Chatbase is a platform for customer support and sales chatbots that you train on your help center, website, or other...',
+  },
   'acrobat-ai-assistant': {
     title: 'Adobe Acrobat AI Assistant cost: included in Acrobat Studio at $24.99',
     description: 'AI Assistant is included with Acrobat Studio, listed at $24.99 a month on annual billing, and sold as an add-on for some Acrobat plans; Standard and Pro lack it alone.',

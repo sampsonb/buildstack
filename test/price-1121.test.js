@@ -83,9 +83,11 @@ test('non-giant tool pages use a pricing-intent title and a two-line answer; gia
     assert.equal(html.includes('class="price-lead"'), Boolean(t.priceChecked && t.pricingUrl), slug)
     assert.match(html, new RegExp(`<h1>${t.name.replace(/[()]/g, '\\$&')}</h1>`))
   }
-  const GSC_REWRITES = new Set(['deepgram', 'inkling-2-small', 'dia', 'zed', 'vapi', 'copilot-studio', 'tidio', 'mistral-vibe', 'google-translate', 'acrobat-ai-assistant'])
+  const GSC_REWRITES = new Set(['deepgram', 'inkling-2-small', 'dia', 'zed', 'vapi', 'copilot-studio', 'tidio', 'mistral-vibe', 'google-translate', 'acrobat-ai-assistant', 'chatbase'])
   const samples = tools.filter((t) => !GIANTS.has(t.slug) && !GSC_REWRITES.has(t.slug)).slice(0, 12)
-  samples.push(tools.find((t) => t.slug === 'lovable'), tools.find((t) => t.slug === 'deepseek'), tools.find((t) => t.slug === 'chatbase'))
+  samples.push(tools.find((t) => t.slug === 'lovable'), tools.find((t) => t.slug === 'deepseek'))
+  // Freeze hold: chatbase title stays the pre-correction wording until Jan 20, 2027.
+  assert.equal(decode((await get('/tool/chatbase')).html.match(/<title>([^<]+)<\/title>/)[1]), 'Chatbase pricing: no free plan, from $120/mo | BuildStack')
   for (const t of samples) {
     const { html } = await get(`/tool/${t.slug}`)
     const title = decode(html.match(/<title>([^<]+)<\/title>/)[1])
