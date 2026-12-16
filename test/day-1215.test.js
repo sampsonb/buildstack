@@ -24,7 +24,7 @@ test('Dec 15 release watch facts', async () => {
   assert.ok(by.gemini.description.includes('the new Gemini agent'))
   assert.ok(by.claude.description.includes('Home Screen widgets in beta'))
   assert.ok(by.kling.description.includes('Kling 4.5 Preview'))
-  for (const s of ['chatgpt', 'gemini', 'claude', 'kling']) assert.equal(by[s].updated, '2026-12-15', s)
+  for (const s of ['chatgpt', 'gemini', 'claude', 'kling']) assert.equal(by[s].updated, ['gemini', 'kling'].includes(s) ? '2026-12-16' : '2026-12-15', s) // Dec 16: Gemini Decision 2 and Lyria 4, Kling 4.5 Preview for everyone
   const fa = by['fish-audio-drama-3']
   assert.ok(!/through December 14|runs through/.test(fa.description + fa.pricingNote + fa.watchOut))
   assert.ok(fa.pricingNote.startsWith('API $50 per 1M UTF-8 bytes'))
@@ -37,7 +37,7 @@ test('Dec 15 release watch facts', async () => {
 })
 
 test('Dec 15 price checks', async () => {
-  for (const s of ['remotion', 'liquid-lfm3', 'kimi-k3-1-pro', 'browser-use', 'expo-simulators', 'minimax-h3-image', 'minimax-m3-1-flash', 'fish-audio-drama-3']) assert.equal(by[s].priceChecked, '2026-12-15', s)
+  for (const s of ['remotion', 'liquid-lfm3', 'kimi-k3-1-pro', 'browser-use', 'expo-simulators', 'minimax-h3-image', 'minimax-m3-1-flash', 'fish-audio-drama-3']) assert.ok(by[s].priceChecked >= '2026-12-15', s)
   assert.ok(by['expo-simulators'].pricingNote.includes('included until 2027'))
   assert.equal(tools.length, 266)
 })

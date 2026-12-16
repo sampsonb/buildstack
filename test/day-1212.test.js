@@ -13,7 +13,7 @@ test('Dec 12 hand-written category reasons replace the repeated strength line', 
     assert.ok(m, s)
     assert.ok(!m[1].startsWith(by[s].strength.replace(/'/g, '&#39;').slice(0, 40)), s)
     assert.equal(by[s].rankReason, undefined, s)
-    assert.equal(by[s].updated, s === 'kling' ? '2026-12-15' : '2026-12-12', s) // Dec 15: Kling 4.5 Preview
+    assert.equal(by[s].updated, ['kling', 'chatbase'].includes(s) ? '2026-12-16' : '2026-12-12', s) // Dec 15 and 16: Kling 4.5 Preview; Dec 16: Chatbase Hobby plan
     assert.ok(!/<meta name="robots" content="noindex/.test(html), s)
   }
 })

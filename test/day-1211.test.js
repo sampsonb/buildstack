@@ -54,7 +54,7 @@ test('kept vs pages: How to choose line, free-plan sentence from tools.json, rob
     assert.equal(html.includes('\u2014'), false, p)
     // 2026-12-12: Runway's price check moved runway-vs-kling to Dec 12.
     // 2026-12-13: Lovable and Bolt price checks moved lovable-vs-bolt to Dec 13.
-    assert.match(html, /Last updated: Dec 1[1-5], 2026/, p)
+    assert.match(html, /Last updated: Dec 1[1-6], 2026/, p)
   }
   const rk = (await get('/vs/runway-vs-kling')).html
   const free = (s) => (typeof by[s].freePlan === 'boolean' ? by[s].freePlan : by[s].freeTier === true)

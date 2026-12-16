@@ -119,7 +119,7 @@ const CAT_WHY = {
   kling: 'Strong short clips and image-to-video with a free Basic plan and paid plans from $10 a month; professional mode and watermark removal need a paid plan.',
   deepgram: 'One developer API for speech to text, text to speech, and voice agents, from $0.0043 a minute with a $200 starting credit; it is built for developers, not everyday users.',
   vapi: 'A full platform for building AI phone agents with a $5 starting credit, but the $0.05 a minute hosting fee is only part of the cost once speech, model, and phone providers are added.',
-  chatbase: 'Trains a support chatbot on your own content and publishes it to chat, email, and messaging with no per-seat fee, but plans start at $120 a month billed yearly and there is no free plan.',
+  chatbase: 'Trains a support chatbot on your own content and publishes it to chat, email, and messaging with no per-seat fee, but plans start at $32 a month billed yearly (Hobby, 700 message credits) and there is no free plan.',
   'topaz-labs': 'Strong at upscaling and repairing photos, including AI images headed for print, but web image plans start at $19 a month and there is no free plan.',
   // Dec 13
   dia: 'An AI browser that works across the pages and tools you connect, with a 14-day trial and Better Answers at $10 a month; the free browser has no AI features.',
@@ -139,6 +139,9 @@ const CAT_WHY = {
   'google-translate': 'Free on the web and in the app, with offline use in the app for some languages; it is a general translator rather than a specialist for contracts or technical writing, and the Cloud Translation API is $20 per million characters.',
   jenni: 'Made for students and researchers who write with citations, with a free plan and Plus at $12 a month (Pro is $29); the free plan is limited, and it does not replace reading the sources you cite.',
   kudonovel: 'Drafts a novel three beats at a time from your story bible and a running summary of the book, and every word stays editable; it runs on one-off credit packs from $3.50 with no subscription, but the free tier is a single credit.',
+  // Dec 16
+  'opencode-browse': 'Lets your coding agent work in your real browser with your tabs and logins, then hands the tab back to you for logins, 2FA, passkeys, and payments; it is free and MIT licensed, but you bring your own agent.',
+  'github-agentic-workflows': 'Turns plain Markdown instructions into GitHub Actions jobs that a coding agent runs, read-only by default with reviewed safe outputs; it is open source, but the default Copilot engine needs a Copilot license.',
 }
 
 // One-line rank reason for tool pages (SEO item 3, part 2). Built only from tools.json: the tool's
@@ -342,7 +345,7 @@ const SECTION_DATES = {
   '/best/ai-coding-agent-for-beginners': '2026-11-21',
   '/best/ai-research-assistant': '2026-11-23',
   '/best/free-ai-tools': '2026-11-25',
-  '/best/ai-voice-generator': '2026-12-15',
+  '/best/ai-voice-generator': '2026-12-16',
   '/best/ai-coding-assistant': '2026-11-21',
   '/best/ai-agent-builder': '2026-12-14',
   '/best/ai-tools-for-small-business': '2026-12-14',
@@ -541,6 +544,27 @@ const GSC_META = {
   vapi: {
     title: 'Vapi pricing: $0.05 a minute plus model, voice, and phone costs',
     description: 'Vapi charges $0.05 a minute for hosting plus pass-through model, transcriber, voice, and phone costs; Vapi says typical calls run about $0.08 to $0.13 a minute.',
+  },
+  // Weekly check 2026-12-16 (90 days to Dec 15): average position about 8 to 21 with real impressions.
+  'copilot-studio': {
+    title: 'Microsoft Copilot Studio pricing: 25,000 credits for $200 a month',
+    description: 'Copilot Studio is $200 a month for a tenant pack of 25,000 Copilot Credits, or pay as you go at $0.01 per Copilot Credit through Azure; prepaid plans save up to 20%.',
+  },
+  tidio: {
+    title: 'Tidio pricing: free plan, Starter $33 and Growth $63 a month',
+    description: "Tidio's free plan has 50 conversations a month and 50 Lyro AI conversations once. Starter with Lyro AI is $33 a month billed yearly; Growth starts at $63 a month.",
+  },
+  'mistral-vibe': {
+    title: 'Mistral Vibe (formerly Le Chat) pricing: free plan, Pro $14.99 a month',
+    description: 'Mistral Vibe, formerly Le Chat, has a free plan with limited messages, web searches, and coding sessions. Pro is $14.99 a month ($5.99 for verified students).',
+  },
+  'google-translate': {
+    title: 'Google Translate pricing: free app, API $20 per million characters',
+    description: 'Google Translate is free on the web and in the app. Developers who need translation inside their own apps pay for the Cloud Translation API at $20 per million characters.',
+  },
+  'acrobat-ai-assistant': {
+    title: 'Adobe Acrobat AI Assistant cost: included in Acrobat Studio at $24.99',
+    description: 'AI Assistant is included with Acrobat Studio, listed at $24.99 a month on annual billing, and sold as an add-on for some Acrobat plans; Standard and Pro lack it alone.',
   },
 }
 function toolPageTitle(t) {
@@ -4185,8 +4209,8 @@ const VOICE_PICKS = [
     watch: 'It is a developer API, not a point-and-click voiceover studio.' },
   { slug: 'assemblyai-tts-1', type: 'api', id: 'voice-agents', heading: 'Best for low-latency voice agents', role: 'Best for phone and web voice agents that need fast, steady speech',
     price: '$15 per 1M characters, pay as you go, with every voice, language, and voice cloning included; volume pricing for committed usage',
-    why: 'AssemblyAI-TTS-1 went generally available on October 27, 2026 and is tuned for agents: about 90 ms to first audio in production, unlimited concurrency on pay-as-you-go, and reference agents for LiveKit and Pipecat. It has more than 4,000 voices, word timestamps, and US or EU processing.',
-    watch: 'At launch it speaks six languages (English, Spanish, French, German, Italian, and Portuguese). AssemblyAI lists professional cloning, SSML, speed control, and emotion tags as not yet available.' },
+    why: 'AssemblyAI-TTS-1 went generally available on October 27, 2026 and is tuned for agents: about 90 ms to first audio in production, unlimited concurrency on pay-as-you-go, and reference agents for LiveKit and Pipecat. It has more than 4,000 voices, word timestamps, and US or EU processing. AssemblyAI-TTS-1.1 replaced it on December 9, 2026 at the same price.',
+    watch: 'TTS-1.1 speaks 25 languages (TTS-1 launched with six) and watermarks every clip it generates.' },
   { slug: 'gradium-phonon', type: 'open', id: 'on-device', heading: 'Best for on-device and private speech', role: 'Best for apps that need speech offline, on a phone, or in the browser',
     price: 'Free open weights and code under Apache 2.0; voice cloning and voice design through the Gradium API',
     why: 'Phonon is small enough (31M and 40M parameter versions) to ship inside a mobile app or load in a browser tab, so text and audio never leave the device. It speaks English, French, German, Spanish, and Portuguese in one model, with integrations for Rust, Python, Swift, and WebAssembly.',
