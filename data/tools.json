@@ -452,7 +452,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-19",
+    "updated": "2026-12-17",
     "added": "2026-11-19",
     "slug": "mistral-vibe",
     "name": "Mistral Vibe (formerly Le Chat)",
@@ -463,7 +463,7 @@
     "priceChecked": "2026-12-06",
     "pricingUrl": "https://mistral.ai/pricing/",
     "tagline": "Mistral's AI assistant for work, chat, and coding, renamed from Le Chat",
-    "description": "Mistral Vibe is the new name, since August 12, 2026, for Mistral's Le Chat assistant, with the same web address, accounts, and conversations. It has three modes: Vibe Work for multi-step tasks across your apps and tools, Vibe Chat for turn-based conversation, and Vibe Code for coding in a terminal, VS Code, or the web. Mistral lists 100+ connectors, image generation and editing, web search, and deep research reports on its plans.",
+    "description": "Mistral Vibe is the new name, since August 12, 2026, for Mistral's Le Chat assistant, with the same web address, accounts, and conversations. It has three modes: Vibe Work for multi-step tasks across your apps and tools, Vibe Chat for turn-based conversation, and Vibe Code for coding in a terminal, VS Code, or the web. Mistral lists 100+ connectors, image generation and editing, web search, and deep research reports on its plans. On December 17, 2026, Mistral added Mistral 5 Flash and Mistral 5 Nano (Public Preview) to Mistral Vibe for all paid plans.",
     "bestFor": [
       "an assistant from a European lab",
       "chat plus multi-step work across connected apps",
@@ -3486,16 +3486,16 @@
     "rank": 135,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-13",
+    "updated": "2026-12-17",
     "added": "2026-10-30",
     "tagline": "Mistral's open-weight flagship for agentic coding and security work",
-    "description": "Mistral Large 4, nicknamed Le Chonk, is Mistral's flagship open-weight model, with open weights released October 29, 2026 after a public preview earlier in the month. It is a natively multimodal mixture-of-experts model with about 1 trillion total parameters and roughly 52 billion active, a 1M-token context window, and text and image input. Mistral calls it the best open-weight model for coding and has trained it for defensive cybersecurity work such as reproducing and patching vulnerabilities. It has three reasoning effort settings (low, medium, and high) and runs in Mistral Studio, through the Mistral API, on OpenRouter, in Mistral's Vibe Code, or on your own servers with vLLM or SGLang.",
+    "description": "Mistral Large 4, nicknamed Le Chonk, is Mistral's flagship open-weight model, with open weights released October 29, 2026 after a public preview earlier in the month. It is a natively multimodal mixture-of-experts model with about 1 trillion total parameters and roughly 52 billion active, a 1M-token context window, and text and image input. Mistral calls it the best open-weight model for coding and has trained it for defensive cybersecurity work such as reproducing and patching vulnerabilities. It has three reasoning effort settings (low, medium, and high) and runs in Mistral Studio, through the Mistral API, on OpenRouter, in Mistral's Vibe Code, or on your own servers with vLLM or SGLang. On December 17, 2026, Mistral released Public Previews of two smaller open-weight Mistral 5 models jointly pretrained with NVIDIA through the Nemotron Coalition under the Mistral Ecosystem Open-Weight 5 license: Mistral 5 Flash (mistral-5-flash, 422.1B total / 24.1B active MoE) and Mistral 5 Nano (mistral-5-nano, 95.2B total / 6.7B active MoE, sized to run on a single NVIDIA Hopper GPU such as an H100 or H200). Both have a 1M-token context window, 256K max output, and text plus image input, and are available on the Mistral API, OpenRouter, Hugging Face, and paid Mistral Vibe plans.",
     "bestFor": [
       "self-hosted coding agents",
       "security patching and vulnerability work",
       "long-context, multi-repository software work"
     ],
-    "pricingNote": "API $0.70 per 1M input tokens, $0.07 cached input, and $2.10 per 1M output tokens; open weights under the Mistral Ecosystem Open-Weight license (modified MIT; Model-as-a-Service providers need a separate commercial license)",
+    "pricingNote": "API $0.70 per 1M input tokens, $0.07 cached input, and $2.10 per 1M output tokens; open weights under the Mistral Ecosystem Open-Weight license (modified MIT; Model-as-a-Service providers need a separate commercial license); Mistral 5 Flash preview is $0.21 input ($0.025 cached) and $0.60 output per 1M tokens; Mistral 5 Nano preview is $0.105 input ($0.0125 cached) and $0.30 output per 1M tokens",
     "strength": "Mistral's open-weight flagship for agentic coding, long-context work, and defensive security patching, with a 1M-token context window.",
     "watchOut": "Model-as-a-Service providers need a separate commercial license under the Mistral Ecosystem Open-Weight license.",
     "freeTier": true,
