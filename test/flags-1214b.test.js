@@ -56,7 +56,9 @@ test('board names map to the listing we already have, and only older versions ar
 })
 
 test('models we truly do not list still raise flags', () => {
-  for (const k of ['mimo 2.6 pro', 'reve 2.0', 'reve 2.1', 'grok imagine image 2.0', 'muse image']) assert.equal(matchTool(ix, k).status, 'unlisted', k)
+  // 2026-12-17: Muse Image 2 is now named on the existing Meta listings, so it no longer flags as unlisted.
+  assert.equal(matchTool(ix, 'muse image 2').status, 'listed')
+  for (const k of ['mimo 2.6 pro', 'reve 2.0', 'reve 2.1', 'grok imagine image 2.0']) assert.equal(matchTool(ix, k).status, 'unlisted', k)
   const rows = ['Reve 2.1', 'Gemini Nano Banana 3', 'Claude Sonnet 5.5', 'Muse Spark 1.3'].map((name, i) => ({ name, score: 1300 - i, org: null }))
   const heat = buildHeatmap([{ id: 'arena-text', label: 'T', area: 'writing', major: true, snapshot: { id: 1, fetched_at: 'x', published_date: null, source_url: 'u' }, rows }])
   const flags = detectFlags({ heat, toolsIndex: ix, majorBoards: ['arena-text'] })

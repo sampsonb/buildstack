@@ -24,7 +24,7 @@ test('Dec 15 release watch facts', async () => {
   assert.ok(by.gemini.description.includes('the new Gemini agent'))
   assert.ok(by.claude.description.includes('Home Screen widgets in beta'))
   assert.ok(by.kling.description.includes('Kling 4.5 Preview'))
-  for (const s of ['chatgpt', 'gemini', 'claude', 'kling']) assert.equal(by[s].updated, ['gemini', 'kling'].includes(s) ? '2026-12-16' : '2026-12-15', s) // Dec 16: Gemini Decision 2 and Lyria 4, Kling 4.5 Preview for everyone
+  for (const s of ['chatgpt', 'gemini', 'claude', 'kling']) assert.equal(by[s].updated, ['gemini', 'claude'].includes(s) ? '2026-12-17' : s === 'kling' ? '2026-12-16' : '2026-12-15', s) // Dec 17: Gemini Live 1 and Mac computer use, Claude for Outlook updates // Dec 16: Gemini Decision 2 and Lyria 4, Kling 4.5 Preview for everyone
   const fa = by['fish-audio-drama-3']
   assert.ok(!/through December 14|runs through/.test(fa.description + fa.pricingNote + fa.watchOut))
   assert.ok(fa.pricingNote.startsWith('API $50 per 1M UTF-8 bytes'))

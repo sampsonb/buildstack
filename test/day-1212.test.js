@@ -19,7 +19,8 @@ test('Dec 12 hand-written category reasons replace the repeated strength line', 
 })
 
 test('Dec 12 price checks', () => {
-  for (const s of ['runway', 'qwen4-max', 'elevenlabs', 'netlify', 'consensus', 'gradium-phonon']) assert.equal(by[s].priceChecked, '2026-12-12', s)
+  for (const s of ['qwen4-max', 'elevenlabs', 'netlify', 'consensus', 'gradium-phonon']) assert.equal(by[s].priceChecked, '2026-12-12', s)
+  assert.ok(by.runway.priceChecked >= '2026-12-12') // re-checked 2026-12-17
   assert.ok(by.deepseek.priceChecked >= '2026-12-12') // re-checked 2026-12-14 with the V4.1-Flash-1214 update
   assert.ok(by.netlify.pricingNote.includes('$10 per 1,500 on Pro'))
   assert.ok(by.consensus.pricingNote.startsWith('Free plan with limited usage'))

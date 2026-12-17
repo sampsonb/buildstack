@@ -13,7 +13,7 @@ test('Dec 16 release watch facts on existing listings', async () => {
   assert.ok(by.kling.description.includes('available to all creators worldwide'))
   assert.ok(by['assemblyai-tts-1'].description.includes('AssemblyAI-TTS-1.1, which replaces TTS-1'))
   for (const s of ['gemini', 'kling', 'assemblyai-tts-1']) {
-    assert.equal(by[s].updated, '2026-12-16', s)
+    assert.equal(by[s].updated, s === 'gemini' ? '2026-12-17' : '2026-12-16', s) // Dec 17: Gemini Live 1
     const html = await get('/tool/' + s)
     assert.ok(!html.includes('\u2014'), s)
   }

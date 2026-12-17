@@ -365,7 +365,7 @@ const SECTION_DATES = {
   '/vs/cursor-vs-windsurf': '2026-12-11',
   '/vs/runway-vs-kling': '2026-12-11',
   '/vs/midjourney-vs-ideogram': '2026-12-11',
-  '/alternatives': '2026-11-19',
+  '/alternatives': '2026-12-17',
   '/price-changes': '2026-12-14',
   '/pricing': '2026-11-26',
 }
@@ -3421,6 +3421,15 @@ function altPageFor(slug) {
   return altPages().find((p) => p.t.slug === slug)
 }
 
+// Answer-first price line for the tool an alternatives page is about: free plan, starting price, and the
+// official pricing link with the day its listed prices matched, all from tools.json. Empty without a pricing link.
+function altPriceLine(t) {
+  if (!t.pricingUrl) return ''
+  const fp = typeof t.freeTier === 'boolean' ? (t.freeTier ? 'free plan' : 'no free plan listed') : 'free plan not confirmed'
+  const when = t.priceChecked ? `, checked ${esc(fmtDate(t.priceChecked))}` : ', not yet checked'
+  return `<p><strong>${esc(t.name)} price:</strong> ${fp}, ${esc(t.priceFrom || 'see pricing')} (${pricingLink(t, 'official pricing')}${when}).</p>`
+}
+
 function altFaq(p) {
   const { t, alts, total } = p
   const lab = CATEGORIES[t.category]?.label || t.category
@@ -3487,6 +3496,9 @@ app.get('/alternatives/:slug', (c) => {
   const lab = CATEGORIES[t.category]?.label || t.category
   const link = (x) => `<a href="/tool/${esc(x.slug)}">${esc(x.name)}</a>`
   const free = (x) => typeof x.freeTier === 'boolean' ? (x.freeTier ? 'Yes' : 'None listed') : 'Not confirmed'
+  const checked = (x) => x.pricingUrl && x.priceChecked ? esc(fmtDate(x.priceChecked)) : 'Not yet checked'
+  const src = (x) => x.pricingUrl ? pricingLink(x, 'Official pricing') : 'No official page linked'
+  const priceLine = altPriceLine(t)
   const faq = altFaq(p)
   const top3 = alts.slice(0, 3)
   const nFree = alts.filter((x) => x.freeTier === true).length
@@ -3499,17 +3511,18 @@ app.get('/alternatives/:slug', (c) => {
     <div class="meta"><a class="tag" href="/category/${esc(t.category)}">${esc(lab)}</a><span class="tag">Alternatives</span></div>
     <h1>Best ${esc(t.name)} Alternatives in 2026, Ranked</h1>
     <p><strong>Short answer:</strong> ${link(t)} is #${t.rank} overall and ${esc(ordinal(catRankOf(t)))} in ${esc(lab)} on ${NAME}. The highest ranked ${esc(lab)} alternatives are ${listNames(top3.map((x) => `${link(x)} (#${x.rank})`))}.${nFree ? ` ${nFree} of the ${alts.length} alternatives below list a free tier.` : ''} Pick by the job you need done, not by one overall winner.</p>
+    ${priceLine}
     <p class="muted">Last updated: ${fmtDate(PD)} · ${alts.length} alternatives · <a href="/methodology">How we rank</a> · Edited by <a href="/about">Sampson Brueher</a></p>
   </section>
   <section class="section">
     <h2>${esc(t.name)} alternatives at a glance</h2>
     <div class="panel" style="overflow-x:auto;padding:.5rem">
       <table class="cmp">
-        <thead><tr><th>Tool</th><th>Rank</th><th>In ${esc(lab)}</th><th>Best for</th><th>Free plan</th><th>Starts at</th></tr></thead>
-        <tbody><tr><td>${link(t)}</td><td>#${t.rank}</td><td>${esc(ordinal(catRankOf(t)))} (this tool)</td><td>${esc((t.bestFor || [])[0] || '')}</td><td>${free(t)}</td><td>${esc(t.priceFrom || 'See pricing')}</td></tr>${alts.map((x) => `<tr><td>${link(x)}</td><td>#${x.rank}</td><td>${esc(ordinal(catRankOf(x)))}</td><td>${esc((x.bestFor || [])[0] || '')}</td><td>${free(x)}</td><td>${esc(x.priceFrom || 'See pricing')}</td></tr>`).join('')}</tbody>
+        <thead><tr><th>Tool</th><th>Rank</th><th>In ${esc(lab)}</th><th>Best for</th><th>Free plan</th><th>Starts at</th><th>Official source</th><th>Price checked</th></tr></thead>
+        <tbody><tr><td>${link(t)}</td><td>#${t.rank}</td><td>${esc(ordinal(catRankOf(t)))} (this tool)</td><td>${esc((t.bestFor || [])[0] || '')}</td><td>${free(t)}</td><td>${esc(t.priceFrom || 'See pricing')}${priceChangeLink(t)}</td><td>${src(t)}</td><td>${checked(t)}</td></tr>${alts.map((x) => `<tr><td>${link(x)}</td><td>#${x.rank}</td><td>${esc(ordinal(catRankOf(x)))}</td><td>${esc((x.bestFor || [])[0] || '')}</td><td>${free(x)}</td><td>${esc(x.priceFrom || 'See pricing')}${priceChangeLink(x)}</td><td>${src(x)}</td><td>${checked(x)}</td></tr>`).join('')}</tbody>
       </table>
     </div>
-    <p class="muted" style="font-size:.88rem">Prices are short summaries from each tool's listing. Check the official site for current prices.</p>
+    <p class="muted" style="font-size:.88rem">Starting prices come from each tool's listing. A date means every price in that listing matched the official pricing page on that day; "Not yet checked" means we have not matched it yet, so confirm on the official site. Changes we find go in the <a href="${PRICE_PATH}">AI price changes log</a>.</p>
   </section>
   <section class="section" id="picks">
     <h2>The ${alts.length} alternatives, in rank order</h2>

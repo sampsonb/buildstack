@@ -36,10 +36,10 @@
     "rankReason": "Our pick for long documents, careful writing, and coding help. Its top model leads Arena's index for agents on images and documents. Free plan to start.",
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-15",
+    "updated": "2026-12-17",
     "added": "2026-10-15",
     "tagline": "Anthropic assistant for reasoning, writing, and code",
-    "description": "Claude is Anthropic's AI assistant known for long-context analysis, careful writing, and strong coding help across chat and projects. On November 9, 2026, Anthropic released Claude Fable 5.2, its most capable model for demanding technical work in coding, finance, and the sciences. Fable 5.2 has a 1M-token context window, generates output up to 30% faster than Fable 5.1, and costs less on the API at $8 per million input tokens and $40 per million output tokens (down from $10 and $50). In the Claude apps it is available on the paid Pro, Max, Ultra, Team, and Enterprise plans from the model picker, and it is also in Claude Code and Cowork. On November 10, 2026, Anthropic added Claude Whiteboards (a shared board Claude turns into timelines and action items) and Claude Sheets (spreadsheets with tabs, formulas, and drop-downs that Claude builds and edits with you) in beta on all paid plans, made Claude Data generally available, and launched Claude Meetings in beta on Team and Enterprise plans, which adds Claude to Google Meet calls as a visible participant. On Arena's Multimodal Index, launched December 9, 2026 to rank AI agents on real tasks with image and document inputs, Claude Fable 5.2 (Max) is first with a score of 1,449, 71 points ahead of Claude Opus 5.5 (Max), though it is also the costliest model there at a median $18.97 per task. On December 14, 2026, Anthropic added Home Screen widgets in beta to the Claude app on Pro, Max, and Ultra plans: you describe a widget in a chat and Claude builds it, and each widget can use one connected app or websites you approve. They need iOS or iPadOS 26.4 or later, or Android 12 or later, and making widgets and their requests to Claude count toward your usage limits.",
+    "description": "Claude is Anthropic's AI assistant known for long-context analysis, careful writing, and strong coding help across chat and projects. On November 9, 2026, Anthropic released Claude Fable 5.2, its most capable model for demanding technical work in coding, finance, and the sciences. Fable 5.2 has a 1M-token context window, generates output up to 30% faster than Fable 5.1, and costs less on the API at $8 per million input tokens and $40 per million output tokens (down from $10 and $50). In the Claude apps it is available on the paid Pro, Max, Ultra, Team, and Enterprise plans from the model picker, and it is also in Claude Code and Cowork. On November 10, 2026, Anthropic added Claude Whiteboards (a shared board Claude turns into timelines and action items) and Claude Sheets (spreadsheets with tabs, formulas, and drop-downs that Claude builds and edits with you) in beta on all paid plans, made Claude Data generally available, and launched Claude Meetings in beta on Team and Enterprise plans, which adds Claude to Google Meet calls as a visible participant. On Arena's Multimodal Index, launched December 9, 2026 to rank AI agents on real tasks with image and document inputs, Claude Fable 5.2 (Max) is first with a score of 1,449, 71 points ahead of Claude Opus 5.5 (Max), though it is also the costliest model there at a median $18.97 per task. On December 14, 2026, Anthropic added Home Screen widgets in beta to the Claude app on Pro, Max, and Ultra plans: you describe a widget in a chat and Claude builds it, and each widget can use one connected app or websites you approve. They need iOS or iPadOS 26.4 or later, or Android 12 or later, and making widgets and their requests to Claude count toward your usage limits. On December 16, 2026, Anthropic let you save style feedback on email drafts in Claude for Outlook (generally available on paid plans since November 17) and added recurring meetings, redesigned redlining in Claude for Word, and sped up deck building in Claude for PowerPoint.",
     "bestFor": [
       "long document and PDF analysis",
       "nuanced writing and emails",
@@ -113,10 +113,10 @@
     "rankReason": "Google's assistant for multimodal research, with Gmail help on Google AI Plus and Docs help on Google AI Pro. Free plan to start.",
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-16",
+    "updated": "2026-12-17",
     "added": "2026-10-15",
     "tagline": "Google's multimodal AI across web and Workspace",
-    "description": "Gemini is Google's AI assistant with deep Google ecosystem ties, multimodal understanding, and strong research workflows. On November 10, 2026, Google released Gemini 4 Carbon, its strongest model, built for long, multi-step work such as complex coding and debugging, dense document analysis, and scientific research; it uses more tokens than Gemini 4 Argon to reason and verify, while Argon remains Google's pick for most everyday work. Carbon is rolling out to Google AI Ultra subscribers in the Gemini app, AI Mode in Search, and Google Antigravity, and it is on the Gemini API paid tier at $4 per million input tokens and $20 per million output tokens since December 1, 2026, after an introductory $2 and $10 that ended November 30. On November 11, 2026, Google also introduced the Gemini Decisions API, powered by its new Gemini Decision 1 model, which answers up to 1,000 yes or no, multiple-choice, and rubric-scoring questions about one text, image, audio, video, or PDF input in a single pass, at $0.10 per million input tokens with no output tokens billed. On November 12, 2026, Google released Gemini 4 Hydrogen, a fast model for everyday coding and agent work and its upgrade from Gemini 3.8 Flash. It is rolling out to everyone in the Gemini app model menu and in Google Search, free Gemini app users get it through automatic model selection, and the Gemini API price is $1.50 per million input tokens and $7.50 per million output tokens, flat across its 1 million token context window. On Arena's Multimodal Index, launched December 9, 2026 to rank AI agents on real tasks with image and document inputs, Gemini 4 Carbon (High) is third with 1,323 at a median $3.67 per task, about a fifth of the first-place model's cost, and Gemini 4 Neon and Gemini 4 Hydrogen place fourth and ninth on preliminary scores. On December 14, 2026, Google introduced the new Gemini agent, an Agent tab that keeps quick questions, ongoing plans, and background errands in one continuous conversation, with a morning brief and nudges from Gmail and Calendar once you connect them; it shows its progress and checks with you before it acts. It is free and rolling out to people 18 and older with personal Google accounts in the U.S., Canada, Australia, and South Korea on web, Android, iOS, and desktop. On December 15, 2026, Google released Gemini Decision 2, which it says is faster and more accurate than Decision 1, in the Gemini Decisions API in Google AI Studio and in public preview in Gemini for business, at the same $0.10 per million input tokens with no output tokens billed. The same day, Google began rolling out its Lyria 4 music model in the Gemini app as an early preview for eligible Google AI Ultra subscribers, with editing features and broader access to follow.",
+    "description": "Gemini is Google's AI assistant with deep Google ecosystem ties, multimodal understanding, and strong research workflows. On November 10, 2026, Google released Gemini 4 Carbon, its strongest model, built for long, multi-step work such as complex coding and debugging, dense document analysis, and scientific research; it uses more tokens than Gemini 4 Argon to reason and verify, while Argon remains Google's pick for most everyday work. Carbon is rolling out to Google AI Ultra subscribers in the Gemini app, AI Mode in Search, and Google Antigravity, and it is on the Gemini API paid tier at $4 per million input tokens and $20 per million output tokens since December 1, 2026, after an introductory $2 and $10 that ended November 30. On November 11, 2026, Google also introduced the Gemini Decisions API, powered by its new Gemini Decision 1 model, which answers up to 1,000 yes or no, multiple-choice, and rubric-scoring questions about one text, image, audio, video, or PDF input in a single pass, at $0.10 per million input tokens with no output tokens billed. On November 12, 2026, Google released Gemini 4 Hydrogen, a fast model for everyday coding and agent work and its upgrade from Gemini 3.8 Flash. It is rolling out to everyone in the Gemini app model menu and in Google Search, free Gemini app users get it through automatic model selection, and the Gemini API price is $1.50 per million input tokens and $7.50 per million output tokens, flat across its 1 million token context window. On Arena's Multimodal Index, launched December 9, 2026 to rank AI agents on real tasks with image and document inputs, Gemini 4 Carbon (High) is third with 1,323 at a median $3.67 per task, about a fifth of the first-place model's cost, and Gemini 4 Neon and Gemini 4 Hydrogen place fourth and ninth on preliminary scores. On December 14, 2026, Google introduced the new Gemini agent, an Agent tab that keeps quick questions, ongoing plans, and background errands in one continuous conversation, with a morning brief and nudges from Gmail and Calendar once you connect them; it shows its progress and checks with you before it acts. It is free and rolling out to people 18 and older with personal Google accounts in the U.S., Canada, Australia, and South Korea on web, Android, iOS, and desktop. On December 15, 2026, Google released Gemini Decision 2, which it says is faster and more accurate than Decision 1, in the Gemini Decisions API in Google AI Studio and in public preview in Gemini for business, at the same $0.10 per million input tokens with no output tokens billed. The same day, Google began rolling out its Lyria 4 music model in the Gemini app as an early preview for eligible Google AI Ultra subscribers, with editing features and broader access to follow. On December 15, 2026, Google made computer use in the Gemini app for Mac free, in English for personal accounts 18 and older in the U.S., India, Japan, and Korea; it runs tasks across files, apps, and the web in its own virtual display. On December 16, 2026, Gemini Live on mobile moved to the new Gemini Live 1 audio model.",
     "bestFor": [
       "Google Workspace workflows",
       "multimodal research",
@@ -299,10 +299,10 @@
     "rankReason": "Text-to-video, image-to-video, and video editing in one app, on credit plans from $12 a month.",
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-06",
+    "updated": "2026-12-17",
     "added": "2026-10-15",
     "tagline": "AI video generation and editing",
-    "description": "Runway offers generative video and image models plus editing tools for filmmakers, marketers, and creators producing short clips from text or images. Plans are credit-based across Gen-4.5 and partner models, with App Studio and Runway Ads on paid tiers.",
+    "description": "Runway offers generative video and image models plus editing tools for filmmakers, marketers, and creators producing short clips from text or images. Plans are credit-based across Gen-4.5 and partner models, with App Studio and Runway Ads on paid tiers. On December 15, 2026, Runway added Kling 4.5 Preview and 3D modeling in Runway Agent, which turns a product photo, sketch, or prompt into a reusable 3D model you can download. On December 16, it added ACE Music 1.0 on paid plans for songs in any style, exported as mp3, wav, or flac, with chord charts, notation, and MIDI from any song.",
     "bestFor": [
       "text-to-video",
       "image-to-video",
@@ -314,7 +314,7 @@
     "freeTier": false,
     "priceFrom": "from $12/mo",
     "pricingUrl": "https://runway.com/pricing",
-    "priceChecked": "2026-12-12"
+    "priceChecked": "2026-12-17"
   },
   {
     "slug": "claude-code",
@@ -478,7 +478,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-19",
+    "updated": "2026-12-17",
     "added": "2026-11-19",
     "slug": "meta-ai",
     "name": "Meta AI",
@@ -487,7 +487,7 @@
     "freeTier": true,
     "priceFrom": "Free",
     "tagline": "Meta's free AI assistant in its app, on meta.ai, and across WhatsApp, Instagram, and Facebook",
-    "description": "Meta AI is Meta's assistant, built with Muse Spark, a multimodal reasoning model from Meta Superintelligence Labs. It answers questions, drafts text, makes and edits images, searches across sources for research reports, and builds presentations from a prompt, with a Thinking mode for harder questions and voice chat in 13 languages. It works in the Meta AI app, on meta.ai, in WhatsApp, Messenger, Instagram, and Facebook, and with Meta's AI glasses.",
+    "description": "Meta AI is Meta's assistant, built with Muse Spark, a multimodal reasoning model from Meta Superintelligence Labs. It answers questions, drafts text, makes and edits images, searches across sources for research reports, and builds presentations from a prompt, with a Thinking mode for harder questions and voice chat in 13 languages. It works in the Meta AI app, on meta.ai, in WhatsApp, Messenger, Instagram, and Facebook, and with Meta's AI glasses. Since December 16, 2026, image generation and editing in Meta AI run on Muse Image 2, Meta's newest image model.",
     "bestFor": [
       "a free everyday assistant inside WhatsApp and Instagram",
       "quick image creation and photo edits",
@@ -678,24 +678,24 @@
     "rankReason": "A free, open-source coding agent for VS Code and other editors. Bring your own API keys and pay only for model use.",
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-21",
+    "updated": "2026-12-17",
     "added": "2026-10-24",
     "tagline": "Open source coding agent for VS Code, JetBrains, Cursor, Windsurf, the CLI, and desktop",
-    "description": "Cline is an open source AI coding agent that runs in VS Code, JetBrains, Cursor, and Windsurf, plus a CLI and a desktop app. It plans and makes multi-file changes, runs commands, and uses MCP tools, with your own API keys or the Cline provider. Version 4.1.25 (October 16, 2026) began rolling out Cline Cloud sessions, which run a task in a hosted sandbox on a GitHub repo and branch you pick and keep going after you close your editor. It also retries interrupted provider responses up to 3 times and fixes timeouts on long local-model requests.",
+    "description": "Cline is an open source AI coding agent that runs in VS Code, JetBrains, Cursor, and Windsurf, plus a CLI and a desktop app. It plans and makes multi-file changes, runs commands, and uses MCP tools, with your own API keys or the Cline provider. On December 16, 2026, Replit acquired Cline, and the Cline team joined Replit. Cline stays open source under the Apache 2.0 license and keeps working with any model provider you connect, and its latest release checks your hardware, recommends open models that will run on it, and sets them up in one click with no account or API key. The same day Cline closed new account sign-ups, stopped selling Cline credits and ClinePass, and deprecated Cline Cloud tasks; existing credits and ClinePass work until January 15, 2027, when Cline accounts and the Cline provider end.",
     "bestFor": [
       "agentic coding inside VS Code",
       "bring-your-own-key model choice",
       "MCP tool workflows"
     ],
-    "pricingNote": "Free and open source for individual developers; pay only for AI inference with your own keys or Cline credits. Enterprise plan on cline.bot",
-    "strength": "Open source coding agent for VS Code and the terminal; individual developers pay only for inference.",
-    "watchOut": "You pay for AI inference with your own keys or Cline credits; there is a separate Enterprise plan.",
+    "pricingNote": "Free and open source (Apache 2.0); you pay your own model provider, or nothing with a local model. Since December 16, 2026 Cline no longer sells Cline credits or ClinePass; credits and ClinePass already bought work until January 15, 2027, and Cline is contacting enterprise customers about moving off its platform",
+    "strength": "Open source coding agent for VS Code, JetBrains, and the terminal that works with any model provider or a local model.",
+    "watchOut": "Cline accounts, credits, and ClinePass end on January 15, 2027 after the Replit acquisition, so connect your own model provider; tasks that use the Cline provider stop after that date.",
     "freeTier": true,
     "priceFrom": "Free",
     "pricingUrl": "https://cline.bot/pricing",
     "freePlan": true,
     "byoModel": true,
-    "priceChecked": "2026-12-07"
+    "priceChecked": "2026-12-17"
   },
   {
     "slug": "zed",
@@ -787,10 +787,10 @@
     "rank": 29,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-10-26",
+    "updated": "2026-12-17",
     "added": "2026-10-15",
     "tagline": "AI agent that builds and deploys in Replit",
-    "description": "Replit Agent helps you create, run, and deploy apps inside Replit from natural language instructions.",
+    "description": "Replit Agent helps you create, run, and deploy apps inside Replit from natural language instructions. On December 16, 2026, Replit acquired Cline, the open source coding agent, in its largest acquisition so far, to add on-premises agent deployments for enterprises alongside its Cloud Agents.",
     "bestFor": [
       "building apps in Replit",
       "learn-by-building",
@@ -3979,7 +3979,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-22",
+    "updated": "2026-12-17",
     "added": "2026-11-22",
     "slug": "muse-from-meta",
     "name": "Muse from Meta",
@@ -3988,7 +3988,7 @@
     "freeTier": true,
     "priceFrom": "Free",
     "tagline": "Meta personal AI agent that takes actions across your apps, now also in Chrome",
-    "description": "Muse is a personal AI agent from Meta, powered by its Muse Spark model. You tell it what needs doing, in the Muse app on iOS, Android, Mac, and the web or in WhatsApp, and it takes action: managing email and calendars through connectors such as Gmail and Google Calendar, shopping and booking through partner connectors, planning goals, and building custom Spaces such as a trip planner. It runs on Muse Secure VM, a cloud computer that keeps passwords and payment methods out of the agent's view, and asks before sensitive actions such as sending an email or making a purchase. Since November 21, 2026, a Muse from Meta Chrome extension lets it work in your own signed-in browser tabs from the side panel. Muse is available in the US, Canada, and Australia.",
+    "description": "Muse is a personal AI agent from Meta, powered by its Muse Spark model. You tell it what needs doing, in the Muse app on iOS, Android, Mac, and the web or in WhatsApp, and it takes action: managing email and calendars through connectors such as Gmail and Google Calendar, shopping and booking through partner connectors, planning goals, and building custom Spaces such as a trip planner. It runs on Muse Secure VM, a cloud computer that keeps passwords and payment methods out of the agent's view, and asks before sensitive actions such as sending an email or making a purchase. Since November 21, 2026, a Muse from Meta Chrome extension lets it work in your own signed-in browser tabs from the side panel. Muse is available in the US, Canada, and Australia. On December 16, 2026, Meta added image and video creation to Muse, powered by its new Muse Image 2 and Muse Video 2 models: Muse Video 2 makes clips up to 30 seconds with synchronized sound, can extend a clip, and Muse can join clips into a longer multi-scene video. Developers can use both models through the Meta Model API and Muse Code, at $0.08 a second of video and $0.01 an image.",
     "bestFor": [
       "delegating everyday errands to a personal agent",
       "email, calendar, and booking tasks across your apps",
@@ -5627,7 +5627,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-03",
+    "updated": "2026-12-17",
     "added": "2026-12-03",
     "byoModel": false,
     "category": "voice",
@@ -5638,16 +5638,16 @@
     "freePlan": true,
     "priceFrom": "API from $0.75/1M in",
     "pricingUrl": "https://ai.google.dev/gemini-api/docs/pricing",
-    "priceChecked": "2026-12-06",
+    "priceChecked": "2026-12-17",
     "tagline": "Google's real-time voice model for live conversations and voice agents",
-    "description": "Gemini 4 Live is Google's real-time audio model, announced December 2, 2026. Google says it cuts time to first audio by over 3x compared with Gemini 3.8 Live, and it adds an optional higher thinking level, over 2,000 preset voices, custom voice replication, and proactive video. It is rolling out in Gemini Live in the Gemini app and Search Live, and in preview for developers in Google AI Studio, the Gemini Live API, and Antigravity.",
+    "description": "Gemini 4 Live is Google's real-time audio model, announced December 2, 2026. Google says it cuts time to first audio by over 3x compared with Gemini 3.8 Live, and it adds an optional higher thinking level, over 2,000 preset voices, custom voice replication, and proactive video. It is rolling out in Gemini Live in the Gemini app and Search Live, and in preview for developers in Google AI Studio, the Gemini Live API, and Antigravity. On December 16, 2026, Google released Gemini Live 1, the next generation of this model for production voice agents in more than 70 languages, generally available on the Gemini API free and paid tiers at the same token prices, and now behind Gemini Live on mobile in the Gemini app. It also released Gemini Live Duplex 1 in beta, which listens, watches, and talks at the same time, at $0.09 a minute of audio on the paid tier. Google says gemini-4-live stays available with no announced shutdown date.",
     "bestFor": [
       "real-time voice agents",
       "live spoken conversations in apps",
       "voice assistants that can see video"
     ],
     "pricingNote": "Gemini API free tier at no charge; paid tier per 1M tokens: input $0.75 text, $3.00 audio (or $0.005 a minute), $1.00 image and video; output $4.50 text and $12.00 audio (or $0.018 a minute), including thinking tokens; Google Search grounding has 5,000 free requests a month, then $14 per 1,000",
-    "strength": "Google's newest live voice model, with a free API tier and low per-minute audio prices.",
+    "strength": "Google's live voice model for real-time voice agents, with a free API tier and low per-minute audio prices.",
     "watchOut": "It is in preview for developers, custom voice replication needs a Tier 3 Gemini API project, and the speed claims are Google's own.",
     "rank": 219
   },
@@ -5816,22 +5816,22 @@
     "rank": 226,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-10-30",
+    "updated": "2026-12-17",
     "added": "2026-10-30",
     "tagline": "Speech-to-speech voice agent model that acts while the caller talks",
-    "description": "Phonic-1 is a speech-to-speech model from Phonic for voice agents, released October 29, 2026. It hears the caller's audio directly and answers in speech, with under 600 ms from speech in to speech out, and Phonic says it is the only speech-to-speech model that can call tools while the caller is still talking. It handles interruptions and turn-taking on noisy lines, speaks more than 50 languages with switching mid-conversation in the same voice, and pronounces URLs, emails, and codes accurately. You build on it with the API, TypeScript and Python SDKs, a CLI, or a no-code agent builder, and Phonic offers SOC 2 Type II, HIPAA with a BAA, and zero data retention.",
+    "description": "Phonic-1 is a speech-to-speech model from Phonic for voice agents, released October 29, 2026. It hears the caller's audio directly and answers in speech, with under 600 ms from speech in to speech out, and Phonic says it is the only speech-to-speech model that can call tools while the caller is still talking. It handles interruptions and turn-taking on noisy lines, speaks more than 50 languages with switching mid-conversation in the same voice, and pronounces URLs, emails, and codes accurately. You build on it with the API, TypeScript and Python SDKs, a CLI, or a no-code agent builder, and Phonic offers SOC 2 Type II, HIPAA with a BAA, and zero data retention. On November 23, 2026, Phonic released Phonic-1.1 (model ID phonic-1.1), which it says has more natural turn-taking, stronger reasoning, and more natural speech than Phonic-1, and which led the Artificial Analysis Speech to Speech Index that day by Phonic's account.",
     "bestFor": [
       "phone voice agents that call tools",
       "multilingual customer support calls",
       "natural turn-taking on noisy lines"
     ],
-    "pricingNote": "One price per minute starting at $0.07, with no LLM pass-through or per-token charges",
+    "pricingNote": "One price per minute with no LLM pass-through or per-token charges: Starter is $0.07 a minute with $30 in free credits every month; Pro is $0.065 a minute with a $200 monthly minimum; Enterprise is custom; silence over 10 seconds is billed at a 95% discount",
     "strength": "Speech-to-speech voice agent model that acts while the caller talks, with one price per minute and no LLM pass-through charges.",
-    "watchOut": "No free plan is listed; the starting price is $0.07 per minute.",
+    "watchOut": "There is no free plan, though Starter includes $30 in free credits a month; after that it is $0.07 per minute.",
     "freeTier": false,
     "priceFrom": "from $0.07/min",
     "pricingUrl": "https://phonic.ai/pricing",
-    "priceChecked": "2026-12-06"
+    "priceChecked": "2026-12-17"
   },
   {
     "slug": "zapier",
@@ -6209,7 +6209,7 @@
     "rank": 241,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-01",
+    "updated": "2026-12-17",
     "added": "2026-10-15",
     "tagline": "AI writing and Q&A inside Notion",
     "description": "Notion AI drafts, summarizes, and answers questions over your Notion workspace content.",
@@ -6218,20 +6218,20 @@
       "meeting summaries",
       "drafting in Notion"
     ],
-    "pricingNote": "Free and Plus plans include a trial of Notion AI; the Business plan, from $20 per member a month, adds Notion Agent, AI Meeting Notes, and Enterprise Search (beta); yearly billing saves up to 20%; Custom Agents use Notion credits at $10 per 1,000",
+    "pricingNote": "Free and Plus plans include a trial of Notion AI; the Business plan, from $20 per member a month, adds Notion Agent, AI Meeting Notes, and Enterprise Search (beta); yearly billing saves up to 20%; each Business seat includes 1,500 Standard and 500 Select AI credits a month; Custom Agents and extra AI use draw on Notion credits at $10 per 1,000 a month ($13 per 1,000 as annual credits)",
     "strength": "AI writing and Q&A inside Notion, including Notion Agent, AI Meeting Notes, and Enterprise Search on Business.",
     "watchOut": "Free and Plus only include a trial of Notion AI; Agent, meeting notes, and Enterprise Search are on the Business plan from $20 per member a month.",
     "freeTier": false,
     "priceFrom": "from $20/mo",
     "pricingUrl": "https://www.notion.com/pricing",
-    "priceChecked": "2026-12-06"
+    "priceChecked": "2026-12-17"
   },
   {
     "featured": false,
     "affiliate": false,
     "updated": "2026-11-24",
     "added": "2026-11-24",
-    "priceChecked": "2026-12-06",
+    "priceChecked": "2026-12-17",
     "category": "writing",
     "slug": "prowritingaid",
     "name": "ProWritingAid",
@@ -6283,7 +6283,7 @@
     "affiliate": false,
     "updated": "2026-11-24",
     "added": "2026-11-24",
-    "priceChecked": "2026-12-06",
+    "priceChecked": "2026-12-17",
     "category": "writing",
     "slug": "wordtune",
     "name": "Wordtune",
@@ -6316,7 +6316,7 @@
     "freeTier": true,
     "priceFrom": "from $12/mo",
     "pricingUrl": "https://jenni.ai/pricing",
-    "priceChecked": "2026-12-06",
+    "priceChecked": "2026-12-17",
     "tagline": "AI writing assistant for academic papers and citations",
     "description": "Jenni is an AI writing assistant aimed at students and researchers. The Free plan is $0. Plus is $12 a month, and Pro is $29 a month, with more writing and citation help on the paid plans.",
     "bestFor": [
@@ -6341,7 +6341,7 @@
     "freeTier": false,
     "priceFrom": "from $24/mo",
     "pricingUrl": "https://www.copy.ai/prices",
-    "priceChecked": "2026-12-06",
+    "priceChecked": "2026-12-17",
     "tagline": "GTM AI for chat, workflows, and sales copy",
     "description": "Copy.ai is a go-to-market writing and workflow tool. The Chat plan is for small teams that want unlimited words in chat and access to OpenAI, Anthropic, and Gemini models. Higher plans add workflow credits and more seats.",
     "bestFor": [
@@ -6377,7 +6377,7 @@
     "freeTier": false,
     "priceFrom": "from $59/mo",
     "pricingUrl": "https://www.jasper.ai/pricing",
-    "priceChecked": "2026-12-06"
+    "priceChecked": "2026-12-17"
   },
   {
     "featured": false,
@@ -6493,7 +6493,7 @@
     "rank": 252,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-12",
+    "updated": "2026-12-17",
     "added": "2026-10-15",
     "tagline": "AI music and song generation",
     "description": "Suno generates full songs with vocals and instrumentals from text prompts for creators and hobbyists.",
@@ -6502,13 +6502,13 @@
       "music ideation",
       "vocal demos"
     ],
-    "pricingNote": "Free plan with no commercial rights; Pro $10 a month ($8 billed yearly) and Premier $30 a month ($24 billed yearly) add commercial use rights and the v6 models",
+    "pricingNote": "Free plan with no commercial rights; Pro $10 a month ($8 billed yearly) and Premier $30 a month ($24 billed yearly) add commercial use rights and the v6 models; Platinum is $120 a month ($100 billed yearly) with visuals for your songs and the most credits",
     "strength": "AI music and song generation.",
     "watchOut": "The free plan has no commercial rights; Pro and Premier add commercial use rights and the v6 models.",
     "freeTier": true,
     "priceFrom": "from $10/mo",
     "pricingUrl": "https://suno.com/pricing",
-    "priceChecked": "2026-12-06"
+    "priceChecked": "2026-12-17"
   },
   {
     "featured": false,
@@ -6733,7 +6733,7 @@
     "freeTier": true,
     "priceFrom": "from $19/mo",
     "pricingUrl": "https://www.firecrawl.dev/pricing",
-    "priceChecked": "2026-12-06",
+    "priceChecked": "2026-12-17",
     "type": "infrastructure"
   },
   {

@@ -39,7 +39,7 @@ test('hub lists every alternatives page and each page lists same-category tools 
     const list = g.find((n) => n['@type'] === 'ItemList').itemListElement.map((x) => x.url.split('/tool/')[1])
     const expected = tools.filter((x) => x.category === t.category && x.slug !== slug).sort((a, b) => a.rank - b.rank).slice(0, 10).map((x) => x.slug)
     assert.deepEqual(list, expected, p)
-    const dates = [t, ...expected.map((s) => bySlug[s])].flatMap((x) => [x.updated, x.priceChecked]).filter(Boolean).concat('2026-11-19')
+    const dates = [t, ...expected.map((s) => bySlug[s])].flatMap((x) => [x.updated, x.priceChecked]).filter(Boolean).concat('2026-12-17') // SECTION_DATES['/alternatives'], bumped 2026-12-17 for the dated price table
     assert.equal(g[0].dateModified, dates.sort().at(-1), p)
   }
 })
