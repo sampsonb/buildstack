@@ -365,7 +365,7 @@ const SECTION_DATES = {
   '/vs/cursor-vs-windsurf': '2026-12-11',
   '/vs/runway-vs-kling': '2026-12-11',
   '/vs/midjourney-vs-ideogram': '2026-12-11',
-  '/alternatives': '2026-12-17',
+  '/alternatives': '2026-12-18',
   '/price-changes': '2026-12-14',
   '/pricing': '2026-11-26',
 }
@@ -3306,6 +3306,9 @@ app.get('/alternatives/cursor', (c) => {
   if (!cursor) return c.notFound()
   const faq = cursorAltFaq(d)
   const link = (t) => `<a href="/tool/${esc(t.slug)}">${esc(t.name)}</a>`
+  const checked = (x) => x.pricingUrl && x.priceChecked ? esc(fmtDate(x.priceChecked)) : 'Not yet checked'
+  const src = (x) => x.pricingUrl ? pricingLink(x, 'Official pricing') : 'No official page linked'
+  const priceLine = altPriceLine(cursor)
   const rl = (s) => { const t = find(s); return t ? `${link(t)} (#${t.rank})` : '' }
   const rt = (s) => { const t = find(s); return t ? `${t.name} (#${t.rank})` : '' }
   const top = list[0]
@@ -3324,17 +3327,18 @@ app.get('/alternatives/cursor', (c) => {
     <div class="meta"><a class="tag" href="/category/coding">Coding</a><span class="tag">Guide</span></div>
     <h1>Best Cursor Alternatives in 2026, Sorted by How You Code</h1>
     <p><strong>Short answer:</strong> ${link(cursor)} is #${cursor.rank} overall on ${NAME}, so every alternative here ranks below it. ${shortHtml}. Pick by how you work, not by one overall winner.</p>
+    ${priceLine}
     <p class="muted">Last updated: ${fmtDate(PD)} · ${list.length} alternatives · <a href="/methodology">How we rank</a> · Edited by <a href="/about">Sampson Brueher</a></p>
   </section>
   <section class="section">
     <h2>Cursor alternatives at a glance</h2>
     <div class="panel" style="overflow-x:auto;padding:.5rem">
       <table class="cmp">
-        <thead><tr><th>Tool</th><th>Rank</th><th>Type</th><th>Best for</th><th>Pricing note</th></tr></thead>
-        <tbody>${list.map((t) => `<tr><td>${link(t)}</td><td>#${t.rank}</td><td>${esc(CURSOR_ALT_TYPES[t.slug] || '')}</td><td>${esc((t.bestFor || [])[0] || '')}</td><td>${esc(t.pricingNote || 'See official site')}</td></tr>`).join('')}</tbody>
+        <thead><tr><th>Tool</th><th>Rank</th><th>Type</th><th>Best for</th><th>Pricing note</th><th>Official source</th><th>Price checked</th></tr></thead>
+        <tbody>${list.map((t) => `<tr><td>${link(t)}</td><td>#${t.rank}</td><td>${esc(CURSOR_ALT_TYPES[t.slug] || '')}</td><td>${esc((t.bestFor || [])[0] || '')}</td><td>${esc(t.pricingNote || 'See official site')}${priceChangeLink(t)}</td><td>${src(t)}</td><td>${checked(t)}</td></tr>`).join('')}</tbody>
       </table>
     </div>
-    <p class="muted" style="font-size:.88rem">Pricing notes are short summaries from each tool's listing. Check the official site for current prices.</p>
+    <p class="muted" style="font-size:.88rem">Pricing notes are short summaries from each tool's listing. A date means every price in that listing matched the official pricing page on that day; "Not yet checked" means we have not matched it yet, so confirm on the official site. Changes we find go in the <a href="${PRICE_PATH}">AI price changes log</a>.</p>
   </section>
   <section class="section">
     <h2>Pick by how you work</h2>

@@ -26,7 +26,7 @@ test('Dec 17 release watch facts on existing listings, names and slugs untouched
   const names = { cline: 'Cline', 'gemini-4-live': 'Gemini 4 Live', 'phonic-1': 'Phonic-1', 'muse-from-meta': 'Muse from Meta' }
   for (const [s, n] of Object.entries(names)) assert.equal(by[s].name, n, s)
   for (const s of ['cline', 'replit-agent', 'gemini-4-live', 'gemini', 'muse-from-meta', 'meta-ai', 'runway', 'claude', 'phonic-1', 'suno', 'notion-ai']) {
-    assert.equal(by[s].updated, '2026-12-17', s)
+    assert.equal(by[s].updated, ['claude', 'runway'].includes(s) ? '2026-12-18' : '2026-12-17', s)
     const html = await get('/tool/' + s)
     assert.ok(!html.includes('\u2014'), s) // em dash; an aria-hidden en dash placeholder is in an existing table
   }

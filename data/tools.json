@@ -36,10 +36,10 @@
     "rankReason": "Our pick for long documents, careful writing, and coding help. Its top model leads Arena's index for agents on images and documents. Free plan to start.",
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-17",
+    "updated": "2026-12-18",
     "added": "2026-10-15",
     "tagline": "Anthropic assistant for reasoning, writing, and code",
-    "description": "Claude is Anthropic's AI assistant known for long-context analysis, careful writing, and strong coding help across chat and projects. On November 9, 2026, Anthropic released Claude Fable 5.2, its most capable model for demanding technical work in coding, finance, and the sciences. Fable 5.2 has a 1M-token context window, generates output up to 30% faster than Fable 5.1, and costs less on the API at $8 per million input tokens and $40 per million output tokens (down from $10 and $50). In the Claude apps it is available on the paid Pro, Max, Ultra, Team, and Enterprise plans from the model picker, and it is also in Claude Code and Cowork. On November 10, 2026, Anthropic added Claude Whiteboards (a shared board Claude turns into timelines and action items) and Claude Sheets (spreadsheets with tabs, formulas, and drop-downs that Claude builds and edits with you) in beta on all paid plans, made Claude Data generally available, and launched Claude Meetings in beta on Team and Enterprise plans, which adds Claude to Google Meet calls as a visible participant. On Arena's Multimodal Index, launched December 9, 2026 to rank AI agents on real tasks with image and document inputs, Claude Fable 5.2 (Max) is first with a score of 1,449, 71 points ahead of Claude Opus 5.5 (Max), though it is also the costliest model there at a median $18.97 per task. On December 14, 2026, Anthropic added Home Screen widgets in beta to the Claude app on Pro, Max, and Ultra plans: you describe a widget in a chat and Claude builds it, and each widget can use one connected app or websites you approve. They need iOS or iPadOS 26.4 or later, or Android 12 or later, and making widgets and their requests to Claude count toward your usage limits. On December 16, 2026, Anthropic let you save style feedback on email drafts in Claude for Outlook (generally available on paid plans since November 17) and added recurring meetings, redesigned redlining in Claude for Word, and sped up deck building in Claude for PowerPoint.",
+    "description": "Claude is Anthropic's AI assistant known for long-context analysis, careful writing, and strong coding help across chat and projects. On November 9, 2026, Anthropic released Claude Fable 5.2, its most capable model for demanding technical work in coding, finance, and the sciences. Fable 5.2 has a 1M-token context window, generates output up to 30% faster than Fable 5.1, and costs less on the API at $8 per million input tokens and $40 per million output tokens (down from $10 and $50). In the Claude apps it is available on the paid Pro, Max, Ultra, Team, and Enterprise plans from the model picker, and it is also in Claude Code and Cowork. On November 10, 2026, Anthropic added Claude Whiteboards (a shared board Claude turns into timelines and action items) and Claude Sheets (spreadsheets with tabs, formulas, and drop-downs that Claude builds and edits with you) in beta on all paid plans, made Claude Data generally available, and launched Claude Meetings in beta on Team and Enterprise plans, which adds Claude to Google Meet calls as a visible participant. On Arena's Multimodal Index, launched December 9, 2026 to rank AI agents on real tasks with image and document inputs, Claude Fable 5.2 (Max) is first with a score of 1,449, 71 points ahead of Claude Opus 5.5 (Max), though it is also the costliest model there at a median $18.97 per task. On December 14, 2026, Anthropic added Home Screen widgets in beta to the Claude app on Pro, Max, and Ultra plans: you describe a widget in a chat and Claude builds it, and each widget can use one connected app or websites you approve. They need iOS or iPadOS 26.4 or later, or Android 12 or later, and making widgets and their requests to Claude count toward your usage limits. On December 16, 2026, Anthropic let you save style feedback on email drafts in Claude for Outlook (generally available on paid plans since November 17) and added recurring meetings, redesigned redlining in Claude for Word, and sped up deck building in Claude for PowerPoint. On December 17, 2026, Anthropic made Claude Motion generally available on Team and Enterprise plans for turning charts, text, shapes, and images into editable code-built animations (enabling by default on Enterprise January 6, 2027), and began rolling out quick write in beta in Claude Desktop on macOS, Windows, and Linux (X11) for Free, Pro, Max, and Ultra plans so you can dictate directly into other apps at your cursor.",
     "bestFor": [
       "long document and PDF analysis",
       "nuanced writing and emails",
@@ -51,7 +51,7 @@
     "freeTier": true,
     "priceFrom": "from $20/mo",
     "pricingUrl": "https://claude.com/pricing",
-    "priceChecked": "2026-12-06",
+    "priceChecked": "2026-12-18",
     "plans": [
       {
         "name": "Free",
@@ -273,10 +273,10 @@
     "rankReason": "Natural-sounding voiceovers, voice cloning, and dubbing in many languages. The free plan is for personal use only.",
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-12",
+    "updated": "2026-12-18",
     "added": "2026-10-15",
     "tagline": "AI voice synthesis and cloning",
-    "description": "ElevenLabs creates natural text-to-speech, voice clones, and dubbing for podcasts, products, and video. On November 10, 2026, ElevenLabs launched Scribe v3, its most accurate speech to text model for recorded audio, which it says makes 27% fewer word errors than Scribe v2 across 102 languages and has the lowest speaker-labeling error of the models it tested, plus Scribe v3 Live for real-time audio, which adds speaker labels to live transcription for the first time and improves turn detection for voice agents. Both are the default in the ElevenLabs app and are in the ElevenLabs API at $0.20 per hour for Scribe v3 and $0.22 per hour for Scribe v3 Live.",
+    "description": "ElevenLabs creates natural text-to-speech, voice clones, and dubbing for podcasts, products, and video. On November 10, 2026, ElevenLabs launched Scribe v3, its most accurate speech to text model for recorded audio, which it says makes 27% fewer word errors than Scribe v2 across 102 languages and has the lowest speaker-labeling error of the models it tested, plus Scribe v3 Live for real-time audio, which adds speaker labels to live transcription for the first time and improves turn detection for voice agents. Both are the default in the ElevenLabs app and are in the ElevenLabs API at $0.20 per hour for Scribe v3 and $0.22 per hour for Scribe v3 Live. On December 17, 2026, ElevenLabs launched Eleven Lipsync, its first lip sync model, which takes a source video and a new audio track and syncs each active speaker to the new audio; it is available in ElevenAPI, ElevenCreative, and ElevenLabs hosted MCP alongside Eleven Dubbing v2.5.",
     "bestFor": [
       "realistic voiceovers",
       "podcast narration",
@@ -288,7 +288,7 @@
     "freeTier": true,
     "priceFrom": "from $6/mo",
     "pricingUrl": "https://elevenlabs.io/pricing",
-    "priceChecked": "2026-12-12"
+    "priceChecked": "2026-12-18"
   },
   {
     "slug": "runway",
@@ -299,10 +299,10 @@
     "rankReason": "Text-to-video, image-to-video, and video editing in one app, on credit plans from $12 a month.",
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-17",
+    "updated": "2026-12-18",
     "added": "2026-10-15",
     "tagline": "AI video generation and editing",
-    "description": "Runway offers generative video and image models plus editing tools for filmmakers, marketers, and creators producing short clips from text or images. Plans are credit-based across Gen-4.5 and partner models, with App Studio and Runway Ads on paid tiers. On December 15, 2026, Runway added Kling 4.5 Preview and 3D modeling in Runway Agent, which turns a product photo, sketch, or prompt into a reusable 3D model you can download. On December 16, it added ACE Music 1.0 on paid plans for songs in any style, exported as mp3, wav, or flac, with chord charts, notation, and MIDI from any song.",
+    "description": "Runway offers generative video and image models plus editing tools for filmmakers, marketers, and creators producing short clips from text or images. Plans are credit-based across Gen-4.5 and partner models, with App Studio and Runway Ads on paid tiers. On December 15, 2026, Runway added Kling 4.5 Preview and 3D modeling in Runway Agent, which turns a product photo, sketch, or prompt into a reusable 3D model you can download. On December 16, it added ACE Music 1.0 on paid plans for songs in any style, exported as mp3, wav, or flac, with chord charts, notation, and MIDI from any song. On December 18, 2026, Runway also added Seedance 2.6.",
     "bestFor": [
       "text-to-video",
       "image-to-video",
@@ -1011,7 +1011,7 @@
     "freeTier": true,
     "priceFrom": "See pricing",
     "pricingUrl": "https://support.google.com/notebooklm/answer/16213268",
-    "priceChecked": "2026-11-21"
+    "priceChecked": "2026-12-18"
   },
   {
     "featured": false,
@@ -1657,7 +1657,7 @@
     "rank": 63,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-05",
+    "updated": "2026-12-18",
     "added": "2026-10-15",
     "tagline": "Black Forest Labs image models for generation and editing",
     "description": "FLUX is the Black Forest Labs family of image models for text to image and image editing, available in BFL Image Studio, the BFL API, and through partners. FLUX 3.1 Image, released December 3, 2026, generates or edits a 1-megapixel image in about 3 seconds and up to 16 megapixels in under 15 seconds, adds mask-based editing and hex color control, and keeps people and products consistent across multiple reference images. Companies can also license the weights to fine-tune and self-host.",
@@ -1666,13 +1666,13 @@
       "API image generation",
       "product visuals"
     ],
-    "pricingNote": "Pay as you go with no subscriptions or seat fees, priced per image by model and resolution: FLUX 3.1 Image Fast from $0.015 and Quality from $0.03 per image at 1K (a 50% launch discount runs until December 17, 2026), FLUX 3 Image from $0.041 at 768 x 768, and FLUX 3 Image Klein from $0.008; licenses for self-hosting the open weights are sold separately",
+    "pricingNote": "Pay as you go with no subscriptions or seat fees, priced per image by model and resolution: FLUX 3.1 Image Fast from $0.015 and Quality from $0.03 per image at 1K (25% off until December 31, 2026, after the 50% launch discount ended December 17), FLUX 3 Image from $0.041 at 768 x 768, and FLUX 3 Image Klein from $0.008; licenses for self-hosting the open weights are sold separately",
     "strength": "Black Forest Labs image models with the same pay-as-you-go price in the API and the Playground, and no seat fees.",
     "watchOut": "Price is per image by model and resolution; licenses for self-hosting the open weights are sold separately.",
     "freeTier": false,
     "priceFrom": "from $0.008/img",
     "pricingUrl": "https://bfl.ai/pricing",
-    "priceChecked": "2026-12-08"
+    "priceChecked": "2026-12-18"
   },
   {
     "featured": false,
@@ -1730,7 +1730,7 @@
     "rank": 66,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-10-20",
+    "updated": "2026-12-18",
     "added": "2026-10-20",
     "tagline": "Fast image editing that keeps products and characters consistent",
     "description": "Krea 3 is Krea's new image editing and generation model, released October 15, 2026, with its API opened to every workspace on October 19. Most edits finish in under 8 seconds at native 2K, it takes up to 6 reference images per edit, and it keeps products, labels, logos, characters, and text intact while changing the rest of the scene. It is the default image model in the Krea app and is also served through partners like fal, Replicate, Together AI, and OpenRouter.",
@@ -1739,12 +1739,13 @@
       "consistent characters across images",
       "precise edits from plain-language instructions"
     ],
-    "pricingNote": "Free Krea plan with a daily compute allowance; paid Basic, Pro, and Max plans on krea.ai; API $0.06 per 2K image and $0.03 per 1K image",
+    "pricingNote": "Free plan at $0 a month with 100 units a day; paid plans on krea.ai/pricing list Basic at $9 a month ($5 a month billed yearly), Pro at $42 ($21 yearly), Max at $140 ($42 yearly), and Business at $200 ($96 yearly for up to 50 seats); API $0.06 per 2K image and $0.03 per 1K image",
     "strength": "Fast image editing that keeps products and characters consistent.",
     "watchOut": "Paid plan prices are on krea.ai; the API is $0.06 per 2K image and $0.03 per 1K image.",
     "freeTier": true,
-    "priceFrom": "See pricing",
-    "pricingUrl": "https://www.krea.ai/pricing"
+    "priceFrom": "from $5/mo",
+    "pricingUrl": "https://www.krea.ai/pricing",
+    "priceChecked": "2026-12-18"
   },
   {
     "slug": "seedream-5-5",
@@ -2090,7 +2091,7 @@
     "freeTier": false,
     "priceFrom": "from $10.50/mo",
     "pricingUrl": "https://picsart.com/pricing",
-    "priceChecked": "2026-12-02",
+    "priceChecked": "2026-12-18",
     "tagline": "Photo and design editor with AI tools and a Pro plan",
     "description": "Picsart is a photo and design editor with AI tools for images. The pricing page lists Pro as the starting paid plan, and Ultra above it. A lasting free plan is not clearly listed on that page today.",
     "bestFor": [
@@ -2469,10 +2470,10 @@
     "rank": 95,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-10-23",
+    "updated": "2026-12-18",
     "added": "2026-10-23",
     "tagline": "ByteDance Seed video model with audio and 30-second takes",
-    "description": "Seedance 2.5 is the video creation model from ByteDance's Seed team. It generates audio and video together in clips of up to 30 seconds per pass, supports multiple rounds of extension for multi-minute stories, takes up to 30 images, 10 video clips, and 10 audio clips as references in one pass, and offers timestamp-level editing plus green screen and camera perspective edits. It is available in Jimeng AI and Doubao, with API access through BytePlus ModelArk.",
+    "description": "Seedance 2.5 is the video creation model from ByteDance's Seed team. It generates audio and video together in clips of up to 30 seconds per pass, supports multiple rounds of extension for multi-minute stories, takes up to 30 images, 10 video clips, and 10 audio clips as references in one pass, and offers timestamp-level editing plus green screen and camera perspective edits. It is available in Jimeng AI and Doubao, with API access through BytePlus ModelArk. ByteDance has since released Seedance 2.6 (dreamina-seedance-2-6-261215) on BytePlus ModelArk and Runway, supporting text, image, video, and audio inputs for clips up to 30 seconds at 720p, 1080p, or 4K with improved fast-paced action and prompt following.",
     "bestFor": [
       "longer AI video with synced audio",
       "reference-driven shots and characters",
@@ -2612,7 +2613,8 @@
     "watchOut": "The 50% API Club launch discount and 15 free API Club generations a day ended November 5, 2026.",
     "freeTier": true,
     "priceFrom": "from $10/mo",
-    "pricingUrl": "https://pika.art/pricing"
+    "pricingUrl": "https://pika.art/pricing",
+    "priceChecked": "2026-12-18"
   },
   {
     "slug": "heygen",
@@ -3289,7 +3291,7 @@
     "rank": 127,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-10-21",
+    "updated": "2026-12-18",
     "added": "2026-10-21",
     "tagline": "Explorable 3D scenes, ready-to-animate characters, and motion in seconds",
     "description": "JST-2 is Viggle's physics-native world foundation model, released October 19, 2026. It generates explorable 3D scenes in about one second, turns a single image into an animation-ready 3D character with no separate rigging or skinning step, and creates full-body motion from text or video. Scenes are decoded into 3D Gaussian splats that play back in the browser. It is free to try in Viggle's PINOC app and available through the Viggle API and the PINOC MCP server.",
@@ -3298,12 +3300,13 @@
       "animation-ready characters from one image",
       "full-body motion from text or video"
     ],
-    "pricingNote": "Free trials in PINOC on viggle.ai; API starts with 100 free credits",
+    "pricingNote": "Free Viggle AI plan with daily credits (no commercial use); Pro is $9.99 a month ($7.99 a month billed yearly, 80 credits), Pro Plus $19.99 ($15.99 yearly, 200 credits), and Max $79.99 ($63.99 yearly, 800 credits); PINOC starts from $10.39 a month; API is $0.01 per credit with 100 free credits",
     "strength": "Physics-native model for explorable 3D scenes, animation-ready characters from one image, and full-body motion.",
     "watchOut": "Access is listed as free trials in PINOC and 100 free API credits to start, not a lasting free plan.",
     "freeTier": false,
-    "priceFrom": "See pricing",
-    "pricingUrl": "https://viggle.ai/pricing"
+    "priceFrom": "from $7.99/mo",
+    "pricingUrl": "https://viggle.ai/pricing",
+    "priceChecked": "2026-12-18"
   },
   {
     "slug": "pine-drama-studio",
@@ -4841,7 +4844,7 @@
     "freeTier": false,
     "priceFrom": "from $0.99/outcome",
     "pricingUrl": "https://www.intercom.com/pricing",
-    "priceChecked": "2026-11-20",
+    "priceChecked": "2026-12-18",
     "tagline": "AI customer support agent for chat, email, and voice, on Intercom or your existing helpdesk",
     "description": "Intercom Fin is a customer support agent that answers questions and takes actions across chat, email, voice, and other channels. You train it on your help center, website, or connected docs, add procedures and integrations, and hand off to a human when needed. It works natively in Intercom and can also run on helpdesks such as Salesforce, HubSpot, and Freshdesk. Intercom prices Fin at $0.99 per successful outcome, and Intercom helpdesk plans also charge per seat.",
     "bestFor": [
