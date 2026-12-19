@@ -1884,10 +1884,16 @@ app.get('/category/:slug', (c) => {
   if (!cat) return c.notFound()
   const list = tools().filter((t) => t.category === slug)
   const PD = pageDate(`/category/${slug}`)
+  const top = list[0]
+  const freeCount = list.filter(hasFreePlan).length
+  const catPriceLead = top
+    ? `<p class="price-lead"><strong>Top pick:</strong> <a href="/tool/${esc(top.slug)}">${esc(top.name)}</a> (#${top.rank} overall), ${esc(top.priceFrom || 'see pricing')}${hasFreePlan(top) ? ', free plan' : ''}${top.pricingUrl && top.priceChecked ? `, checked ${esc(fmtDate(top.priceChecked))}` : ''}${top.pricingUrl ? ` (${pricingLink(top, 'official pricing')})` : ''}. ${freeCount} of ${list.length} ${esc(cat.label.toLowerCase())} tools offer a free plan.</p>`
+    : ''
   const body = `
   <section class="hero">
     <h1>${esc(cat.label)}</h1>
     <p>${esc(cat.blurb)}</p>
+    ${catPriceLead}
     ${slug === 'coding' ? '<p class="muted">Want the full comparison? See the <a href="/best/ai-coding-assistant">best AI coding assistants, ranked</a>.</p>' : ''}
     ${slug === 'coding' ? '<p class="muted">Switching editors? See the <a href="/alternatives/cursor">best Cursor alternatives, sorted by how you code</a>. New to coding? See the <a href="/best/ai-coding-agent-for-beginners">best AI coding agents for beginners</a>.</p>' : ''}
     ${slug === 'agents' ? '<p class="muted">Comparing agent builders and automation tools? See the <a href="/best/ai-agent-builder">best AI agent builders and automation tools</a>.</p>' : ''}
