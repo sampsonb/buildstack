@@ -3158,6 +3158,10 @@ app.get(`${PRICE_LIST_PATH}/:slug`, (c) => {
   const PD = pageDate(path)
   const all = priceListTools(l)
   const list = all.slice(0, PRICE_LIST_MAX)
+  const top = list[0]
+  const priceLead = top
+    ? `<p class="price-lead"><strong>Top pick:</strong> <a href="/tool/${esc(top.slug)}">${esc(top.name)}</a> (#${top.rank} overall), ${esc(top.priceFrom || 'see pricing')}${hasFreePlan(top) ? ', free plan' : ''}${top.pricingUrl && top.priceChecked ? `, checked ${esc(fmtDate(top.priceChecked))}` : ''}${top.pricingUrl ? ` (${pricingLink(top, 'official pricing')})` : ''}. ${all.length} checked ${all.length === 1 ? 'tool matches' : 'tools match'} this list.</p>`
+    : ''
   const title = `${l.name}, with checked prices | ${NAME}`
   const description = `${l.name}, in ${NAME} rank order. Only tools whose prices matched the official pricing page are listed, each with its starting price, the day we checked it, and the official link. ${all.length} checked ${all.length === 1 ? 'tool matches' : 'tools match'}.`
   const body = `
@@ -3166,6 +3170,7 @@ app.get(`${PRICE_LIST_PATH}/:slug`, (c) => {
     <div class="meta"><span class="tag">Pricing</span></div>
     <h1>${esc(l.name)}</h1>
     <p>${esc(l.intro)}</p>
+    ${priceLead}
     <p class="muted">Last updated: ${fmtDate(PD)} · Prices checked against official pages · <a href="${PRICE_PATH}">AI price changes log</a> · <a href="${PRICE_PATH}/rss.xml">RSS feed</a> · Edited by <a href="/about">Sampson Brueher</a></p>
   </section>
   ${priceListBody(l, list, all)}

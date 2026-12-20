@@ -460,7 +460,7 @@
     "category": "writing",
     "freeTier": true,
     "priceFrom": "Free",
-    "priceChecked": "2026-12-06",
+    "priceChecked": "2026-12-20",
     "pricingUrl": "https://mistral.ai/pricing/",
     "tagline": "Mistral's AI assistant for work, chat, and coding, renamed from Le Chat",
     "description": "Mistral Vibe is the new name, since August 12, 2026, for Mistral's Le Chat assistant, with the same web address, accounts, and conversations. It has three modes: Vibe Work for multi-step tasks across your apps and tools, Vibe Chat for turn-based conversation, and Vibe Code for coding in a terminal, VS Code, or the web. Mistral lists 100+ connectors, image generation and editing, web search, and deep research reports on its plans. On December 17, 2026, Mistral added Mistral 5 Flash and Mistral 5 Nano (Public Preview) to Mistral Vibe for all paid plans.",
@@ -2186,7 +2186,7 @@
     ],
     "pricingNote": "Topaz for Web Image is $19 a month or $199 a year; Topaz Studio with every app is $79 a month or $499 a year; Studio Pro is $799 a year; single desktop apps from $29 a month or $149 a year (Gigapixel); the earlier limited-time sale has ended; personal plans allow commercial use only for organizations under $1M in annual revenue, and Pro licenses cover larger organizations",
     "strength": "AI upscaling and photo repair, now with the all-in-one Wonder 4 model.",
-    "watchOut": "The $12 a month web image price is a limited-time sale (normally $19); personal commercial use is only for organizations under $1M in annual revenue.",
+    "watchOut": "Topaz for Web Image is $19 a month (desktop apps start at $29 a month); personal commercial use is only for organizations under $1M in annual revenue.",
     "freeTier": false,
     "priceFrom": "from $19/mo",
     "pricingUrl": "https://www.topazlabs.com/pricing",
@@ -2205,8 +2205,8 @@
     "freeTier": true,
     "freePlan": true,
     "priceFrom": "Free",
-    "pricingUrl": null,
-    "priceChecked": null,
+    "pricingUrl": "https://github.com/xinntao/Real-ESRGAN",
+    "priceChecked": "2026-12-20",
     "tagline": "Free open-source image and video upscaler you run yourself",
     "description": "Real-ESRGAN is an open-source model for upscaling and restoring photos, illustrations, anime, and video frames, usually by 4x. It ships portable command-line apps for Windows, Linux, and macOS that run on most GPUs, a Python package, and an anime video model, and many other apps build on it.",
     "bestFor": [
@@ -2534,8 +2534,8 @@
     "freeTier": true,
     "freePlan": true,
     "priceFrom": "Free",
-    "pricingUrl": null,
-    "priceChecked": null,
+    "pricingUrl": "https://github.com/Wan-Video/Wan2.2",
+    "priceChecked": "2026-12-20",
     "tagline": "Open-weight video models from the Wan team, including a 5B model for one GPU",
     "description": "Wan2.2 is a family of open-weight video generation models from the Wan team, released July 28, 2025 with inference code and weights on GitHub and Hugging Face. It includes text-to-video and image-to-video models with a mixture-of-experts design (A14B), a 5B model that makes 720p video at 24fps on a consumer GPU like an RTX 4090, speech-to-video (S2V-14B), and character animation and replacement (Animate-14B). It runs in ComfyUI and Diffusers.",
     "bestFor": [
@@ -2561,8 +2561,8 @@
     "freeTier": true,
     "freePlan": true,
     "priceFrom": "Free",
-    "pricingUrl": null,
-    "priceChecked": null,
+    "pricingUrl": "https://github.com/Lightricks/LTX-2",
+    "priceChecked": "2026-12-20",
     "tagline": "Open-weight video model from Lightricks with sound, successor to LTX-Video",
     "description": "LTX-2.5 is the latest open-weight video model from Lightricks, released August 11, 2026. It replaces the original LTX-Video (v0.9.x) and LTX-2, and generates video with synchronized audio, including multi-shot clips, from text or images. The inference code and a LoRA trainer are on GitHub, the weights are on Hugging Face, and it also runs in ComfyUI.",
     "bestFor": [
@@ -2588,8 +2588,8 @@
     "freeTier": true,
     "freePlan": true,
     "priceFrom": "Free",
-    "pricingUrl": null,
-    "priceChecked": null,
+    "pricingUrl": "https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5",
+    "priceChecked": "2026-12-20",
     "tagline": "Tencent's open-weight text and image to video model that runs on consumer GPUs",
     "description": "HunyuanVideo 1.5 is Tencent's open-weight video model, released November 20, 2025 as the successor to the original HunyuanVideo. It has 8.3 billion parameters, makes 720p video from text or an image with a super-resolution step up to 1080p, and the repo includes a step-distilled 480p image-to-video model, training and LoRA scripts, and ComfyUI and Diffusers support.",
     "bestFor": [
@@ -2818,10 +2818,10 @@
     "rank": 108,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-06",
+    "updated": "2026-12-20",
     "added": "2026-10-15",
     "tagline": "Luma Labs AI video model",
-    "description": "Dream Machine from Luma Labs turns text and images into video shots for concepting and creative production. Current generation uses Ray3-class models with credit-based plans for text-to-video, image-to-video, and related edits.",
+    "description": "Dream Machine from Luma Labs turns text and images into video shots for concepting and creative production. Current generation uses Ray3-class models with credit-based plans for text-to-video, image-to-video, and related edits. On December 18, 2026, Luma also added ByteDance's Seedance 2.6 model inside Luma alongside its Ray3-class models.",
     "bestFor": [
       "concept video shots",
       "image-to-video",
@@ -2833,7 +2833,7 @@
     "freeTier": false,
     "priceFrom": "from $30/mo",
     "pricingUrl": "https://lumalabs.ai/pricing",
-    "priceChecked": "2026-12-11"
+    "priceChecked": "2026-12-20"
   },
   {
     "featured": false,
@@ -3370,7 +3370,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-22",
+    "updated": "2026-12-20",
     "added": "2026-11-22",
     "slug": "aider",
     "name": "Aider",
@@ -3385,10 +3385,13 @@
       "an open source coding agent",
       "bringing your own model"
     ],
-    "pricingNote": "Free and open source. You pay your model provider. There is no hosted plan or official pricing page, so the price is unchecked.",
+    "pricingNote": "Free and open source under the Apache 2.0 license; you pay your model provider or use free API tiers listed in Aider's docs",
     "strength": "A free, open source terminal pair-programmer that works in your local repo with the model you already pay for.",
     "watchOut": "There is no hosted plan, so you set it up yourself and you pay whatever your model provider charges.",
-    "rank": 130
+    "rank": 130,
+    "pricingUrl": "https://github.com/Aider-AI/aider/blob/main/LICENSE.txt",
+    "priceChecked": "2026-12-20",
+    "freePlan": true
   },
   {
     "featured": false,
@@ -3500,7 +3503,7 @@
     "rank": 135,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-17",
+    "updated": "2026-12-20",
     "added": "2026-10-30",
     "tagline": "Mistral's open-weight flagship for agentic coding and security work",
     "description": "Mistral Large 4, nicknamed Le Chonk, is Mistral's flagship open-weight model, with open weights released October 29, 2026 after a public preview earlier in the month. It is a natively multimodal mixture-of-experts model with about 1 trillion total parameters and roughly 52 billion active, a 1M-token context window, and text and image input. Mistral calls it the best open-weight model for coding and has trained it for defensive cybersecurity work such as reproducing and patching vulnerabilities. It has three reasoning effort settings (low, medium, and high) and runs in Mistral Studio, through the Mistral API, on OpenRouter, in Mistral's Vibe Code, or on your own servers with vLLM or SGLang. On December 17, 2026, Mistral released Public Previews of two smaller open-weight Mistral 5 models jointly pretrained with NVIDIA through the Nemotron Coalition under the Mistral Ecosystem Open-Weight 5 license: Mistral 5 Flash (mistral-5-flash, 422.1B total / 24.1B active MoE) and Mistral 5 Nano (mistral-5-nano, 95.2B total / 6.7B active MoE, sized to run on a single NVIDIA Hopper GPU such as an H100 or H200). Both have a 1M-token context window, 256K max output, and text plus image input, and are available on the Mistral API, OpenRouter, Hugging Face, and paid Mistral Vibe plans.",
@@ -3515,7 +3518,7 @@
     "freeTier": true,
     "priceFrom": "API from $0.70/1M in",
     "pricingUrl": "https://docs.mistral.ai/models/mistral-large-4-0",
-    "priceChecked": "2026-12-13"
+    "priceChecked": "2026-12-20"
   },
   {
     "featured": false,
@@ -3689,7 +3692,10 @@
     "watchOut": "You bring your own coding agent; the agent hands the tab back to you for logins, 2FA, passkeys, or payments.",
     "freeTier": true,
     "priceFrom": "Free",
-    "type": "extension"
+    "type": "extension",
+    "pricingUrl": "https://github.com/anomalyco/browse",
+    "priceChecked": "2026-12-20",
+    "freePlan": true
   },
   {
     "slug": "github-replica",
@@ -6063,8 +6069,8 @@
     "freeTier": true,
     "freePlan": true,
     "priceFrom": "Free",
-    "pricingUrl": null,
-    "priceChecked": null,
+    "pricingUrl": "https://github.com/SWivid/F5-TTS",
+    "priceChecked": "2026-12-20",
     "tagline": "Open-source text to speech model that clones a voice from a short sample",
     "description": "F5-TTS is an open-source text-to-speech research model that speaks in the voice of a short reference recording (zero-shot voice cloning). It installs with pip, runs on NVIDIA, AMD, and Intel GPUs and on Apple Silicon, and includes a command line tool, a Gradio web app, and a training and fine-tuning setup. Version 1.2.0 came out November 26, 2026.",
     "bestFor": [
@@ -6562,8 +6568,8 @@
     "freeTier": true,
     "freePlan": true,
     "priceFrom": "Free",
-    "pricingUrl": null,
-    "priceChecked": null,
+    "pricingUrl": "https://github.com/ace-step/ACE-Step-1.5",
+    "priceChecked": "2026-12-20",
     "tagline": "Open-source music generation model you run on your own computer",
     "description": "ACE-Step 1.5 is an open-source music generation model that makes full songs with vocals from a text prompt and lyrics, from 10 seconds to 10 minutes long, in 50+ languages. It also does covers, repainting and editing parts of a track, stem separation, and accompaniment for a vocal track, and you can train a LoRA on a few of your own songs. It runs on Mac, AMD, Intel, and CUDA hardware, and an XL version with a 4B decoder came out April 2, 2026.",
     "bestFor": [
@@ -6710,8 +6716,8 @@
     "freeTier": true,
     "freePlan": true,
     "priceFrom": "Free",
-    "pricingUrl": null,
-    "priceChecked": null,
+    "pricingUrl": "https://github.com/m-bain/whisperX",
+    "priceChecked": "2026-12-20",
     "tagline": "Open-source transcription with word-level timestamps and speaker labels",
     "description": "WhisperX is an open-source speech recognition pipeline built on Whisper. It uses the faster-whisper backend for batched transcription (about 70x real time with large-v2), aligns every word to a precise timestamp with wav2vec2, and labels who is speaking through pyannote speaker diarization. It installs with pip or uvx and runs from the command line or Python.",
     "bestFor": [
