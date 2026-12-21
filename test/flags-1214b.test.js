@@ -52,7 +52,9 @@ test('board names map to the listing we already have, and only older versions ar
   assert.equal(matchTool(ix, 'muse spark 1.2').status, 'listed-older')
   assert.equal(matchTool(ix, 'muse spark 2').status, 'unlisted')
   assert.equal(matchTool(ix, 'claude sonnet 5.5').slug, 'claude')
-  assert.equal(matchTool(ix, 'claude sonnet 6').status, 'unlisted')
+  // 2026-12-21: the Claude listing now names Sonnet 5.6, so a Sonnet 6 board entry reads as a newer version of a listed model.
+  assert.equal(matchTool(ix, 'claude sonnet 6').status, 'newer')
+  assert.equal(matchTool(ix, 'claude sonnet 6').slug, 'claude')
 })
 
 test('models we truly do not list still raise flags', () => {
