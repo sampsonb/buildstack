@@ -2287,8 +2287,8 @@
     "freeTier": true,
     "freePlan": true,
     "priceFrom": "Free",
-    "pricingUrl": null,
-    "priceChecked": null,
+    "pricingUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+    "priceChecked": "2026-12-21",
     "tagline": "Open-weight image generation and editing model from the Alibaba Qwen team",
     "description": "Qwen-Image 2.1 is the Qwen team open-weight model for text to image and image editing, released in September 2026. Its image generator has 7 billion parameters; it makes regular or transparent (RGBA) images, edits with up to 10 reference images and masks or painted annotations, and has improved typography. It runs with Hugging Face Diffusers, and a demo is on Hugging Face Spaces.",
     "bestFor": [
@@ -3718,7 +3718,9 @@
     "strength": "Open-source AI prototyping that builds interactive demos from your own design system, inside the GitHub Copilot app.",
     "watchOut": "You use it through the GitHub Copilot app; publishing to a Replica Hub is optional and self-hosted.",
     "freeTier": true,
-    "priceFrom": "Free"
+    "priceFrom": "Free",
+    "pricingUrl": "https://github.blog/changelog/2026-10-28-introducing-replica-an-open-source-ai-prototyping-tool/",
+    "priceChecked": "2026-12-21"
   },
   {
     "slug": "github-agentic-workflows",
@@ -3919,7 +3921,9 @@
     "strength": "The most widely used way to run AI models locally, now with a stable 1.0 API.",
     "watchOut": "A developer tool: you pick, download, and size models for your own hardware, and v1.0.0 removed deprecated APIs that older apps may still call.",
     "freeTier": true,
-    "priceFrom": "Free"
+    "priceFrom": "Free",
+    "pricingUrl": "https://github.com/ggml-org/llama.cpp",
+    "priceChecked": "2026-12-21"
   },
   {
     "slug": "lindy",
@@ -4449,8 +4453,8 @@
     "freeTier": true,
     "freePlan": true,
     "priceFrom": "Free",
-    "pricingUrl": null,
-    "priceChecked": null,
+    "pricingUrl": "https://allenai.org/blog/molmoweb2",
+    "priceChecked": "2026-12-21",
     "tagline": "Open web-browsing agent models from Ai2 that you can run yourself",
     "description": "MolmoWeb 2 is a family of open visual web agents from Ai2, released December 2, 2026 in 4B, 9B, and 27B sizes. It looks at pages and uses the same controls a person does to complete long browsing tasks, such as finding and comparing restaurants or researching a code project. Ai2 released the model weights, training data, technical report, training code, and evaluation harness.",
     "bestFor": [
@@ -4823,7 +4827,9 @@
     "strength": "Visual automation and AI agents across 3,500+ apps, with a lasting free plan.",
     "watchOut": "The free plan stops at 1,000 credits a month and runs scenarios at most every 15 minutes; paid prices scale with the credits you pick, and the $12 Core price needs annual billing.",
     "freeTier": true,
-    "priceFrom": "from $12/mo"
+    "priceFrom": "from $12/mo",
+    "pricingUrl": "https://www.make.com/en/pricing",
+    "priceChecked": "2026-12-21"
   },
   {
     "slug": "copilot-studio",
@@ -5899,7 +5905,9 @@
     "strength": "Open speech models for accurate, fast transcription and translation, with Apache 2.0 weights on Hugging Face.",
     "watchOut": "You run the open weights yourself; this listing does not include a hosted plan.",
     "freeTier": true,
-    "priceFrom": "Free"
+    "priceFrom": "Free",
+    "pricingUrl": "https://huggingface.co/blog/ibm-granite/granite-speech-5",
+    "priceChecked": "2026-12-21"
   },
   {
     "featured": false,
@@ -5915,8 +5923,8 @@
     "freeTier": true,
     "freePlan": true,
     "priceFrom": "Free",
-    "pricingUrl": null,
-    "priceChecked": null,
+    "pricingUrl": "https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini",
+    "priceChecked": "2026-12-21",
     "tagline": "Salesforce open-weight speech model for building voice agents",
     "description": "SOV-Omni-1-Mini is a Salesforce open-weight, audio-native model for voice agents, released December 3, 2026. It hears speech directly, with no transcript in between, alongside a system prompt, tool definitions, and conversation history, and answers with text or structured tool calls, so it can drive a customer-service voice agent end to end with a text-to-speech model of your choice. It is built on Gemma 4 31B with a Whisper audio encoder, works in English only, and ships with a voice agent cookbook and a reasoning router.",
     "bestFor": [
@@ -5950,7 +5958,9 @@
     "strength": "Open-weight promptable model for transcription, translation, and speaker labels, under a license that allows commercial use.",
     "watchOut": "Hosted endpoints from Baseten, DeepInfra, and Simplismart are priced by those providers, not in this listing.",
     "freeTier": true,
-    "priceFrom": "Free"
+    "priceFrom": "Free",
+    "pricingUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+    "priceChecked": "2026-12-21"
   },
   {
     "featured": false,
@@ -5966,8 +5976,8 @@
     "freeTier": true,
     "freePlan": true,
     "priceFrom": "Free",
-    "pricingUrl": null,
-    "priceChecked": null,
+    "pricingUrl": "https://cohere.com/blog/transcribe-2",
+    "priceChecked": "2026-12-21",
     "tagline": "Open-weight speech recognition from Cohere, in 2B and 450M Nano sizes",
     "description": "Cohere Transcribe 2 is an open-weight speech recognition model family released December 7, 2026 under Apache 2.0: Transcribe 2 (2B parameters) and Transcribe 2 Nano (450M) for on-device use. It is trained on 14 languages, gives word-level timestamps and forced alignment, and can return word-for-word or cleaned-up transcripts. Cohere reports a 4.39% word error rate on seven public English datasets and the top open-weight spot on the Hugging Face Open ASR Leaderboard.",
     "bestFor": [

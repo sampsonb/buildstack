@@ -3241,12 +3241,15 @@ app.get('/vs/:pair', (c) => {
   const description = cd
     ? `${a.name} vs ${b.name} pricing, checked against official pages on ${fmtDate(cd)}: ${a.name} ${a.priceFrom || 'see pricing'}, ${b.name} ${b.priceFrom || 'see pricing'}. ${hi.name} ranks #${hi.rank} and ${lo.name} #${lo.rank} on ${NAME}.`
     : `${a.name} vs ${b.name}: ${hi.name} ranks #${hi.rank} and ${lo.name} #${lo.rank} on ${NAME}. Compare free plans, starting prices, strengths, and downsides. Updated ${fmtDate(PD)}.`
+  const vsPricePart = (t) => `${esc(t.name)} ${esc(t.priceFrom || 'see pricing')}${hasFreePlan(t) ? ' (free plan)' : ''}${t.pricingUrl ? ` (${pricingLink(t, 'official pricing')})` : ''}`
+  const priceLead = `<p class="price-lead"><strong>Pricing:</strong> ${vsPricePart(a)}; ${vsPricePart(b)}${cd ? `. Checked ${esc(fmtDate(cd))}` : ''}.</p>`
   const row = (label, f) => `<tr><th scope="row">${label}</th><td>${f(a)}</td><td>${f(b)}</td></tr>`
   const body = `
   <section class="hero">
     <div class="meta"><a class="tag" href="/category/${esc(a.category)}">${esc(lab(a))}</a>${sameCat ? '' : `<a class="tag" href="/category/${esc(b.category)}">${esc(lab(b))}</a>`}<span class="tag">Comparison</span></div>
     <h1>${esc(a.name)} vs ${esc(b.name)}</h1>
     <p><strong>Short answer:</strong> ${link(hi)} ranks #${hi.rank} overall on ${NAME} and ${link(lo)} ranks #${lo.rank}${sameCat ? ` (#${catRankOf(hi)} and #${catRankOf(lo)} in ${esc(lab(a))})` : `, in different categories (${esc(lab(hi))} and ${esc(lab(lo))})`}. Pick ${esc(a.name)} for ${esc((a.bestFor || [])[0] || lab(a).toLowerCase())}; pick ${esc(b.name)} for ${esc((b.bestFor || [])[0] || lab(b).toLowerCase())}.</p>${vsChoose(path, a, b)}
+    ${priceLead}
     <p class="muted">Last updated: ${fmtDate(PD)} · <a href="/methodology">How we rank</a> · Edited by <a href="/about">Sampson Brueher</a></p>
   </section>${priceTable ? `
   <section class="section">
