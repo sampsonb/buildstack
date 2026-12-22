@@ -1439,7 +1439,7 @@
     "rank": 54,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-15",
+    "updated": "2026-12-22",
     "added": "2026-11-15",
     "tagline": "Checks the statistics behind AI-assisted research outside the model, from design to claim",
     "description": "SciGround, launched by Licklider, Inc. of Tokyo on November 13, 2026, is a mathematical verification layer for research done with AI assistants. You keep using your own assistant, and it calls SciGround over MCP (SciGround MCP is in public beta, v0.1.0). The calculations run outside the model in established software such as SciPy, NumPy, R, FLINT/Arb, and the Z3 solver, with versions recorded. The test, direction, and threshold are fixed before results are shown, and if the design or data do not fit a supported workflow, SciGround refuses or pauses instead of approximating. It checks that the data match the design, that the numbers hold within a stated error bound, and that the claim follows from the result, and returns a machine-readable record others can rebuild. Launch workflows include t-tests, paired t-tests, one-way ANOVA, the Mann-Whitney U test, several outcomes with a correction, and bulk RNA-seq differential expression with FDR control.",
@@ -1448,11 +1448,13 @@
       "reproducible, reviewable analysis records",
       "adding verification to Claude or ChatGPT over MCP"
     ],
-    "pricingNote": "Public beta; no pricing is published on the Licklider site yet",
+    "pricingNote": "Early access on licklider.ai; first five reviews are free and no paid pricing is published yet",
     "strength": "Runs the math outside the model and refuses rather than guesses when a design does not fit.",
     "watchOut": "Public beta with a limited set of supported analyses, and no published pricing yet.",
     "freeTier": false,
-    "priceFrom": "See site"
+    "priceFrom": "See site",
+    "pricingUrl": "https://www.licklider.ai/",
+    "priceChecked": "2026-12-22"
   },
   {
     "featured": false,
@@ -1616,7 +1618,7 @@
     "rank": 61,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-21",
+    "updated": "2026-12-22",
     "added": "2026-10-22",
     "tagline": "Anthropic's proactive agent that briefs you, works on its own while you're away, and asks before acting",
     "description": "Claude Duet is a new app from Anthropic where Claude works as a proactive agent, opened as a research preview on October 21, 2026 and out of research preview since December 10, 2026. Built around Claude Opus 5.5, it sends a short morning brief from your connected apps, checks them every few hours, and messages you only when something needs attention. It runs on its own cloud computer with a browser, so tasks keep going when your devices are off, and it can use the 6,000 plus connectors in the Claude Marketplace. It shows you exactly what it will do and waits for approval before it sends a message, makes a payment, signs a document, or deletes anything. It is included in Claude Pro, Max, Ultra, and Team plans in more than 150 countries with no waitlist, on iOS, Android, and macOS; Anthropic says the EEA, the UK, and Switzerland come next, and Enterprise is in private beta. On December 21, 2026, Anthropic announced that Claude Opus 5.6 and Claude Sonnet 5.6 are rolling out in Claude Duet.",
@@ -1625,12 +1627,14 @@
       "background admin and business tasks",
       "dashboards, forecasts, and prototypes"
     ],
-    "pricingNote": "Included in Claude Pro, Max, Ultra, and Team plans in more than 150 countries, with no waitlist, and uses the plan's usage limits; not yet in the EEA, the UK, or Switzerland; Enterprise by private beta through sales",
+    "pricingNote": "Included on Claude Pro ($20/mo, or $17/mo billed annually at $200/yr), Max ($100/mo), Ultra, and Team plans in more than 150 countries using the plan usage limits; not yet in the EEA, the UK, or Switzerland; Enterprise by private beta through sales",
     "strength": "A proactive Anthropic agent that briefs you, works on its own while you're away, and asks before acting.",
     "watchOut": "It needs a paid Claude plan (Pro, Max, Ultra, or Team) and uses that plan's usage limits; it is not yet available in the EEA, the UK, or Switzerland.",
     "freeTier": false,
-    "priceFrom": "See pricing",
-    "status": "live"
+    "priceFrom": "from $17/mo",
+    "status": "live",
+    "pricingUrl": "https://claude.com/pricing",
+    "priceChecked": "2026-12-22"
   },
   {
     "slug": "ideogram",
@@ -1914,7 +1918,7 @@
     "rank": 73,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-04",
+    "updated": "2026-12-22",
     "added": "2026-10-15",
     "tagline": "Adobe's commercially safer generative AI",
     "description": "Adobe Firefly generates images and design effects inside Adobe apps, trained with an emphasis on commercial use considerations.",
@@ -1923,11 +1927,13 @@
       "brand-safe generative fills",
       "design teams on Adobe"
     ],
-    "pricingNote": "Free use with limited daily generations; paid Firefly Standard, Pro, Pro Plus, and Premium plans include 2,000, 4,000, 10,000, and 50,000 monthly credits for premium features plus unlimited standard image generations; Creative Cloud Pro includes 4,000 credits",
+    "pricingNote": "Firefly Free ($0, limited daily generations); Firefly Standard is $9.99/mo (2,000 monthly generative credits); Firefly Pro is $19.99/mo (4,000 credits, includes Adobe Express Premium); Firefly Pro Plus is $49.99/mo (10,000 credits, includes Firefly Graph beta and Adobe Express Premium)",
     "strength": "Adobe's commercially safer generative AI, with unlimited standard image generations on paid Firefly plans.",
     "watchOut": "Free use has limited daily generations; paid plan dollar prices are not listed here.",
     "freeTier": true,
-    "priceFrom": "See pricing"
+    "priceFrom": "from $9.99/mo",
+    "pricingUrl": "https://www.adobe.com/products/firefly/plans.html",
+    "priceChecked": "2026-12-22"
   },
   {
     "featured": false,
@@ -3340,7 +3346,9 @@
     "strength": "Agents keep characters and shots consistent across a whole series while you approve each stage.",
     "watchOut": "The software is free, but generation runs on paid Pine Computer cloud compute, and no per-use price is published in the launch materials.",
     "freeTier": false,
-    "priceFrom": "Free studio, paid compute"
+    "priceFrom": "Free studio, paid compute",
+    "pricingUrl": "https://github.com/PineComputer/pine-drama-studio",
+    "priceChecked": "2026-12-22"
   },
   {
     "featured": false,
@@ -3654,7 +3662,7 @@
     "rank": 141,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-21",
+    "updated": "2026-12-22",
     "added": "2026-10-19",
     "tagline": "Open source command center for coding agents across your machines",
     "description": "Harness is Autonomous' open source command center for AI coding agents, launched on Product Hunt October 17, 2026. It runs Claude Code, Codex, OpenCode, and a dozen other agents side by side in real terminal sessions on your Mac and Linux machines, gives each agent its own git worktree, keeps agents running after you close the app, and links remote machines over end-to-end encrypted connections.",
@@ -3663,12 +3671,14 @@
       "managing agents across multiple machines",
       "supervising agents from desktop or mobile"
     ],
-    "pricingNote": "Free desktop app and MIT-licensed source; bring your own agent subscriptions and model usage",
+    "pricingNote": "Free desktop app and MIT-licensed source (bring your own agent subscriptions and model usage); optional Autonomous Harness hardware starts at $149 (Device), $299 (Pro), and $1,499 (Server)",
     "strength": "Open source command center for running several coding agents in parallel across Mac and Linux machines.",
     "watchOut": "You bring your own agent subscriptions and model usage; it is a desktop app, not a hosted model.",
     "freeTier": true,
     "priceFrom": "Free",
-    "type": "developer-tool"
+    "type": "developer-tool",
+    "pricingUrl": "https://www.autonomous.ai/harness",
+    "priceChecked": "2026-12-22"
   },
   {
     "slug": "opencode-browse",
@@ -3743,7 +3753,9 @@
     "strength": "Repository automations written in Markdown and run by a coding agent in GitHub Actions, read-only by default.",
     "watchOut": "The default Copilot engine needs a GitHub Copilot license, unless you bring your own coding agent.",
     "freeTier": true,
-    "priceFrom": "See pricing"
+    "priceFrom": "See pricing",
+    "pricingUrl": "https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/",
+    "priceChecked": "2026-12-22"
   },
   {
     "featured": false,
@@ -4224,10 +4236,10 @@
     "rank": 163,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-10-27",
+    "updated": "2026-12-22",
     "added": "2026-10-27",
     "tagline": "Moonshot AI's open-weight model for coding and long agent tasks",
-    "description": "Kimi K3.1 Pro is Moonshot AI's flagship open-weight model, released October 23, 2026, with a 1M-token context window. Moonshot highlights coding, 3D creation, financial research, and long-running agentic work, and offers a Highspeed variant that runs two to three times faster. It is available on kimi.ai, the Kimi apps, the Kimi Work desktop app, Kimi Code, and the Kimi API, and Moonshot says full model weights will be published by November 4, 2026.",
+    "description": "Kimi K3.1 Pro is Moonshot AI's flagship open-weight model, released October 23, 2026, with a 1M-token context window. Moonshot highlights coding, 3D creation, financial research, and long-running agentic work, and offers a Highspeed variant that runs two to three times faster. It is available on kimi.ai, the Kimi apps, the Kimi Work desktop app, Kimi Code, and the Kimi API, and Moonshot says full model weights will be published by November 4, 2026. On December 22, 2026, Moonshot AI released Kimi K3.2 Flash, a smaller, faster companion model with a 1M-token context window and native image and video inputs designed for high-volume everyday work and parallel subagent execution alongside K3.1 Pro (which Moonshot says remains stronger on demanding tasks). Kimi K3.2 Flash is live on kimi.ai, Kimi Work, Kimi Code, and the Kimi app (Free $0, Plus $19/mo or $15/mo billed yearly, Pro $39/mo, Max $99/mo, Ultra $199/mo), with API access and open weights rolling out in the coming weeks at announced API rates of $0.30 per 1M input tokens, $1.20 per 1M output tokens, and $0.006 per 1M cached input tokens.",
     "bestFor": [
       "long multi-step agent tasks",
       "coding with a 1M-token context",
@@ -4239,7 +4251,7 @@
     "freeTier": false,
     "priceFrom": "API from $2/1M in",
     "pricingUrl": "https://platform.kimi.ai/docs/pricing/chat",
-    "priceChecked": "2026-12-15"
+    "priceChecked": "2026-12-22"
   },
   {
     "slug": "tencent-hy4",
@@ -5634,21 +5646,22 @@
     "rank": 218,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-10-21",
+    "updated": "2026-12-22",
     "added": "2026-10-21",
     "tagline": "Transcription, expressive speech, and a real-time voice agent SDK",
-    "description": "Voxtral 3 is Mistral's new family of speech models, released October 20, 2026. It includes transcription for 50+ languages with speaker diarization, context biasing, and end-of-turn detection, a realtime transcription model under 500 ms latency, and a text-to-speech model with emotion, pacing, and emphasis control across 35+ languages and 50+ dialects. A voice agent SDK built on LiveKit combines listening, reasoning, tool calling, and speaking in one streaming pipeline, over SIP or WebRTC. It runs on Mistral's EU, US, or global API or on your own infrastructure.",
+    "description": "Voxtral 3 is Mistral's new family of speech models, released October 20, 2026. It includes transcription for 50+ languages with speaker diarization, context biasing, and end-of-turn detection, a realtime transcription model under 500 ms latency, and a text-to-speech model with emotion, pacing, and emphasis control across 35+ languages and 50+ dialects. A voice agent SDK built on LiveKit combines listening, reasoning, tool calling, and speaking in one streaming pipeline, over SIP or WebRTC. It runs on Mistral's EU, US, or global API or on your own infrastructure. On December 21, 2026, Mistral released the Voxtral 3.1 audio model family in Public Preview across the Mistral API and AI Studio at the same API rates: Voxtral Mini Transcribe 3.1 ($0.0035/min) and Voxtral Small Transcribe 3.1 ($0.004/min) expand offline transcription and diarization to 54 languages with speaker references and audio files up to 2 GB; Voxtral Mini Transcribe Realtime 3.1 ($0.008/min) adds on-demand flush across 46 languages and dialects; and Voxtral Mini TTS 3.1 ($13 per 1M characters) expands to 39 languages, 43 preset voices, instant and professional voice cloning, and realtime streaming.",
     "bestFor": [
       "multilingual transcription with speaker labels",
       "phone and web voice agents",
       "expressive text-to-speech in many languages"
     ],
-    "pricingNote": "API from $0.0035 per minute for transcription; TTS $13 per 1M characters; voice agent API from $0.04 per minute",
+    "pricingNote": "API rates unchanged in Voxtral 3.1 Public Preview (Dec 21, 2026): Mini Transcribe 3.1 is $0.0035 per minute, Small Transcribe 3.1 is $0.004 per minute, Realtime 3.1 is $0.008 per minute, Mini TTS 3.1 is $13 per 1M characters, and voice agent API starts from $0.04 per minute",
     "strength": "Transcription, expressive speech, and a real-time voice agent SDK.",
     "watchOut": "This listing is API-priced only: transcription from $0.0035 a minute, TTS $13 per 1M characters, and voice agent from $0.04 a minute.",
     "freeTier": false,
     "priceFrom": "API from $0.0035/min",
-    "pricingUrl": "https://mistral.ai/pricing/"
+    "pricingUrl": "https://docs.mistral.ai/inference/pricing",
+    "priceChecked": "2026-12-22"
   },
   {
     "featured": false,
