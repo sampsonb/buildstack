@@ -572,6 +572,19 @@ const GSC_META = {
     title: 'Adobe Acrobat AI Assistant cost: included in Acrobat Studio at $24.99',
     description: 'AI Assistant is included with Acrobat Studio, listed at $24.99 a month on annual billing, and sold as an add-on for some Acrobat plans; Standard and Pro lack it alone.',
   },
+  // Weekly check 2026-12-23 (90 days to Dec 22): non-giant indexable pages at average position 8 to 12 with real impressions.
+  'lumo-desktop': {
+    title: 'Lumo Desktop by Proton pricing: free plan, Plus $12.99 a month',
+    description: 'Lumo Desktop by Proton has a free plan with usage limits and Lumo Plus at $12.99 a month ($9.99 billed yearly) for more Max model usage and unlimited projects.',
+  },
+  kudonovel: {
+    title: 'KudoNovel pricing: free sign-up, credit packs from $3.50',
+    description: 'KudoNovel is a browser app for writing novels with AI. Free sign-up includes one credit with no card; one-off packs start at $3.50 for 100 credits and never expire.',
+  },
+  'momentic-mo': {
+    title: 'Momentic Mo pricing: free plan ($50/mo usage), Scale $500 a month',
+    description: 'Momentic Mo is an AI QA agent for web, iOS, and Android testing. Free plan includes $50 of monthly usage with no card; Scale is $500 a month and Enterprise is custom.',
+  },
 }
 function toolPageTitle(t) {
   if (GSC_META[t.slug]) return `${GSC_META[t.slug].title} | ${NAME}`
