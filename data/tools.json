@@ -2340,10 +2340,10 @@
     "rank": 89,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-16",
+    "updated": "2026-12-24",
     "added": "2026-10-15",
     "tagline": "AI video generation from Kuaishou",
-    "description": "Kling AI generates video from text and images with competitive motion quality for short-form creative clips. Paid plans add professional mode, watermark removal, video extension, and higher monthly credit allotments. On December 14, 2026, Kling released Kling 4.5 Preview to subscribers, with API access only for select enterprise customers and developers, plus MCP and CLI support. It makes text-to-video and image-to-video clips of 3 to 45 seconds in one generation, follows prompts of up to 16,000 tokens, improves dialogue, music, and sound, and adds a lower-cost 480p Draft Mode before a 1080p final. On December 16, 2026, Kling said on its official X account that Kling 4.5 Preview is now available to all creators worldwide on the web and desktop, with the mobile app coming soon, and that subscribers get up to 50% off Kling 4.5 Preview in a launch offer through December 21, 2026.",
+    "description": "Kling AI generates video from text and images with competitive motion quality for short-form creative clips. Paid plans add professional mode, watermark removal, video extension, and higher monthly credit allotments. On December 14, 2026, Kling released Kling 4.5 Preview to subscribers, with API access only for select enterprise customers and developers, plus MCP and CLI support. It makes text-to-video and image-to-video clips of 3 to 45 seconds in one generation, follows prompts of up to 16,000 tokens, improves dialogue, music, and sound, and adds a lower-cost 480p Draft Mode before a 1080p final. On December 16, 2026, Kling said on its official X account that Kling 4.5 Preview is now available to all creators worldwide on the web and desktop, with the mobile app coming soon, and that subscribers get up to 50% off Kling 4.5 Preview in a launch offer that ended on December 21, 2026.",
     "bestFor": [
       "short AI video clips",
       "image-to-video",
@@ -3503,7 +3503,9 @@
     "strength": "Open local coding model that Recursive says runs at more than 125 tokens per second on an M4 Pro MacBook Pro.",
     "watchOut": "You need capable local hardware; it is a 40-billion-parameter mixture-of-experts model (about 2.5 billion active per token).",
     "freeTier": true,
-    "priceFrom": "Free"
+    "priceFrom": "Free",
+    "pricingUrl": "https://recursive.com/updates/introducing-recursive-flint",
+    "priceChecked": "2026-12-24"
   },
   {
     "slug": "mistral-large-4",
@@ -3542,8 +3544,8 @@
     "url": "https://www.aboutamazon.com/amazon-ergo",
     "freeTier": true,
     "priceFrom": "API from $1/1M in",
-    "pricingUrl": null,
-    "priceChecked": null,
+    "pricingUrl": "https://www.aboutamazon.com/amazon-ergo",
+    "priceChecked": "2026-12-24",
     "tagline": "Amazon's open-weight model for coding agents and enterprise workflows",
     "description": "Amazon Ergo is an open-weight agentic reasoning model from Amazon, released December 1, 2026 and built for software engineering and enterprise agent work. It is a mixture-of-experts model with 1.1 trillion total parameters (55 billion active per token), a 1M-token context window, and up to 128K output tokens. It runs on Amazon Bedrock at over 400 output tokens per second, works with Claude Code, Codex, OpenCode, and Kiro, and its weights are on Hugging Face for SGLang or vLLM.",
     "bestFor": [
@@ -3630,7 +3632,9 @@
     "strength": "Two price-focused coding models you can pick in GitHub Copilot across the major editors, with a Flash model on the Copilot Free plan.",
     "watchOut": "Microsoft says they are not yet tuned for very long-horizon agent work, benchmark claims are its own, and access is limited to eligible annual Copilot plans. MAI Code 2.1 has been announced but has no published price or release date yet.",
     "freeTier": true,
-    "priceFrom": "See pricing"
+    "priceFrom": "See pricing",
+    "pricingUrl": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/",
+    "priceChecked": "2026-12-24"
   },
   {
     "slug": "longcat-2-5",
@@ -4263,20 +4267,22 @@
     "rank": 164,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-01",
+    "updated": "2026-12-24",
     "added": "2026-11-04",
     "tagline": "Tencent's open-source model for agents, coding, and computer use",
-    "description": "Hy4 is Tencent's newest flagship AI model, launched November 4, 2026. It is the first Hy model with visual understanding and computer use, so it can operate software through both command-line and graphical interfaces, and Tencent positions it for agentic tasks and coding. It is available in Tencent Cloud TokenHub and in Tencent products including WorkBuddy, CodeBuddy, and Yuanbao, with API access coming to OpenRouter, Hermes, and OpenCode. Tencent says it will release the open-source weights and system cards in the coming days.",
+    "description": "Hy4 is Tencent's flagship open-weight model family for agents, coding, and computer use. Tencent launched Hy4 on November 4, 2026, followed by Hy4 flash on November 16 and Hy4.1 flash (plus an INT4 quantized variant) on December 24, 2026 on GitHub and Hugging Face. Hy4.1 flash is a 220B-parameter MoE model (12B active per token) with native text and image input and a 1M-token context window; Tencent reports a 74.9% task success rate on OSWorld 2.1 in WorkBuddy, up 6.8 points from Hy4 flash. Available via Tencent Cloud TokenHub, WorkBuddy, CodeBuddy, Yuanbao, and OpenRouter.",
     "bestFor": [
       "computer-use agents that drive apps and terminals",
       "agentic coding at a low token price",
       "teams building on Tencent Cloud"
     ],
-    "pricingNote": "API about $0.90 per 1M input tokens, $2.70 per 1M output, and $0.045 per 1M cached input, with 50% off on Tencent Cloud TokenHub through December 31, 2026; a free WorkBuddy and CodeBuddy window from November 4 to 15, 2026 has ended; open weights coming",
-    "strength": "Tencent's open-source model for agents, coding, and computer use, with open weights coming.",
-    "watchOut": "The free WorkBuddy and CodeBuddy window from November 4 to 15, 2026 has ended; TokenHub is 50% off through December 31, 2026.",
-    "freeTier": false,
-    "priceFrom": "API from $0.90/1M in"
+    "pricingNote": "Hy4.1 flash and Hy4 flash API are $0.070 per 1M input tokens, $0.281 per 1M output, and $0.003 per 1M cached input (OpenRouter currently lists a 50% promo at $0.035/$0.1405); flagship Hy4 API is $0.834 per 1M input, $2.501 per 1M output, and $0.042 per 1M cached input (50% off on Tencent Cloud TokenHub through December 31, 2026). Hy4.1 flash and Hy4 flash open weights are free under the Tencent Hy License.",
+    "strength": "Open-weight multimodal agent and computer-use family with a 1M-token context and low-cost Hy4.1 flash API.",
+    "watchOut": "Open weights use the custom Tencent Hy License rather than Apache 2.0; TokenHub's 50% promo runs through December 31, 2026.",
+    "freeTier": true,
+    "priceFrom": "API from $0.07/1M in",
+    "priceChecked": "2026-12-24",
+    "pricingUrl": "https://www.tencent.com/tencent-launches-hy4-flash-to-power-high-speed-cost-efficient-ai-deployment-for-everyday-workflows/"
   },
   {
     "featured": false,
@@ -4429,7 +4435,9 @@
     "watchOut": "The Alpie Local coding agent is invite-only with a waitlist.",
     "freeTier": true,
     "priceFrom": "Free",
-    "type": "open-weight-model"
+    "type": "open-weight-model",
+    "pricingUrl": "https://169pi.ai/models/alpie-seed",
+    "priceChecked": "2026-12-24"
   },
   {
     "slug": "local-code",
@@ -5175,7 +5183,9 @@
     "strength": "Proactive multiplayer AI agent for teams, with shared memory.",
     "watchOut": "It is free during beta with daily usage caps; paid general-availability pricing has not been published.",
     "freeTier": true,
-    "priceFrom": "Free"
+    "priceFrom": "Free",
+    "pricingUrl": "https://www.zyphra.com/maia",
+    "priceChecked": "2026-12-24"
   },
   {
     "slug": "agentspot",
@@ -5245,7 +5255,9 @@
     "strength": "Does the work on its own cloud computer and returns finished files in the chat.",
     "watchOut": "Pay-per-use billing with no published per-task rate, so watch the price shown on each answer.",
     "freeTier": false,
-    "priceFrom": "Pay as you go"
+    "priceFrom": "Pay as you go",
+    "pricingUrl": "https://problembo.com/news/2026-11-problembot-a-personal-ai-agent",
+    "priceChecked": "2026-12-24"
   },
   {
     "slug": "mercury-3",
@@ -6811,7 +6823,9 @@
     "strength": "Meta's open-weight model for coding and agentic work, hosted on OpenRouter, Together AI, Fireworks, Groq, and others.",
     "watchOut": "The Muse Model License has limited commercial terms; hosted prices are set by those providers, not listed here.",
     "freeTier": true,
-    "priceFrom": "See pricing"
+    "priceFrom": "See pricing",
+    "pricingUrl": "https://research.meta.ai/blog/muse-spark-open",
+    "priceChecked": "2026-12-24"
   },
   {
     "slug": "reflection-beam",
