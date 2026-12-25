@@ -433,6 +433,12 @@ const PRICE_CHANGES = [
     note: 'We matched the per-seat prices on the official pricing page on December 6, 2026, and the Wayback Machine capture from that evening shows the same plans. CodeRabbit announced usage-based pricing on its blog on December 7, 2026. A review on Essentials counts up to 25 files as one review and Advanced up to 50, so larger pull requests use more Carrots. Existing seat-based subscriptions keep their prices (Essentials $30 or $24, Team $60 or $48, Advanced $90 or $72 per developer a month), and pay as you go, monthly, and yearly commitments are available. We checked the new pricing on December 14, 2026.',
     source: 'https://www.coderabbit.ai/pricing',
     archived: 'https://web.archive.org/web/20261206225838/https://www.coderabbit.ai/pricing' },
+  { date: '2026-12-23', slug: 'mistral-vibe', tool: 'Mistral Vibe', dateStated: true,
+    item: 'Added Max plan tier for heavy Vibe coding and agent usage',
+    oldPrice: 'Free; Pro $14.99 a month ($5.99 students); Team $24.99 per user a month; Enterprise custom',
+    newPrice: 'Added Max at $74.99 a month (5x Pro usage in Vibe on CLI, IDE, or web, plus priority access at peak times); Free, Pro $14.99, and Team $24.99 unchanged',
+    note: 'Mistral announced the Max plan on X on December 23, 2026, and we matched all plan prices on mistral.ai/pricing on December 25, 2026. Pro, Max, and Team include Mistral 5 Flash and Nano.',
+    source: 'https://mistral.ai/pricing/' },
 ]
 const PRICE_RECHECK = {
   get date() { return maxDate(tools().filter((t) => t.pricingUrl).map((t) => t.priceChecked)) || UPDATED },

@@ -452,7 +452,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-17",
+    "updated": "2026-12-25",
     "added": "2026-11-19",
     "slug": "mistral-vibe",
     "name": "Mistral Vibe (formerly Le Chat)",
@@ -460,7 +460,7 @@
     "category": "writing",
     "freeTier": true,
     "priceFrom": "Free",
-    "priceChecked": "2026-12-20",
+    "priceChecked": "2026-12-25",
     "pricingUrl": "https://mistral.ai/pricing/",
     "tagline": "Mistral's AI assistant for work, chat, and coding, renamed from Le Chat",
     "description": "Mistral Vibe is the new name, since August 12, 2026, for Mistral's Le Chat assistant, with the same web address, accounts, and conversations. It has three modes: Vibe Work for multi-step tasks across your apps and tools, Vibe Chat for turn-based conversation, and Vibe Code for coding in a terminal, VS Code, or the web. Mistral lists 100+ connectors, image generation and editing, web search, and deep research reports on its plans. On December 17, 2026, Mistral added Mistral 5 Flash and Mistral 5 Nano (Public Preview) to Mistral Vibe for all paid plans.",
@@ -469,7 +469,7 @@
       "chat plus multi-step work across connected apps",
       "research and everyday questions with a free start"
     ],
-    "pricingNote": "Free plan with limited messages, web searches, and coding sessions; Pro is $14.99 a month ($5.99 for verified students); Team is $24.99 per user a month; Enterprise is custom",
+    "pricingNote": "Free plan with limited messages, web searches, and coding sessions; Pro is $14.99 a month ($5.99 for verified students) with Mistral 5 Flash and Nano; Max is $74.99 a month (added December 23, 2026) with 5x Pro usage in Vibe on CLI, IDE, or web and priority access at peak times; Team is $24.99 per user a month; Enterprise is custom",
     "strength": "Mistral's assistant for chat, multi-step work, and coding, with a free plan, 100+ connectors, and Pro at $14.99 a month.",
     "watchOut": "Le Chat is now called Vibe, the free plan has limited messages and searches, and Team and Enterprise add the security features.",
     "rank": 17,
@@ -1077,7 +1077,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-21",
+    "updated": "2026-12-25",
     "added": "2026-11-21",
     "byoModel": false,
     "slug": "chatpdf",
@@ -1094,14 +1094,16 @@
       "asking questions about a paper or report",
       "cited answers next to the document"
     ],
-    "pricingNote": "Free plan with 2 documents a day, and you can try it without an account; paid plan prices were not confirmed on the official pricing page",
+    "pricingNote": "Free plan lets you analyze 2 documents a day with no account required; ChatPDF Plus adds unlimited document analysis (paid price is shown after sign-in, not on the public homepage)",
     "strength": "A free way to chat with a PDF and jump to the cited passage in the file.",
     "watchOut": "The free plan is limited to 2 documents a day, and we could not confirm paid prices on the official site.",
     "keywords": [
       "summarize a pdf",
       "pdf"
     ],
-    "rank": 40
+    "rank": 40,
+    "pricingUrl": "https://www.chatpdf.com",
+    "priceChecked": "2026-12-25"
   },
   {
     "featured": false,
@@ -1769,7 +1771,7 @@
     "rank": 67,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-21",
+    "updated": "2026-12-25",
     "added": "2026-11-09",
     "tagline": "ByteDance image model with stable multi-round editing and transparent-background output",
     "description": "Seedream 5.5 is the image creation model from ByteDance's Seed team, introduced on November 9, 2026. It keeps unedited regions unchanged at the pixel level, so you can keep editing the same image across 100 rounds without color shifts or detail loss. It also generates native RGBA images with full and partial transparency, so assets come out ready to drop into a layout without background removal, and it improves photo realism and the rendering of dense, small text. At launch it is available in the Doubao, Doubao Work, and Jimeng apps, with API access on Volcano Engine Ark announced as coming soon. ByteDance says a Pro version of the 5.5 series will follow.",
@@ -1778,14 +1780,15 @@
       "transparent-background design assets",
       "images with dense or small text"
     ],
-    "pricingNote": "Available in the Doubao, Doubao Work, and Jimeng apps; API on Volcano Engine Ark announced but not live as of November 9, 2026, so check the official site for current pricing",
+    "pricingNote": "Official Seedream 5.5 API on BytePlus starts at $0.02 per image; 30-day starter packs are Starter $13.99 ($6.99 first purchase, up to 700 images), Professional $35.99 ($24.99 first purchase, up to 1,800 images), and Team $69.99 ($49.99 first purchase, up to 3,500 images); also in Doubao, Doubao Work, and Jimeng apps",
     "strength": "ByteDance image model with stable multi-round editing and transparent-background output.",
     "watchOut": "The Volcano Engine Ark API was announced but not live as of November 9, 2026; check the official site.",
     "freeTier": false,
-    "priceFrom": "See pricing",
+    "priceFrom": "API from $0.02/image",
     "pricingUrl": "https://www.byteplus.com/en/product/seedream",
     "type": "api-model",
-    "status": "api-not-live"
+    "status": "api-not-live",
+    "priceChecked": "2026-12-25"
   },
   {
     "slug": "minimax-h3-image",
@@ -3902,7 +3905,7 @@
     "rank": 150,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-21",
+    "updated": "2026-12-25",
     "added": "2026-11-19",
     "tagline": "Build, test, and publish Snapchat Lenses from the AI coding assistant you already use",
     "description": "Easy Lens CLI is a command line tool from Snap, released on November 18, 2026, that lets AI coding assistants such as Claude Code, Codex, and Cursor build Snapchat Lenses from a plain-language description. The assistant can pull from more than 100 AR building blocks and more than 50 AI asset generators, render preview videos, send Lenses to your phone to test, and publish them to Snapchat with performance tracking in the same session. It supports Web Lens games with leaderboards, camera Lenses, and beauty effects. Lenses go through the same content checks and Lens review as the Easy Lens apps, and creators enrolled in Lens+ Payouts can earn from them. It runs on Mac, Windows, and Linux.",
@@ -3916,7 +3919,9 @@
     "watchOut": "Only builds for Snapchat, needs a Snapchat account, and every Lens still goes through Snap's review before it reaches users.",
     "freeTier": true,
     "priceFrom": "Free",
-    "type": "developer-tool"
+    "type": "developer-tool",
+    "pricingUrl": "https://easylens.snapchat.com/cli",
+    "priceChecked": "2026-12-25"
   },
   {
     "slug": "llama-cpp",
@@ -4219,7 +4224,7 @@
     "rank": 162,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-10",
+    "updated": "2026-12-25",
     "added": "2026-10-27",
     "tagline": "OpenAI's fast, low-cost model for computer use and everyday work",
     "description": "GPT-6.1 Terra is OpenAI's new fast, efficient model for visual reasoning, precise computer use, and clear writing, released in October 2026 as the successor to GPT-5.6 Terra. OpenAI says it scores 15 points higher than GPT-5.6 Terra on its Agents' Last Exam computer-use benchmark at about one-third the cost, cuts factual errors sharply, and more than doubles GPT-5.6 Terra's score on Terminal-Bench 4.0 for coding. It has a 1,050,000-token context window and supports web search, file search, code interpreter, computer use, and MCP tools in the Responses API. It is available to Plus, Pro, Enterprise, and Edu users in ChatGPT Work and Codex, and in the OpenAI API as gpt-6.1-terra. On Arena's Multimodal Index, launched December 9, 2026 to rank AI agents on real tasks with image and document inputs, GPT-6.1 Terra (Max) is tenth with 1,250, and Arena names it the daily driver: near-frontier performance at about a tenth of the price, with a median cost of $1.35 per task.",
@@ -4228,11 +4233,13 @@
       "high-volume document and invoice processing",
       "reading charts, drawings, and screenshots"
     ],
-    "pricingNote": "In ChatGPT Work and Codex on Plus, Pro, Enterprise, and Edu plans; API $1 per 1M input and $5 per 1M output tokens ($0.05 cached input), with Batch and Flex 50% lower",
+    "pricingNote": "In ChatGPT Work and Codex on Plus, Pro, Enterprise, and Edu plans; API Standard short context is $1.00 input ($0.05 cached) and $5.00 output per 1M tokens (long context $2.00 input, $0.10 cached, $7.50 output), with eligible background requests 30% lower for 2-hour and 40% lower for 8-hour windows",
     "strength": "OpenAI's fast, low-cost model for computer use, document processing, and reading charts and screenshots, and Arena's near-frontier pick for the price.",
     "watchOut": "In ChatGPT it is on Plus, Pro, Enterprise, and Edu plans, not the free plan.",
     "freeTier": false,
-    "priceFrom": "API from $1/1M in"
+    "priceFrom": "API from $1/1M in",
+    "pricingUrl": "https://developers.openai.com/api/docs/pricing",
+    "priceChecked": "2026-12-25"
   },
   {
     "slug": "kimi-k3-1-pro",
@@ -4865,7 +4872,7 @@
     "rank": 187,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-14",
+    "updated": "2026-12-25",
     "added": "2026-10-31",
     "tagline": "Microsoft's no-code builder for agents, workflows, and apps",
     "description": "Copilot Studio is Microsoft's platform for building custom agents, workflows, and apps with no code, using natural language or a visual designer. Agents can answer questions, take actions, or run business processes on their own, connect through more than 1,500 prebuilt connectors and MCP servers, and hand work to each other in multi-agent setups. You can publish them to Microsoft 365 Copilot, Teams, SharePoint, websites, and other channels, with Microsoft Entra ID security, Purview audit logs, and dev, test, and production release controls. It includes what was formerly Power Virtual Agents.",
@@ -4874,12 +4881,13 @@
       "IT-governed agents at larger companies",
       "mixing agent steps with classic workflows"
     ],
-    "pricingNote": "Pay as you go at $0.01 per Copilot Credit through an Azure subscription, or $200 a month (billed annually) for a tenant pack of 25,000 credits; prepaid plans save up to 20%; agents used in Microsoft 365 Copilot are included for licensed users; free trial for individuals",
+    "pricingNote": "Tenant capacity packs of 25,000 Copilot Credits at $200 a month, or pay as you go through an Azure subscription with no upfront commitment; pre-purchase Copilot Credit Commit Units save up to 20%; new Azure accounts include a $200 credit; Microsoft 365 Copilot ($30 per user a month) includes internal agent building",
     "strength": "Microsoft's no-code builder for agents, workflows, and apps, including agents used in Microsoft 365 Copilot for licensed users.",
     "watchOut": "Individual access is a free trial; prepaid or $200 a month tenant packs are billed annually, and pay as you go needs an Azure subscription.",
     "freeTier": false,
-    "priceFrom": "from $0.01/credit",
-    "pricingUrl": "https://www.microsoft.com/en-us/copilot/pricing/copilot-studio"
+    "priceFrom": "from $200/mo",
+    "pricingUrl": "https://www.microsoft.com/en-us/copilot/pricing/copilot-studio",
+    "priceChecked": "2026-12-25"
   },
   {
     "featured": false,
@@ -5219,7 +5227,7 @@
     "rank": 200,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-10-16",
+    "updated": "2026-12-25",
     "added": "2026-10-16",
     "tagline": "Multiplayer AI office for teams and agents",
     "description": "Velozity is a shared workspace where teams and AI agents work together in a multiplayer AI office. Built for collaborative agent workflows rather than single-user chat.",
@@ -5228,11 +5236,13 @@
       "shared multiplayer AI workspaces",
       "coordinating multiple agents"
     ],
-    "pricingNote": "Free to start; see official site for plans",
+    "pricingNote": "Free to start with no card needed; agents run on your existing AI subscription or key, or with the built-in Speed agent",
     "strength": "Multiplayer AI office for teams and agents.",
     "watchOut": "Plans beyond free to start are not listed here; check the official site.",
     "freeTier": true,
-    "priceFrom": "Free"
+    "priceFrom": "Free",
+    "pricingUrl": "https://getvelozity.com/",
+    "priceChecked": "2026-12-25"
   },
   {
     "slug": "problembot",
@@ -5619,7 +5629,7 @@
     "rank": 216,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-11",
+    "updated": "2026-12-25",
     "added": "2026-11-11",
     "tagline": "Real-time voice translation for meetings and in-person talks, now powered by DeepL's Aure voice model",
     "description": "DeepL Voice translates speech in real time for online meetings, in-person conversations, and contact centers through the DeepL API for Voice. On November 11, 2026, DeepL introduced Aure, its most lifelike voice model, which continuously adapts the translated voice to changes in the speaker's tone, emotion, emphasis, and pace, in the speaker's own recognizable voice. Aure applies automatically with no setup across DeepL Voice for Online Meetings, DeepL Voice for In-Person Conversations, and the DeepL API for Voice, and at launch it supports English, German, Spanish, French, Italian, Japanese, Portuguese, and Korean; other languages keep using DeepL's existing voice models. Voice for Meetings works in Microsoft Teams, Zoom Meetings, and Google Meet with live translated subtitles across 40+ languages, and the in-person app runs on iOS, Android, and the web. DeepL says it does not permanently store transcripts or translations and never uses your data to train its models.",
@@ -5632,7 +5642,9 @@
     "strength": "Real-time voice translation for meetings and in-person talks, powered by DeepL's Aure voice model.",
     "watchOut": "DeepL Voice is included in DeepL Pro plans (30 minutes per user a month); Voice for Meetings needs its own subscription. Prices listed are German annual rates.",
     "freeTier": false,
-    "priceFrom": "from 7.49 euros/mo"
+    "priceFrom": "from 7.49 euros/mo",
+    "pricingUrl": "https://www.deepl.com/en/pro",
+    "priceChecked": "2026-12-25"
   },
   {
     "featured": false,
@@ -6835,7 +6847,7 @@
     "rank": 263,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-10-17",
+    "updated": "2026-12-25",
     "added": "2026-10-17",
     "tagline": "Open-weight model for coding and long-running agents",
     "description": "Beam is Reflection's first open-weight model, released October 16, 2026 under Apache 2.0 for advanced coding, reasoning, and long-horizon agent work. You can self-host the weights from Hugging Face or call it through Reflection's API and partner platforms.",
@@ -6848,7 +6860,9 @@
     "strength": "Open-weight model for coding and long-running agents, free to start on platform.reflection.ai, under Apache 2.0.",
     "watchOut": "Paid hosted plan details beyond free to start are not listed here.",
     "freeTier": true,
-    "priceFrom": "Free"
+    "priceFrom": "Free",
+    "pricingUrl": "https://reflection.ai",
+    "priceChecked": "2026-12-25"
   },
   {
     "slug": "deepseek",
