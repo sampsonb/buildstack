@@ -977,7 +977,7 @@
     "freePlan": true,
     "priceFrom": "Free",
     "pricingUrl": "https://kilo.ai/pricing",
-    "priceChecked": "2026-12-07",
+    "priceChecked": "2026-12-26",
     "tagline": "Open-source AI coding agent for VS Code, JetBrains, and the CLI",
     "description": "Kilo Code is an open-source AI coding agent with extensions for VS Code and JetBrains, a CLI, and a desktop app. It plans and writes code across files, runs commands, and works with any AI model: free models, local models through Ollama or LM Studio, your own provider keys, or Kilo Gateway, which bills hosted inference at provider rates. The GitHub repo is MIT licensed.",
     "bestFor": [
@@ -1211,7 +1211,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-22",
+    "updated": "2026-12-26",
     "added": "2026-11-22",
     "slug": "researchrabbit",
     "name": "ResearchRabbit",
@@ -1226,10 +1226,12 @@
       "following citation networks",
       "free literature discovery without a chat assistant"
     ],
-    "pricingNote": "The official site says you can sign up for free. A paid plan and a pricing page were not shown today, so the price is unchecked.",
-    "strength": "Free literature maps built from papers you already know, with no paid plan listed on the public site.",
+    "pricingNote": "Free plan is $0 forever (320M+ articles, shared collections, Zotero imports); ResearchRabbit+ is $12.50 a month billed monthly ($10 a month billed annually, with country discount codes available); Institution plans have custom pricing",
+    "strength": "Visual literature maps built from papers you already know, with a free forever tier and optional ResearchRabbit+ for deeper analysis and Zotero sync.",
     "watchOut": "There is no published paid plan or pricing page, and it is a discovery map, not a paper-writing assistant.",
-    "rank": 45
+    "rank": 45,
+    "pricingUrl": "https://www.researchrabbit.ai/pricing",
+    "priceChecked": "2026-12-26"
   },
   {
     "featured": false,
@@ -2081,7 +2083,7 @@
     "freePlan": true,
     "priceFrom": "from $9.99/mo",
     "pricingUrl": "https://www.adobe.com/express/pricing",
-    "priceChecked": "2026-11-21",
+    "priceChecked": "2026-12-26",
     "tagline": "Design app for social posts, flyers, and templates, with a free plan",
     "description": "Adobe Express is a design app for social posts, flyers, short videos, templates, and simple slide decks, with generative tools powered by Adobe Firefly. It runs in a browser and on mobile. A free plan includes basic editing tools, a limited set of templates and fonts, and a small monthly allotment of generative credits. Premium adds more templates, assets, fonts, and credits.",
     "bestFor": [
@@ -2661,7 +2663,7 @@
     "freeTier": true,
     "priceFrom": "from $29/mo",
     "pricingUrl": "https://www.heygen.com/pricing",
-    "priceChecked": "2026-12-08"
+    "priceChecked": "2026-12-26"
   },
   {
     "slug": "synthesia",
@@ -2686,7 +2688,7 @@
     "freeTier": true,
     "priceFrom": "from $19/mo",
     "pricingUrl": "https://www.synthesia.io/pricing",
-    "priceChecked": "2026-12-06"
+    "priceChecked": "2026-12-26"
   },
   {
     "featured": false,
@@ -3253,7 +3255,9 @@
     "watchOut": "The Sora web and app experiences were discontinued April 26, 2026, and the API on September 24, 2026; export remaining content while the window is open.",
     "freeTier": false,
     "priceFrom": "Discontinued",
-    "status": "discontinued"
+    "status": "discontinued",
+    "pricingUrl": "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation",
+    "priceChecked": "2026-12-26"
   },
   {
     "featured": false,
@@ -6746,7 +6750,7 @@
     "rank": 259,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-02",
+    "updated": "2026-12-26",
     "added": "2026-10-15",
     "tagline": "Speech-to-text transcription model",
     "description": "Whisper is OpenAI's speech recognition model for transcription and translation, available via API and open weights for some versions.",
@@ -6755,11 +6759,13 @@
       "subtitle drafts",
       "speech translation"
     ],
-    "pricingNote": "Whisper API $0.006 per minute; OpenAI also lists gpt-transcribe at $0.0045 and gpt-4o-mini-transcribe at $0.003 per minute; open-source Whisper models are free to run yourself",
+    "pricingNote": "Whisper API (whisper-1, marked Deprecated in OpenAI API docs) is $0.006 per minute; open-source Whisper weights stay free to self-host on GitHub",
     "strength": "Speech-to-text transcription, with a hosted Whisper API and open-source models you can run yourself.",
     "watchOut": "Hosted alternatives listed by OpenAI include gpt-transcribe at $0.0045 and gpt-4o-mini-transcribe at $0.003 per minute.",
     "freeTier": true,
-    "priceFrom": "API from $0.006/min"
+    "priceFrom": "API from $0.006/min",
+    "pricingUrl": "https://developers.openai.com/api/docs/models/whisper-1",
+    "priceChecked": "2026-12-26"
   },
   {
     "featured": false,
