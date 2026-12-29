@@ -47,8 +47,11 @@ test('Captions Max price change is in tools.json and logged with a permalink and
 test('tool pages show the latest logged price change under the price answer, and only when one exists', async () => {
   const c = await get('/tool/captions')
   const lead = c.html.match(/<div class="price-lead">([\s\S]*?)<\/div>/)[1]
-  assert.ok(lead.includes('Price change logged <a href="/price-changes/captions-2026-11-30">Nov 30, 2026</a>'))
-  assert.ok(lead.includes('was $24.99 a month'))
+  assert.ok(lead.includes('Price change logged <a href="/price-changes/captions-2026-12-29">Dec 29, 2026</a>'))
+  assert.ok(lead.includes('no AI credits'))
+  const previous = await get('/price-changes/captions-2026-11-30')
+  assert.equal(previous.status, 200)
+  assert.ok(previous.html.includes('$24.99 a month'))
   assert.ok(lead.indexOf('Starting price') < lead.indexOf('Official pricing page'))
   assert.ok(lead.indexOf('Official pricing page') < lead.indexOf('Price change logged'))
   const h = await get('/tool/higgsfield')

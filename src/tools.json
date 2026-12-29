@@ -246,17 +246,17 @@
     "rankReason": "Our pick for web research with citations, with a free plan.",
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-19",
+    "updated": "2026-12-28",
     "added": "2026-10-15",
     "tagline": "AI search engine with cited answers",
-    "description": "Perplexity answers questions with live web sources and citations, useful when you need research you can verify. On November 6, 2026 it added Teammates for Max subscribers on the web: personal agents that take an ongoing job, plan the work, run tasks in parallel, and follow through until results are ready for review. Each teammate can use your Computer tasks, skills, memory, and tools, work with other teammates, and message coworkers in Slack. Computer can also run fully on-device on supported Apple-silicon Macs for Pro, Max, and Enterprise subscribers (Mac app 26.42.0 or later, 36 GB of unified memory recommended), so with your permission it can work across local files and Mac apps such as Notes and Mail without sending that personal data to the cloud. On December 17, 2026, Perplexity introduced Perplexity for Engineering, a coding agent across local dev environments, remote machines, and the cloud that orchestrates frontier models and persistent Teammates from one workspace.",
+    "description": "Perplexity answers questions with live web sources and citations, useful when you need research you can verify. On November 6, 2026 it added Teammates for Max subscribers on the web: personal agents that take an ongoing job, plan the work, run tasks in parallel, and follow through until results are ready for review. Each teammate can use your Computer tasks, skills, memory, and tools, work with other teammates, and message coworkers in Slack. Computer can also run fully on-device on supported Apple-silicon Macs for Pro, Max, and Enterprise subscribers (Mac app 26.42.0 or later, 36 GB of unified memory recommended), so with your permission it can work across local files and Mac apps such as Notes and Mail without sending that personal data to the cloud. On December 17, 2026, Perplexity introduced Perplexity for Engineering, a coding agent across local dev environments, remote machines, and the cloud that orchestrates frontier models and persistent Teammates from one workspace. On December 27, 2026, Perplexity announced on its official X account that paid Pro, Max, and Enterprise subscribers can use DeepSeek V4.1 Flash or Amazon Ergo 1.0 as the orchestrator model for free in the Mac app, Windows app, and Perplexity CLI through January 31, 2027.",
     "bestFor": [
       "web research with citations",
       "ongoing agent work with Teammates",
       "private local Computer tasks on a Mac",
       "current news with citations"
     ],
-    "pricingNote": "Free is $0. Pro is $17 a month billed yearly (the monthly price is not shown). Max is $200 a month or $2,000 a year; the pricing page also shows $167 a month billed yearly. Enterprise Pro is $40 per seat a month or $400 per seat a year. Enterprise Max is listed, but its price is not shown.",
+    "pricingNote": "Free is $0. Pro is $17 a month billed yearly (the monthly price is not shown). Max is $200 a month or $2,000 a year; the pricing page also shows $167 a month billed yearly. Enterprise Pro is $40 per seat a month or $400 per seat a year. Enterprise Max is listed, but its price is not shown. Temporary offer: DeepSeek V4.1 Flash and Amazon Ergo 1.0 are free as orchestrator models for paid Pro, Max, and Enterprise subscribers in the Mac app, Windows app, and CLI through January 31, 2027.",
     "strength": "AI search with cited answers, plus agent work with Teammates and private local Computer tasks on a Mac.",
     "watchOut": "Max is listed as $200 a month or $2,000 a year on the Max help article, and as $167 a month billed yearly on the pricing page. Enterprise Max pricing is not shown.",
     "freeTier": true,
@@ -351,10 +351,10 @@
     "rankReason": "OpenAI's coding agent, included with every ChatGPT plan, Free included for quick tasks.",
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-19",
+    "updated": "2026-12-29",
     "added": "2026-10-23",
     "tagline": "OpenAI's open-source coding agent for your terminal",
-    "description": "OpenAI Codex is OpenAI's coding agent. The open-source Codex CLI reads your repo, edits files, and runs commands inside a sandbox with permission controls, and you can sign in with ChatGPT or use an API key. Version 0.167.0 (November 6, 2026) added an agent command center (codex agents) that marks unread results, switching between connected backends without losing your draft, local image previews while you compose, Google Cloud Vertex AI setup during sign-in, and expandable patch details inside approval prompts. GPT-6.1 Sol became its default model in version 0.161.0 on October 7. Version 0.177.3 (December 11, 2026) made GPT-6.3 Astra the default model in the bundled catalog, and Persistent mode, which lets Astra work on a single request for hours, can be turned on in Codex. Since December 18, 2026, OpenAI's GPT-Live-1.2 also powers voice in Codex.",
+    "description": "OpenAI Codex is OpenAI's coding agent. The open-source Codex CLI reads your repo, edits files, and runs commands inside a sandbox with permission controls, and you can sign in with ChatGPT or use an API key. Version 0.167.0 (November 6, 2026) added an agent command center (codex agents) that marks unread results, switching between connected backends without losing your draft, local image previews while you compose, Google Cloud Vertex AI setup during sign-in, and expandable patch details inside approval prompts. GPT-6.1 Sol became its default model in version 0.161.0 on October 7. Version 0.177.3 (December 11, 2026) made GPT-6.3 Astra the default model in the bundled catalog, and Persistent mode, which lets Astra work on a single request for hours, can be turned on in Codex. Since December 18, 2026, OpenAI's GPT-Live-1.2 also powers voice in Codex. On December 28, 2026, OpenAI added building and previewing iPhone and iPad apps in Codex Cloud for ChatGPT Plus, Pro, and Business: users describe the app on desktop or mobile and get a live preview beside the chat, with no Xcode setup needed for the preview.",
     "bestFor": [
       "agentic coding from the terminal",
       "managing several agent sessions from one command center",
@@ -1236,7 +1236,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-22",
+    "updated": "2026-12-29",
     "added": "2026-11-22",
     "slug": "litmaps",
     "name": "Litmaps",
@@ -1245,7 +1245,7 @@
     "freeTier": true,
     "priceFrom": "from $10/mo",
     "pricingUrl": "https://www.litmaps.com/pricing",
-    "priceChecked": "2026-12-08",
+    "priceChecked": "2026-12-29",
     "tagline": "Literature maps and citation discovery with a free plan",
     "description": "Litmaps builds visual maps of academic papers and their citations, so you can see how a field connects and find papers you missed. It has a Free plan, and Pro starts at $10 a month.",
     "bestFor": [
@@ -1253,7 +1253,7 @@
       "finding related work visually",
       "a low-cost Pro plan for regular literature mapping"
     ],
-    "pricingNote": "Free plan is listed. Pro is $10 a month.",
+    "pricingNote": "Free plan is listed. Pro is $10 a month and requires an academic email address, or $120 a year",
     "strength": "Visual literature maps with a lasting free plan and a low official Pro price of $10 a month.",
     "watchOut": "The free plan is limited, and this is a mapping tool, not a paper-writing assistant.",
     "rank": 46
@@ -1321,7 +1321,7 @@
     "freeTier": false,
     "priceFrom": "from $12/mo",
     "pricingUrl": "https://scite.ai/pricing",
-    "priceChecked": "2026-12-08",
+    "priceChecked": "2026-12-29",
     "tagline": "Research assistant that shows whether later papers supported or contrasted a finding",
     "description": "Scite is an AI research assistant grounded in the scientific literature. Its Smart Citations show how later research has supported, contrasted, or mentioned a paper or claim, with the citing sentence, and its Assistant answers questions with each claim linked to the sentence in the paper it came from. Scite says it reads across more than 323 million full-text scholarly articles, with licensed content from more than 40 publishers, and its database also covers preprints, books, patents, clinical trials, grants, and datasets. It works inside Claude, ChatGPT, and other MCP assistants, and has a Zotero plugin, a browser extension, and an API.",
     "bestFor": [
@@ -1549,7 +1549,7 @@
     "rank": 58,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-10-17",
+    "updated": "2026-12-29",
     "added": "2026-10-17",
     "tagline": "Visual reasoning model for images and video",
     "description": "Glimpse is Elorian's first model, launched October 16, 2026 as a research preview. It reasons over images and video by zooming into regions, rewatching clips at denser frame rates, and running code to measure what it sees.",
@@ -1562,7 +1562,9 @@
     "strength": "Visual reasoning model that zooms into images, rewatches video, and runs code to measure what it sees.",
     "watchOut": "It launched as a research preview; pricing is listed for the API, with a chat UI also available.",
     "freeTier": false,
-    "priceFrom": "API from $0.60/1M in"
+    "priceFrom": "API from $0.60/1M in",
+    "pricingUrl": "https://elorian.ai/blog/introducing-glimpse",
+    "priceChecked": "2026-12-29"
   },
   {
     "slug": "muse-wonder",
@@ -1877,7 +1879,7 @@
     "rank": 71,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-10-16",
+    "updated": "2026-12-28",
     "added": "2026-10-16",
     "tagline": "GEO and AI search visibility for brands",
     "description": "ReSO AI helps brands track and improve how they show up in AI search answers and generative engines. Useful for teams focused on GEO and AI visibility rather than classic SEO alone.",
@@ -1886,11 +1888,13 @@
       "brand presence in LLM answers",
       "monitoring generative search mentions"
     ],
-    "pricingNote": "See official site for pricing",
+    "pricingNote": "Free one-off option with an AI visibility baseline, an AISO report, 6 technical fixes, and one blog; the $1,299 a month plan tracks 150 prompts across ChatGPT, Perplexity, and Google AI Overviews; Custom plan adds Claude, Copilot, and Gemini",
     "strength": "GEO and AI search visibility for brands.",
-    "watchOut": "This listing does not include a price; check the official site.",
+    "watchOut": "The free option is one-off, not an ongoing free plan; ongoing tracking starts at $1,299 a month.",
     "freeTier": false,
-    "priceFrom": "See pricing"
+    "priceFrom": "from $1299/mo",
+    "pricingUrl": "https://www.resollm.ai/pricing/",
+    "priceChecked": "2026-12-28"
   },
   {
     "slug": "leonardo",
@@ -2006,7 +2010,7 @@
     "freePlan": false,
     "priceFrom": "from $14/mo",
     "pricingUrl": "https://openart.ai/pricing",
-    "priceChecked": "2026-12-07",
+    "priceChecked": "2026-12-28",
     "tagline": "AI image and video studio with 100+ models, consistent characters, and a story video Director",
     "description": "OpenArt puts more than 100 image, video, and audio models in one place, with tools for consistent characters, image editing, and a Director feature that turns a story into a multi-shot video. Paid plans share one monthly credit pool across models, with more parallel generations and consistent characters on higher tiers. All paid plans are watermark-free, and an OpenArt MCP lets AI assistants generate through your account.",
     "bestFor": [
@@ -2031,7 +2035,7 @@
     "freeTier": false,
     "priceFrom": "from $14.50/mo",
     "pricingUrl": "https://www.magnific.com/pricing",
-    "priceChecked": "2026-12-07",
+    "priceChecked": "2026-12-28",
     "tagline": "Creative suite with many image and video models, the Magnific upscaler, and a stock library",
     "description": "Magnific, the creative platform formerly called Freepik, puts image, video, and audio generation from many model makers (such as Google Nano Banana, Seedream, and FLUX) in one credit system, next to its own Magnific image and video upscalers, image editing tools, Spaces for multi-step node workflows, and a library of more than 250 million stock photos, videos, vectors, and PSDs. It also offers an MCP server, plugins, a desktop app, and an API.",
     "bestFor": [
@@ -2141,7 +2145,7 @@
     "freePlan": true,
     "priceFrom": "from $1.99/mo",
     "pricingUrl": "https://pixlr.com/pricing/",
-    "priceChecked": "2026-12-07",
+    "priceChecked": "2026-12-28",
     "tagline": "Free browser photo editor with an AI image generator, AI editing tools, and a collage maker",
     "description": "Pixlr is a browser-based photo editor with AI tools: an image generator, generative fill and expand, background removal, face swap, an AI video maker, and a collage maker, alongside the classic Pixlr Editor and Pixlr Express. The free version runs in the browser with ads and limits; paid plans remove ads and add monthly AI credits and access to more image, video, and audio models.",
     "bestFor": [
@@ -2166,7 +2170,7 @@
     "freeTier": true,
     "priceFrom": "from $7.50/mo",
     "pricingUrl": "https://www.photoroom.com/pricing",
-    "priceChecked": "2026-12-07",
+    "priceChecked": "2026-12-28",
     "tagline": "AI product photos for online sellers: cutouts, generated scenes, and batch edits",
     "description": "Photoroom is an AI photo editor and image generator built for e-commerce. It removes backgrounds, generates product scenes and lifestyle backgrounds, dresses AI fashion models, and edits up to thousands of images at once in batch mode, on the web, iOS, and Android. Higher plans add product videos for ads, 4K images, and a Shopify integration, and there is an API and an MCP server for Claude and ChatGPT.",
     "bestFor": [
@@ -2464,7 +2468,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-28",
+    "updated": "2026-12-28",
     "added": "2026-11-20",
     "slug": "higgsfield",
     "name": "Higgsfield",
@@ -2473,7 +2477,7 @@
     "freeTier": true,
     "priceFrom": "from $19/mo",
     "pricingUrl": "https://higgsfield.ai/pricing",
-    "priceChecked": "2026-11-28",
+    "priceChecked": "2026-12-28",
     "tagline": "Creator platform for AI video, images, and ads, with many models in one credit plan",
     "description": "Higgsfield is a web platform where creators generate and edit video, images, and audio with a large set of models, plus studios for ads, cinema, and short drama. It also offers an API, plugins, and a cloud GPU for creative apps. A free plan opens a limited set of models; paid plans add monthly credits and more models. Generations spend credits, and the cost depends on the model, length, and resolution.",
     "bestFor": [
@@ -2481,7 +2485,7 @@
       "ads and short-form creator workflows",
       "trying many video models under one plan"
     ],
-    "pricingNote": "Free plan with a limited set of models and no monthly credits (outputs may show a watermark); Starter is $19 a month with 270 credits, Plus $59 with 1,200 credits, and Ultra $129 with 3,000 credits (Starter was $15 with 200 credits and Plus $49 with 1,000 until late November 2026); Team is $79 per seat a month and Scale is $215 per seat a month; Enterprise is custom; Black Friday discounts on first months and yearly plans are not counted here",
+    "pricingNote": "Free plan with a limited set of models and no monthly credits (outputs may show a watermark); Starter is $19 a month with 270 credits, Plus $59 with 1,200 credits, and Ultra $129 with 3,000 credits (Starter was $15 with 200 credits and Plus $49 with 1,000 until late November 2026); Team is currently $55 per seat a month billed monthly or $45 billed annually (list price $79), and Scale is currently $119.99 per seat a month billed monthly or $80 billed annually (list price $215); Enterprise is custom",
     "strength": "One creator workspace that covers many video and image models, plus dedicated studios for ads and short video.",
     "watchOut": "The free plan has no monthly credits and may watermark outputs, and credit use varies a lot by model and resolution.",
     "rank": 94
@@ -2513,7 +2517,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-25",
+    "updated": "2026-12-29",
     "added": "2026-11-25",
     "category": "video",
     "slug": "magi-2",
@@ -2523,15 +2527,15 @@
     "priceFrom": "See pricing",
     "pricingUrl": "https://higgsfield.ai/pricing",
     "tagline": "Sand.ai video model with native sound, 30-second 1080p clips, and up to 20 references",
-    "description": "Sand.ai launched MAGI-2 on November 24, 2026. It is a mixture-of-experts video model with 480B total and about 28B active parameters that generates up to 30 seconds of 1080p, 25 fps video with synchronized sound, including lip-synced dialogue, foley, and music, in six aspect ratios. One request can take up to 20 references (10 images, 5 videos, and 5 audio clips), with timeline and shot-cut control and editing of existing video. It is available only on Higgsfield and the Higgsfield API for now; Sand.ai says open weights and a technical report will follow, with no date.",
+    "description": "Sand.ai launched MAGI-2 on November 24, 2026. It is a mixture-of-experts video model with 480B total and about 28B active parameters that generates up to 30 seconds of 1080p, 25 fps video with synchronized sound, including lip-synced dialogue, foley, and music, in six aspect ratios. One request can take up to 20 references (10 images, 5 videos, and 5 audio clips), with timeline and shot-cut control and editing of existing video. The hosted version is on Higgsfield and the Higgsfield API. On December 28, 2026, Sand.ai published the inference code on GitHub, and the weights are on Hugging Face under the MAGI Model Community License, which allows free non-commercial use and requires a separate written license for commercial use. The open release has 482B total and about 27B active parameters and generates 540p or 720p video with sound.",
     "bestFor": [
       "AI video with lip-synced dialogue and sound",
       "reference-driven scenes with consistent characters",
       "longer 30-second 1080p clips"
     ],
-    "pricingNote": "Available only on Higgsfield and the Higgsfield API; Higgsfield lists it at 2.5 credits per second of video; credits come with Higgsfield plans; open weights promised by Sand.ai with no date",
+    "pricingNote": "Higgsfield lists MAGI-2 at 2.5 credits per second of video; credits come with Higgsfield plans. Downloadable weights are free for non-commercial use under the MAGI Model Community License; commercial use of those weights needs a separate written license from Sand.ai",
     "strength": "Long 1080p clips with native synchronized sound and up to 20 references, ranked second on the Higgsfield Video Arena at launch.",
-    "watchOut": "Only on Higgsfield for now, so you pay in Higgsfield credits, and the arena and benchmark results are company figures.",
+    "watchOut": "The downloadable weights are for non-commercial use only without a separate license, and the standard bf16 setup needs 8 GPUs with about 240 GB of memory each; arena and benchmark results are company figures.",
     "rank": 96
   },
   {
@@ -2722,7 +2726,7 @@
     "added": "2026-11-30",
     "byoModel": false,
     "category": "video",
-    "priceChecked": "2026-12-07",
+    "priceChecked": "2026-12-28",
     "slug": "colossyan",
     "name": "Colossyan",
     "url": "https://www.colossyan.com",
@@ -2772,7 +2776,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-08",
+    "updated": "2026-12-29",
     "added": "2026-12-08",
     "byoModel": false,
     "category": "video",
@@ -2783,7 +2787,7 @@
     "freePlan": true,
     "priceFrom": "from $10/mo",
     "pricingUrl": "https://creatify.ai/pricing",
-    "priceChecked": "2026-12-08",
+    "priceChecked": "2026-12-29",
     "tagline": "AI video ads from a product link, with AI actors and an ad agent",
     "description": "Creatify makes video and image ads for marketers. Paste a product link or describe the product and it writes scripts and builds ads with 300+ AI actors (avatars), 200+ ad templates, its own Aurora avatar and Boreal video models, and third-party models such as Seedance, Kling, and Veo. Its Ad Agent can connect to your ad accounts and suggest the next ads, and it offers an API and MCP access.",
     "bestFor": [
@@ -2791,7 +2795,7 @@
       "turning a product page into ad variations",
       "AI avatar ads for TikTok and Meta"
     ],
-    "pricingNote": "Free plan with 10 credits a month (up to 2 video ads or 20 image ads, 300 AI actors, watermarked exports); Standard $15 a month or $10 billed yearly with 55 credits; Pro $55 or $38 billed yearly with 280 credits; Ultra $95 or $66 billed yearly with 730 credits; Business $195 or $136 a month billed yearly with 1,500 credits in a shared pool; Enterprise is custom; API plans from $99 a month; unused credits roll over for one extra month",
+    "pricingNote": "Free plan with 10 credits a month (up to 2 video ads or 20 image ads, 300 AI actors, watermarked exports); Standard $15 a month or $10 billed yearly with 55 credits; Pro $55 or $27 billed yearly with 280 credits (holiday sale for new subscriptions through December 31, 2026; previously listed at $38 billed yearly); Ultra $95 or $47 billed yearly with 730 credits (holiday sale for new subscriptions through December 31, 2026; previously listed at $66 billed yearly); Business $195 or $136 a month billed yearly with 1,500 credits in a shared pool; Enterprise is custom; Self-serve API billing is pay as you go with no subscription and a $25 minimum top-up, each top-up valid for 365 days; unused credits roll over for one extra month",
     "strength": "A real free plan plus low entry pricing for AI avatar and product-link video ads.",
     "watchOut": "Free exports are watermarked, credits go fast on premium video models, and the lowest prices need yearly billing.",
     "rank": 106
@@ -2862,7 +2866,7 @@
     "freePlan": false,
     "priceFrom": "from $12/mo",
     "pricingUrl": "https://ltx.studio/pricing",
-    "priceChecked": "2026-12-07",
+    "priceChecked": "2026-12-28",
     "tagline": "AI video studio from Lightricks for storyboards, shots, and finished scenes",
     "description": "LTX Studio is the AI video production app from Lightricks, the maker of the open LTX video models. You write or paste a script, it builds a storyboard, and you generate and edit shots with camera controls, consistent characters (Elements), audio-to-video, video-to-video control, and node-based Flows for repeatable pipelines. Paid plans add third-party models such as Kling, Seedance, Nano Banana, FLUX.2 Pro, and on Pro, Veo 3.1, plus upscaling.",
     "bestFor": [
@@ -3005,7 +3009,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-03",
+    "updated": "2026-12-29",
     "added": "2026-11-22",
     "slug": "captions",
     "name": "Captions",
@@ -3014,7 +3018,7 @@
     "freeTier": true,
     "priceFrom": "from $29.99/mo",
     "pricingUrl": "https://www.captions.ai/pricing",
-    "priceChecked": "2026-12-08",
+    "priceChecked": "2026-12-29",
     "tagline": "Mobile-first AI video editor for talking-head clips, captions, and AI avatars",
     "description": "Captions is an AI video editor and generator for creators, on iPhone, Android, and the web. AI Edit cuts scenes, adds B-roll, and applies a style to your footage in one pass; a chat-based editor takes plain-language changes; and it adds stylized auto captions, translated subtitles in 100+ languages, eye contact correction, denoise, pause and filler-word trimming, and AI music. You can also make an AI twin of yourself or use stock AI avatars.",
     "bestFor": [
@@ -3022,9 +3026,9 @@
       "turning raw footage into a social video",
       "an AI twin for short videos"
     ],
-    "pricingNote": "Free to sign up with basic editing tools and no AI credits; Max is $29.99 a month with 500 credits and 2 seats (it was $24.99 before a November 30, 2026 price change); Frontier is $69.99 a month (1,400 credits), with 2x at $139.99 and 4x at $279.99; Captions says these are its iOS plan prices",
+    "pricingNote": "Free to sign up with basic editing tools and up to 200 free credits to start (these do not renew, and exporting needs a subscription); Max is $29.99 a month with 500 credits and 2 seats (it was $24.99 before a November 30, 2026 price change); Frontier is $69.99 a month (1,400 credits), with 2x at $139.99 and 4x at $279.99; Captions says these are its iOS plan prices",
     "strength": "Fast phone-first editing for talking-head videos, with captions, eye contact fixes, and AI edits in one app.",
-    "watchOut": "The free plan has no AI credits, and the published prices are for the iOS app, so web or Android prices may differ.",
+    "watchOut": "Free credits do not renew and exporting needs a subscription; the published prices are for the iOS app, so web or Android prices may differ.",
     "rank": 115
   },
   {
@@ -3102,7 +3106,7 @@
     "freeTier": true,
     "priceFrom": "from $29/mo",
     "pricingUrl": "https://riverside.com/pricing",
-    "priceChecked": "2026-12-06"
+    "priceChecked": "2026-12-28"
   },
   {
     "featured": false,
@@ -3118,7 +3122,7 @@
     "freePlan": true,
     "priceFrom": "from $19/mo",
     "pricingUrl": "https://lumen5.com/pricing/",
-    "priceChecked": "2026-12-07",
+    "priceChecked": "2026-12-28",
     "tagline": "Turn articles, scripts, and documents into branded marketing videos",
     "description": "Lumen5 is an AI video maker for marketing and communications teams. Start from a link, script, or document and it builds a first cut with stock media from a library of millions of licensed photos and clips, AI images and video, AI voiceover with 1,000+ voices, captions, and brand kits. Higher plans add voice cloning, video translation, and on Team, custom templates, approvals, SSO, and DAM integrations.",
     "bestFor": [
@@ -3145,7 +3149,7 @@
     "freePlan": false,
     "priceFrom": "from $12/mo",
     "pricingUrl": "https://www.submagic.co/pricing",
-    "priceChecked": "2026-12-07",
+    "priceChecked": "2026-12-28",
     "tagline": "AI captions, edits, and clips for short-form videos",
     "description": "Submagic is an AI editor for TikTok, Reels, and YouTube Shorts. It adds animated captions in many languages, auto-zooms, b-roll, sound effects, transitions, and music, trims silences and bad takes, cleans audio, and its Magic Clips feature cuts long videos into short clips. Paid plans include an AI editor called Iris, social publishing and analytics, brand kits, and on Business, an API and integrations.",
     "bestFor": [
@@ -3580,7 +3584,7 @@
     "freePlan": false,
     "priceFrom": "API from $1.40/1M in",
     "pricingUrl": "https://docs.z.ai/guides/overview/pricing",
-    "priceChecked": "2026-12-07",
+    "priceChecked": "2026-12-28",
     "tagline": "Z.ai's flagship coding model, the first built on a Loop Transformer",
     "description": "GLM-5.4 is the flagship model from Z.ai (Zhipu AI), announced November 23, 2026. It runs 28 layers of the GLM-5 base model twice per pass, which Z.ai calls a Loop Transformer, and Z.ai says that gives it the intelligence of models with 2 to 3 trillion parameters at a 750B scale. It is aimed at coding and what Z.ai calls generalized coding (games, 3D, CAD, and video built from code), reads images, and has a 1M-token context. It is on the Z.ai API, the GLM Coding Plan, Z.ai Chat, and Amazon Bedrock; open weights are promised after safety hardening.",
     "bestFor": [
@@ -3651,10 +3655,10 @@
     "rank": 140,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-03",
+    "updated": "2026-12-28",
     "added": "2026-11-03",
     "tagline": "Meituan's long-context multimodal model for agentic coding",
-    "description": "LongCat-2.5 is the newest model from Meituan's LongCat team, released on the LongCat API platform on November 2, 2026. It is natively multimodal, combining visual understanding with agentic coding, and is built for long-horizon agent tasks. LongCat says it works with Claude Code, Codex, Hermes, and other agent harnesses, and the API offers both OpenAI-compatible and Anthropic-compatible endpoints. The context window is 1,048,576 tokens with up to 262,144 output tokens.",
+    "description": "LongCat-2.5 is a model from Meituan's LongCat team, released on the LongCat API platform on November 2, 2026. It is natively multimodal, combining visual understanding with agentic coding, and is built for long-horizon agent tasks. LongCat says it works with Claude Code, Codex, Hermes, and other agent harnesses, and the API offers both OpenAI-compatible and Anthropic-compatible endpoints. The context window is 1,048,576 tokens with up to 262,144 output tokens. On December 18, 2026, the LongCat API platform also made LongCat-2.6-Flash-Preview available.",
     "bestFor": [
       "long-context coding agents",
       "low-cost model for Claude Code or Codex harnesses",
@@ -3665,7 +3669,8 @@
     "watchOut": "The listed API prices are limited-time pay as you go rates.",
     "freeTier": false,
     "priceFrom": "API from $0.30/1M in",
-    "pricingUrl": "https://longcat.ai/pricing"
+    "pricingUrl": "https://longcat.chat/platform/docs/zh/pricing/longcat-2.5",
+    "priceChecked": "2026-12-28"
   },
   {
     "slug": "harness-autonomous",
@@ -3807,7 +3812,7 @@
     "freeTier": true,
     "priceFrom": "Free",
     "pricingUrl": "https://www.testsprite.com/pricing",
-    "priceChecked": "2026-12-08",
+    "priceChecked": "2026-12-29",
     "tagline": "Independent testing agent that checks every code change against what your app should do",
     "description": "TestSprite 4.0, launched on November 20, 2026, is an AI testing agent that checks software separately from the person or coding agent that wrote it. You describe what the product should do (a few sentences, a spec, a Jira or Linear ticket, or a repository), and it explores the running app, writes and runs frontend and backend tests in real browsers, sorts failures into real bugs, test problems, or environment problems, and updates its steps as the interface changes. It posts results as GitHub status checks and works with Claude Code, Codex, and Cursor through its MCP server and open-source CLI.",
     "bestFor": [
@@ -3849,7 +3854,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-04",
+    "updated": "2026-12-28",
     "added": "2026-12-04",
     "byoModel": false,
     "category": "coding",
@@ -3857,21 +3862,21 @@
     "name": "Greptile",
     "url": "https://www.greptile.com",
     "type": "developer-tool",
-    "freeTier": true,
-    "freePlan": true,
-    "priceFrom": "Free",
+    "freeTier": false,
+    "freePlan": false,
+    "priceFrom": "Pay as you go",
     "pricingUrl": "https://www.greptile.com/pricing",
-    "priceChecked": "2026-12-07",
+    "priceChecked": "2026-12-28",
     "tagline": "AI code review for pull requests with context from your whole codebase",
-    "description": "Greptile reviews pull requests with AI that reads your whole codebase, not just the diff, and leaves comments on bugs and issues. Pro adds learning from your team, custom context, cross-repo context, a knowledge base MCP server, analytics, and Jira, Linear, Notion, and coding agent integrations. Enterprise can be self-hosted.",
+    "description": "Greptile reviews pull requests with AI that reads your whole codebase, not just the diff, and leaves comments on bugs and issues. Pro adds learning from your team, custom context, cross-repo context, a knowledge base MCP server, analytics, and Jira, Linear, Notion, and coding agent integrations. Enterprise can be self-hosted. On December 23, 2026, Greptile introduced Greptile v6, which combines multiple models to catch bugs; Greptile said it was live for a subset of customers and rolling out to everyone over the following weeks.",
     "bestFor": [
       "AI reviews on every pull request",
       "review comments that use cross-repo context",
       "teams that want no per-seat fees"
     ],
-    "pricingNote": "Starter is free for 1 active developer with 50 credits a month; Pro is $1 per credit with no seat fees, credits shared across the organization, and a 14-day free trial (a base review is 1 credit, a Plus review 3, an Apex review 10); Enterprise is custom; free for qualified non-commercial open source projects",
-    "strength": "Codebase-aware pull request reviews, with a free plan for one developer and no seat fees on Pro.",
-    "watchOut": "Pro bills per credit, so the monthly cost grows with the number and depth of reviews.",
+    "pricingNote": "Pro and Core start with 100 free credits valid for 2 weeks; Pro is pay as you go at $1 per credit, shared across the organization, with unlimited developers (a base review is 1 credit, a Plus review 3, an Apex review 10); Core is $100 a month for one developer with unlimited Lite reviews; Enterprise is custom; free for qualified non-commercial open source projects",
+    "strength": "Codebase-aware pull request reviews, with pay as you go pricing and no seat fees on Pro.",
+    "watchOut": "There is no ongoing free plan listed; Pro bills per credit, so the monthly cost grows with the number and depth of reviews.",
     "rank": 148
   },
   {
@@ -3888,7 +3893,7 @@
     "freePlan": false,
     "priceFrom": "from $30/mo",
     "pricingUrl": "https://www.qodo.ai/pricing/",
-    "priceChecked": "2026-12-07",
+    "priceChecked": "2026-12-29",
     "tagline": "AI code review platform for pull requests and coding agents (formerly Codium)",
     "description": "Qodo is an AI code review platform: it reviews pull requests with full codebase context, enforces your team rules, and offers review skills that run inside coding agents before a pull request is opened. It includes a context engine with PR history, a cross-repo software map, and an analytics dashboard. Enterprise adds single-tenant, on-prem, and air-gapped options.",
     "bestFor": [
@@ -3975,7 +3980,7 @@
     "freeTier": false,
     "priceFrom": "from $49.99/mo",
     "pricingUrl": "https://www.lindy.ai/pricing",
-    "priceChecked": "2026-12-07"
+    "priceChecked": "2026-12-29"
   },
   {
     "slug": "manus",
@@ -4253,16 +4258,16 @@
     "rank": 163,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-22",
+    "updated": "2026-12-29",
     "added": "2026-10-27",
     "tagline": "Moonshot AI's open-weight model for coding and long agent tasks",
-    "description": "Kimi K3.1 Pro is Moonshot AI's flagship open-weight model, released October 23, 2026, with a 1M-token context window. Moonshot highlights coding, 3D creation, financial research, and long-running agentic work, and offers a Highspeed variant that runs two to three times faster. It is available on kimi.ai, the Kimi apps, the Kimi Work desktop app, Kimi Code, and the Kimi API, and Moonshot says full model weights will be published by November 4, 2026. On December 22, 2026, Moonshot AI released Kimi K3.2 Flash, a smaller, faster companion model with a 1M-token context window and native image and video inputs designed for high-volume everyday work and parallel subagent execution alongside K3.1 Pro (which Moonshot says remains stronger on demanding tasks). Kimi K3.2 Flash is live on kimi.ai, Kimi Work, Kimi Code, and the Kimi app (Free $0, Plus $19/mo or $15/mo billed yearly, Pro $39/mo, Max $99/mo, Ultra $199/mo), with API access and open weights rolling out in the coming weeks at announced API rates of $0.30 per 1M input tokens, $1.20 per 1M output tokens, and $0.006 per 1M cached input tokens.",
+    "description": "Kimi K3.1 Pro is Moonshot AI's flagship open-weight model, released October 23, 2026, with a 1M-token context window. Moonshot highlights coding, 3D creation, financial research, and long-running agentic work, and offers a Highspeed variant that runs two to three times faster. It is available on kimi.ai, the Kimi apps, the Kimi Work desktop app, Kimi Code, and the Kimi API, and Moonshot says full model weights will be published by November 4, 2026. On December 22, 2026, Moonshot AI released Kimi K3.2 Flash, a smaller, faster companion model with a 1M-token context window and native image and video inputs designed for high-volume everyday work and parallel subagent execution alongside K3.1 Pro (which Moonshot says remains stronger on demanding tasks). Kimi K3.2 Flash is live on kimi.ai, Kimi Work, Kimi Code, and the Kimi app (Free $0, Plus $19/mo or $15/mo billed yearly, Pro $39/mo, Max $99/mo, Ultra $199/mo), On December 28, 2026, Moonshot announced that Kimi K3.2 Flash (kimi-k3.2-flash) is live on the Kimi API at $0.30 per 1M input tokens, $1.20 per 1M output tokens, and $0.006 per 1M cached input tokens.",
     "bestFor": [
       "long multi-step agent tasks",
       "coding with a 1M-token context",
       "financial and document research"
     ],
-    "pricingNote": "API $2 per 1M input tokens, $10 per 1M output, and $0.20 cached input (Highspeed $4 and $20); API unlocks after a $1 top-up; in Kimi Code on Plus (Moderato) plans and above",
+    "pricingNote": "API $2 per 1M input tokens, $10 per 1M output, and $0.20 cached input (Highspeed $4 and $20); API unlocks after a $1 top-up; in Kimi Code on Plus (Moderato) plans and above; Kimi K3.2 Flash API is $0.30 per 1M input tokens, $1.20 per 1M output, and $0.006 cached input",
     "strength": "Moonshot AI's open-weight model for coding and long agent tasks.",
     "watchOut": "API access unlocks after a $1 top-up; in Kimi Code it is on Plus (Moderato) plans and above.",
     "freeTier": false,
@@ -4718,7 +4723,7 @@
     "rank": 181,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-18",
+    "updated": "2026-12-28",
     "added": "2026-11-18",
     "tagline": "AI recruiting agent that runs sourcing, screening, interviews, and scheduling from one chat",
     "description": "Tandem is an AI recruiting agent from Joveo, launched on November 17, 2026, for individual recruiters, sourcers, and hiring teams. You describe a role in plain language; Tandem asks for the details it needs, drafts the job description, and shows it to you before anything goes live. It then finds matching candidates, scores each one out of 100 with the evidence behind the score, and reaches out by email, SMS, or both. Candidates apply by chatting with an AI assistant and complete a recorded AI interview with a scorecard, and good fits book free slots on your calendar themselves. Joveo says candidates are told AI is involved, a human makes every decision, and Tandem never rejects anyone.",
@@ -4727,11 +4732,13 @@
       "AI screening interviews with scorecards",
       "self-booked interviews without email back and forth"
     ],
-    "pricingNote": "Free plan to get started; paid plans on the official site",
+    "pricingNote": "Free plan is $0 forever and resets on the 1st of every month; Pro is $49 per user a month with 3.6 times the credits; both plans include every feature, and credits can be topped up",
     "strength": "One chat runs the hiring loop from job description to booked interview, with an evidence-backed score for every candidate.",
     "watchOut": "Brand new as of November 2026, and candidates sit a recorded AI interview, which some applicants may not like.",
     "freeTier": true,
-    "priceFrom": "See pricing"
+    "priceFrom": "See pricing",
+    "pricingUrl": "https://tandem.joveo.com/pricing",
+    "priceChecked": "2026-12-28"
   },
   {
     "slug": "call-e",
@@ -4741,7 +4748,7 @@
     "rank": 182,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-14",
+    "updated": "2026-12-28",
     "added": "2026-11-14",
     "tagline": "Lets your AI assistant or agent make real phone calls for you after you approve the plan",
     "description": "CALL-E, launched by AI Rudder on November 13, 2026, lets AI agents make real phone calls on your behalf, such as booking a table, moving an appointment, calling around for a quote, or checking whether a store has something in stock. It works inside ChatGPT, in personal agents such as Muse, OpenClaw, and Hermes Agent, and in coding tools such as Claude Code, Codex, and Cursor, through an official skill, MCP, TypeScript and Python SDKs, or a REST API. CALL-E asks for anything missing, shows you who it will call and what it will ask, and dials only after you approve that plan. It can get through phone menus and wait on hold, and after each call it reports what was agreed, how confident it is that it met the goal, and the transcript lines that back it up. By default each call introduces itself as CALL-E, a voice agent. It makes outbound calls only, to real US and Canadian numbers.",
@@ -4750,11 +4757,13 @@
       "booking and rescheduling by phone",
       "adding phone calls to your own agent"
     ],
-    "pricingNote": "New users start with 100 free credits; per-call credit prices are not published on the site",
+    "pricingNote": "New users start with 100 free credits; US and Canadian outbound calls cost a model fee plus a carrier fee: One-shot-call is $0.0296 per 10 seconds plus $0.0400 per minute, and Goal is $0.0148 per 10 seconds plus $0.0200 per minute",
     "strength": "Approval before every call, and a transcript-backed result after it.",
-    "watchOut": "Outbound calls only, to real US and Canadian numbers; paid credit prices are not published yet.",
+    "watchOut": "Outbound calls only, to real US and Canadian numbers; carrier fees are billed in whole minutes, and model fees may apply even if the call does not connect.",
     "freeTier": true,
-    "priceFrom": "See pricing"
+    "priceFrom": "See pricing",
+    "pricingUrl": "https://docs.heycall-e.com/billing",
+    "priceChecked": "2026-12-28"
   },
   {
     "featured": false,
@@ -5207,7 +5216,7 @@
     "rank": 199,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-10-26",
+    "updated": "2026-12-28",
     "added": "2026-10-26",
     "tagline": "ThoughtSpot's multiplayer AI for building and sharing work agents",
     "description": "AgentSpot, launched by ThoughtSpot on October 22, 2026, lets anyone describe an agent, a recurring workflow, or an interactive app in plain language, then share it across the company. Agents run on ThoughtSpot's semantic layer, connect to tools such as Slack, Google Workspace, Microsoft 365, Salesforce, and GitHub, keep company, agent, and user memory, and log every action for audit. Usage is measured in DO credits: one per agent conversation, workflow run, or app load.",
@@ -5216,12 +5225,13 @@
       "scheduled business workflows on company data",
       "governed agents with audit trails"
     ],
-    "pricingNote": "Free plan with no time limit and no card: unlimited agents and users plus a weekly allowance of conversations, workflow runs, and app sessions; paid Fleet plan for more usage",
+    "pricingNote": "Free plan with no card: 25 DO credits a week, unlimited agents and users; Fleet is $1,650 a month billed annually with 250 DO credits a week, unlimited agents and users",
     "strength": "ThoughtSpot's multiplayer AI for building and sharing work agents, with a lasting free plan and no card required.",
-    "watchOut": "The free plan has a weekly allowance of conversations, workflow runs, and app sessions; paid Fleet prices are not listed here.",
+    "watchOut": "The free plan is limited to 25 DO credits a week; Fleet costs $1,650 a month billed annually.",
     "freeTier": true,
     "priceFrom": "See pricing",
-    "pricingUrl": "https://www.thoughtspot.com/pricing"
+    "pricingUrl": "https://www.thoughtspot.com/agentspot/pricing",
+    "priceChecked": "2026-12-28"
   },
   {
     "slug": "velozity",
@@ -6878,10 +6888,10 @@
     "rank": 264,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-14",
+    "updated": "2026-12-28",
     "added": "2026-10-15",
     "tagline": "High-value coding and reasoning models",
-    "description": "DeepSeek offers competitive chat and coding models with strong price-to-performance via web and API access. On December 14, 2026, DeepSeek updated V4.1 Flash to DeepSeek-V4.1-Flash-1214 across the web, app, and API, with stronger agent and computer-use abilities and parallel tool calls that cut waiting on long tasks; the API model name (deepseek-flash) and prices did not change. DeepSeek reports 61.1 on Terminal Bench 4.1 and 83.3 on OSWorld V2.1 for the new version; those are its own numbers. deepseek-flash has a 1M-token context window.",
+    "description": "DeepSeek offers competitive chat and coding models with strong price-to-performance via web and API access. On December 14, 2026, DeepSeek updated V4.1 Flash to DeepSeek-V4.1-Flash-1214 across the web, app, and API, with stronger agent and computer-use abilities and parallel tool calls that cut waiting on long tasks; the API model name (deepseek-flash) and prices did not change. DeepSeek reports 61.1 on Terminal Bench 4.1 and 83.3 on OSWorld V2.1 for the new version; those are its own numbers. deepseek-flash has a 1M-token context window. On December 25, 2026, DeepSeek added image search to its Search API, using its in-house search engine to search images with text or find similar images from a query image; image search is billed at the same rate as text search.",
     "bestFor": [
       "cost-efficient coding models",
       "reasoning tasks",
@@ -6928,7 +6938,7 @@
     "rank": 266,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-10-15",
+    "updated": "2026-12-29",
     "added": "2026-10-15",
     "tagline": "Empathic voice AI and expression measurement",
     "description": "Hume AI provides expressive voice interfaces and tools for understanding vocal emotion in conversational AI products.",
@@ -6937,10 +6947,12 @@
       "emotion-aware UX",
       "conversational voice apps"
     ],
-    "pricingNote": "Developer plans on hume.ai",
+    "pricingNote": "Audio Decisions costs $0.47 per 1M input tokens with no commitment; a new organization gets 500,000 input tokens of free trial credit to use in the playground within 30 days; prepaid credit expires 12 months after purchase; Enterprise and on-premises pricing is custom",
     "strength": "Empathic voice AI and expression measurement.",
-    "watchOut": "This listing only points to developer plans on hume.ai; prices are not included here.",
+    "watchOut": "Hume's free trial credit covers playground use only, not API key requests, and purchased credit expires after 12 months.",
     "freeTier": false,
-    "priceFrom": "See pricing"
+    "priceFrom": "API from $0.47/1M in",
+    "pricingUrl": "https://dev.hume.ai/audio-decisions/docs/billing",
+    "priceChecked": "2026-12-29"
   }
 ]

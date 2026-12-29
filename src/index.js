@@ -359,7 +359,7 @@ const SECTION_DATES = {
   '/submit': '2026-11-21',
   '/money': '2026-12-08',
   '/rank-changelog': '2026-12-14',
-  '/vs': '2026-11-23',
+  '/vs': '2026-12-28',
   '/vs/otter-vs-fireflies': '2026-12-11',
   '/vs/lovable-vs-bolt': '2026-12-11',
   '/vs/cursor-vs-windsurf': '2026-12-11',
@@ -381,6 +381,24 @@ const SECTION_DATES = {
 // entry then shows Took effect. When false, date is the day we first confirmed the new price on the
 // official page, and the entry shows First seen. Set it on every new entry.
 const PRICE_CHANGES = [
+  { date: '2026-12-29', slug: 'captions', tool: 'Captions', dateStated: false,
+    item: 'Free plan starting credits',
+    oldPrice: 'Free to sign up with basic editing tools and no AI credits',
+    newPrice: 'Free to sign up with up to 200 free credits to start; credits do not renew and exporting needs a subscription',
+    note: 'We last matched the old free plan on December 8, 2026. Captions has not published an exact effective date on its pricing page. Paid plan prices are unchanged.',
+    source: 'https://www.captions.ai/pricing' },
+  { date: '2026-12-29', slug: 'creatify', tool: 'Creatify', dateStated: false,
+    item: 'Self-serve API billing',
+    oldPrice: 'API plans from $99 a month',
+    newPrice: 'Pay as you go API billing with no subscription; $25 minimum top-up, valid for 365 days',
+    note: 'We last matched the old API price on December 8, 2026. Creatify has not published an exact effective date on its pricing page.',
+    source: 'https://creatify.ai/pricing' },
+  { date: '2026-12-28', slug: 'greptile', tool: 'Greptile', dateStated: false,
+    item: 'Starter free plan and new Core plan',
+    oldPrice: 'Starter free for 1 active developer with 50 credits a month; Pro $1 per credit; Enterprise custom',
+    newPrice: 'No ongoing free plan listed; Pro and Core start with 100 free credits valid for 2 weeks; Pro $1 per credit; Core $100 a month for one developer; Enterprise custom',
+    note: 'We last matched the old plans on December 7, 2026. Greptile has not published an exact effective date on its pricing page.',
+    source: 'https://www.greptile.com/pricing' },
   { date: '2026-11-18', slug: 'deepseek', tool: 'DeepSeek', dateStated: true,
     item: 'API: web search and web fetch calls the model makes during a request',
     oldPrice: '$0.75 per 1,000 searches and $0.75 per 1,000 fetches',
@@ -592,7 +610,16 @@ const GSC_META = {
     description: 'Momentic Mo is an AI QA agent for web, iOS, and Android testing. Free plan includes $50 of monthly usage with no card; Scale is $500 a month and Enterprise is custom.',
   },
 }
+// Freeze hold (2026-12-28): keep these titles until Jan 20, 2027; page bodies show current prices.
+const FROZEN_TITLES = {
+  greptile: 'Greptile pricing: free plan, starts at $0',
+  'longcat-2-5': 'LongCat-2.5 pricing: free plan and starting price',
+  'reso-ai': 'ReSO AI pricing: free plan and starting price',
+  'elorian-glimpse': 'Elorian Glimpse pricing: free plan and starting price',
+  'hume': 'Hume AI pricing: free plan and starting price',
+}
 function toolPageTitle(t) {
+  if (FROZEN_TITLES[t.slug]) return FROZEN_TITLES[t.slug] + ' | ' + NAME
   if (GSC_META[t.slug]) return `${GSC_META[t.slug].title} | ${NAME}`
   if (isGiant(t)) return `${t.name}: ${t.tagline} | ${NAME}`
   return `${t.name} pricing: ${titlePrice(t) || 'free plan and starting price'} | ${NAME}`
@@ -884,6 +911,8 @@ function isNoindexPath(path) {
   if (p.startsWith('/vs/')) return !INDEX_VS.has(p)
   if (p.startsWith('/pricing/')) return !INDEX_PRICE_LISTS.has(p)
   const m = p.match(/^\/price-changes\/(\d{4}-\d{2})$/)
+  // SEO recovery freeze: December 2026 roll-up stays noindex until reconsidered after Jan 20, 2027.
+  if (m && m[1] === '2026-12') return true
   if (m) return priceChanges().filter((x) => x.date.startsWith(m[1])).length < PRICE_MONTH_INDEX_MIN
   return NOINDEX_GUIDES.has(p) || NOINDEX_PAGES.has(p)
 }
@@ -1880,7 +1909,8 @@ app.get('/', (c) => {
 app.get('/categories', (c) => {
   const PD = pageDate('/categories')
   const body = `
-  <section class="hero"><h1>Categories</h1><p class="muted">Browse the full ranked stack by category.</p></section>
+  <section class="hero"><h1>Categories</h1><p class="muted">Browse the full ranked stack by category.</p>
+    <p class="price-lead"><strong>Pricing:</strong> ${tools().filter(hasFreePlan).length} of ${tools().length} tools have a free plan. The price table at the bottom shows the top ranked tool in each category, its price, and the official pricing page.</p></section>
   <h2 class="sr-only">All categories</h2>
   <table class="dir">
     <thead><tr><th scope="col">Category</th><th scope="col">Top three, in rank order</th><th scope="col" class="n">Tools</th></tr></thead>
@@ -1888,7 +1918,21 @@ app.get('/categories', (c) => {
       const list = tools().filter((t) => t.category === k)
       return `<tr><td><a href="/category/${k}">${esc(v.label)}</a><small>${esc(v.blurb)}</small></td><td><ol class="top3">${list.slice(0, 3).map((t) => `<li><a href="/tool/${esc(t.slug)}">${esc(t.name)}</a></li>`).join('')}</ol></td><td class="n">${list.length}</td></tr>`
     }).join('')}</tbody>
-  </table>`
+  </table>
+  <section class="section" id="category-prices">
+    <h2>Prices of the top ranked tool in each category</h2>
+    <div class="panel prose" style="overflow-x:auto">
+    <table class="plans">
+      <thead><tr><th scope="col">Category</th><th scope="col">Top ranked tool</th><th scope="col">Starts at</th><th scope="col">Official source</th><th scope="col">Price checked</th><th scope="col">Tools with a free plan</th></tr></thead>
+      <tbody>${Object.entries(CATEGORIES).map(([k, v]) => {
+        const list = tools().filter((t) => t.category === k).sort((a, b) => a.rank - b.rank)
+        const t = list[0]
+        if (!t) return ''
+        return '<tr><th scope="row"><a href="/category/' + esc(k) + '">' + esc(v.label) + '</a></th><td><a href="/tool/' + esc(t.slug) + '">' + esc(t.name) + '</a></td><td>' + esc(t.priceFrom || 'See pricing') + '</td><td>' + (t.pricingUrl ? pricingLink(t, t.name + ' pricing') : 'No official pricing page linked') + '</td><td>' + (t.pricingUrl && t.priceChecked ? esc(fmtDate(t.priceChecked)) : 'Not yet checked') + '</td><td>' + list.filter(hasFreePlan).length + ' of ' + list.length + '</td></tr>'
+      }).join('')}</tbody>
+    </table>
+    </div>
+  </section>`
   return c.html(layout({
     title: `Categories | ${NAME}`,
     description: 'Browse BuildStack AI tools by category: coding, writing, images, video, agents, research, voice.',
@@ -3139,11 +3183,16 @@ app.get(PRICE_LIST_PATH, (c) => {
   }
   const cards = PRICE_LISTS.filter((l) => !l.category).map(card).join('')
   const catCards = PRICE_LISTS.filter((l) => l.category).map(card).join('')
+  const checkedPrices = tools().filter((t) => t.priceChecked && t.pricingUrl)
+  const freeLead = priceListTools(PRICE_LISTS[0])[0]
+  const monthlyLead = priceListTools(PRICE_LISTS[1])[0]
+  const pricingLead = (t) => esc(t.name) + ': ' + esc(t.priceFrom || 'See pricing') + ' (' + pricingLink(t, 'official pricing') + ', checked ' + esc(fmtDate(t.priceChecked)) + ')'
   const body = `
   <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> › <span aria-current="page">AI tool price lists</span></nav>
   <section class="hero">
     <div class="meta"><span class="tag">Pricing</span></div>
     <h1>AI tool price lists</h1>
+    <p class="price-lead"><strong>Pricing:</strong> ${checkedPrices.filter(hasFreePlan).length} of the ${checkedPrices.length} tools with checked prices have a free plan.${freeLead ? ' The highest ranked one is ' + esc(freeLead.name) + ' (' + pricingLink(freeLead, 'official pricing') + ', checked ' + esc(fmtDate(freeLead.priceChecked)) + ').' : ''}${monthlyLead ? ' The highest ranked tool with a paid plan starting at $10 a month or less is ' + pricingLead(monthlyLead) + '.' : ''}</p>
     <p>AI tools sorted into price bands, using only prices we matched to each tool maker's own pricing page.</p>
     <p class="muted">Last updated: ${fmtDate(PD)} · <a href="${PRICE_PATH}">AI price changes log</a> · <a href="${PRICE_PATH}/rss.xml">RSS feed</a> · Edited by <a href="/about">Sampson Brueher</a></p>
   </section>
@@ -3154,6 +3203,19 @@ app.get(PRICE_LIST_PATH, (c) => {
     <h2>Free plans by category</h2>
     <div class="panel prose">
       <ul class="clean">${catCards}</ul>
+    </div>
+  </section>
+  <section class="section" id="pricing-by-category">
+    <h2>Top ranked free plan in each category</h2>
+    <div class="panel prose" style="overflow-x:auto">
+    <table class="plans">
+      <thead><tr><th scope="col">Category</th><th scope="col">Highest ranked tool with a free plan</th><th scope="col">Price</th><th scope="col">Official source</th><th scope="col">Price checked</th></tr></thead>
+      <tbody>${PRICE_LISTS.filter((l) => l.category).map((l) => {
+        const t = priceListTools(l)[0]
+        if (!t) return ''
+        return '<tr><th scope="row">' + esc(CATEGORIES[l.category].label) + '</th><td><a href="/tool/' + esc(t.slug) + '">' + esc(t.name) + '</a></td><td>' + esc(t.priceFrom || 'See pricing') + '</td><td>' + pricingLink(t, t.name + ' pricing') + '</td><td>' + esc(fmtDate(t.priceChecked)) + '</td></tr>'
+      }).join('')}</tbody>
+    </table>
     </div>
   </section>
   ${priceListHow()}
@@ -3210,6 +3272,10 @@ app.get(`${PRICE_LIST_PATH}/:slug`, (c) => {
 app.get('/vs', (c) => {
   const pairs = vsPairs()
   const PD = pageDate('/vs')
+  const keptPairs = pairs.filter((p) => INDEX_VS.has(p.path))
+  const compared = [...new Map(keptPairs.flatMap((p) => [p.a, p.b]).map((t) => [t.slug, t])).values()].sort((a, b) => a.rank - b.rank)
+  const firstPair = keptPairs[0]
+  const vsIndexPrice = (t) => esc(t.name) + ' ' + esc(t.priceFrom || 'see pricing') + (hasFreePlan(t) ? ' (free plan)' : '') + (t.pricingUrl ? ' (' + pricingLink(t, 'official pricing') + (t.priceChecked ? ', checked ' + esc(fmtDate(t.priceChecked)) : '') + ')' : '')
   const title = `AI Tool Comparisons: Head to Head | ${NAME}`
   const description = `${pairs.length} head to head AI tool comparisons, including ${pairs.slice(0, 3).map((p) => `${p.a.name} vs ${p.b.name}`).join(', ')}. Ranks, free plans, and official pricing from the ${NAME} ranking.`
   const body = `
@@ -3217,7 +3283,18 @@ app.get('/vs', (c) => {
     <div class="meta"><span class="tag">Comparisons</span></div>
     <h1>AI Tool Comparisons, Head to Head</h1>
     <p>Side by side comparisons of tools people often weigh against each other. Every rank, price, and pick on these pages comes from the same data as the rest of ${NAME}, and ranks are not for sale.</p>
+    ${firstPair ? '<p class="price-lead"><strong>Pricing:</strong> ' + vsIndexPrice(firstPair.a) + '; ' + vsIndexPrice(firstPair.b) + '.</p>' : ''}
     <p class="muted">Last updated: ${fmtDate(PD)} · <a href="/methodology">How we rank</a> · Edited by <a href="/about">Sampson Brueher</a></p>
+  </section>
+  <section class="section" id="comparison-prices">
+    <h2>Prices for the tools in these comparisons</h2>
+    <p>${compared.length} tools appear in ${keptPairs.length} of these comparisons. ${compared.filter((t) => hasFreePlan(t)).length} of these tools have a free plan, and ${compared.filter((t) => t.priceChecked && t.pricingUrl).length} have prices checked against the official page.</p>
+    <div class="panel prose" style="overflow-x:auto">
+    <table class="plans">
+      <thead><tr><th scope="col">Tool</th><th scope="col">Free plan</th><th scope="col">Starts at</th><th scope="col">Official source</th><th scope="col">Price checked</th></tr></thead>
+      <tbody>${compared.map((t) => '<tr><th scope="row"><a href="/tool/' + esc(t.slug) + '">' + esc(t.name) + '</a></th><td>' + (hasFreePlan(t) ? 'Yes' : 'None listed') + '</td><td>' + esc(t.priceFrom || 'See pricing') + '</td><td>' + (t.pricingUrl ? pricingLink(t, t.name + ' pricing') : 'No official pricing page linked') + '</td><td>' + (t.pricingUrl && t.priceChecked ? esc(fmtDate(t.priceChecked)) : 'Not yet checked') + '</td></tr>').join('')}</tbody>
+    </table>
+    </div>
   </section>
   <section class="section">
     <div class="panel prose"><ul class="clean">
@@ -3487,7 +3564,7 @@ function altFaq(p) {
 app.get('/alternatives', (c) => {
   const pages = altPages()
   const cursor = bySlug('cursor')
-  const PD = pageDate('/alternatives')
+  const PD = maxDate([pageDate('/alternatives'), '2026-12-28'])
   const title = `Best Alternatives to Popular AI Tools, Ranked | ${NAME}`
   const description = `Ranked alternatives to ${listNames([...(cursor ? ['Cursor'] : []), ...pages.slice(0, 4).map((p) => p.t.name)])}, and more. Every list comes from the ${NAME} ranking, in rank order. Updated ${fmtDate(PD)}.`
   const items = [...(cursor ? [{ name: 'Cursor', path: '/alternatives/cursor', note: 'sorted by how you code' }] : []), ...pages.map((p) => ({ name: p.t.name, path: p.path, note: `top pick: ${p.alts[0].name}` }))]
@@ -3497,6 +3574,7 @@ app.get('/alternatives', (c) => {
     <div class="meta"><span class="tag">Alternatives</span></div>
     <h1>Best Alternatives to Popular AI Tools</h1>
     <p>Thinking of switching? Each page lists the other tools in the same category, in ${NAME} rank order, with free plans, starting prices, strengths, and downsides from the same data as the rest of the site. Ranks are not for sale.</p>
+    ${cursor ? altPriceLine(cursor) : ''}
     <p class="muted">Last updated: ${fmtDate(PD)} · ${items.length} pages · <a href="/methodology">How we rank</a> · Edited by <a href="/about">Sampson Brueher</a></p>
   </section>
   <section class="section">
@@ -3504,6 +3582,16 @@ app.get('/alternatives', (c) => {
       ${items.map((x) => `<li><a href="${x.path}">${esc(x.name)} alternatives</a> <span class="muted">(${esc(x.note)})</span></li>`).join('\n      ')}
     </ul>
     <p>Want two tools side by side instead? See the <a href="/vs">head to head comparisons</a>.</p></div>
+  </section>
+  <section class="section" id="alternative-prices">
+    <h2>Starting prices of the highest ranked alternatives</h2>
+    <p>The highest ranked alternative on each of these ${pages.length} lists, with the official pricing page and the day we checked it.</p>
+    <div class="panel prose" style="overflow-x:auto">
+    <table class="plans">
+      <thead><tr><th scope="col">Alternative to</th><th scope="col">Highest ranked alternative</th><th scope="col">Free plan</th><th scope="col">Starts at</th><th scope="col">Official source</th><th scope="col">Price checked</th></tr></thead>
+      <tbody>${pages.map((pg) => { const t = pg.alts[0]; return '<tr><th scope="row"><a href="' + pg.path + '">' + esc(pg.t.name) + '</a></th><td><a href="/tool/' + esc(t.slug) + '">' + esc(t.name) + '</a></td><td>' + (hasFreePlan(t) ? 'Yes' : 'None listed') + '</td><td>' + esc(t.priceFrom || 'See pricing') + '</td><td>' + (t.pricingUrl ? pricingLink(t, t.name + ' pricing') : 'No official pricing page linked') + '</td><td>' + (t.pricingUrl && t.priceChecked ? esc(fmtDate(t.priceChecked)) : 'Not yet checked') + '</td></tr>' }).join('')}</tbody>
+    </table>
+    </div>
   </section>`
   return c.html(layout({
     title, description, path: '/alternatives', body,
@@ -4642,7 +4730,7 @@ const AGENT_SECTIONS = [
     { slug: 'gpt-6-1-terra', text: 'GPT-6.1 Terra is OpenAI\'s fast, low-cost model for computer use agents that fill in forms and act on screens.' },
     { slug: 'minimax-m3-1-flash', text: 'MiniMax M3.1 Flash is a low-cost model for agent workflows, long coding tasks, and computer use.' },
     { slug: 'mercury-3', text: 'Mercury 3 is a diffusion language model that generates more than 1,000 tokens per second, which keeps agent loops fast.' },
-    { slug: 'kimi-k3-1-pro', text: 'Kimi K3.1 Pro is an open-weight model for long multi-step agent tasks with a 1M-token context; Moonshot added Kimi K3.2 Flash on December 22, 2026 ($0.30/1M input and $1.20/1M output announced for API) as a faster companion for parallel subagents.' },
+    { slug: 'kimi-k3-1-pro', text: 'Kimi K3.1 Pro is an open-weight model for long multi-step agent tasks with a 1M-token context; Moonshot added Kimi K3.2 Flash on December 22, 2026 ($0.30/1M input and $1.20/1M output on the Kimi API, live since December 28, 2026) as a faster companion for parallel subagents.' },
     { slug: 'firecrawl', text: 'Firecrawl turns websites into LLM-ready markdown, so your agent can read the web or you can prepare data for retrieval.' },
   ], watch: 'These are building blocks, not finished agents. You write the code, choose the framework, and pay per token or per page.' },
   { id: 'private', heading: 'Best private, on-device agent: Local Code', items: [
@@ -5807,7 +5895,7 @@ const UGC_PICKS = [
     watch: 'AI generation uses credits that are capped by plan, and the listed prices are for yearly billing.' },
   { slug: 'captions', id: 'captions', heading: 'AI actors and digital twins on your phone', role: 'AI actors and twins on mobile',
     why: 'Captions lets you create digital twins or custom AI actors on its paid plans and edit talking-head clips on your phone, with styled captions for social ads.',
-    watch: 'The free plan has no AI credits, so AI actors need a paid plan, and the published prices are for the iOS app.' },
+    watch: 'The free plan gives up to 200 credits to start, these do not renew, and exporting needs a subscription; the published prices are for the iOS app.' },
 ]
 const UGC_PATH = '/best/ai-ugc-video-generator'
 const UGC_H1 = 'Best AI UGC Video Generators in 2026: AI Actors and Avatars for Ads'

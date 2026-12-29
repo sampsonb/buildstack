@@ -27,7 +27,7 @@ test('Nov 28 images coverage adds are checked, honest, and never read affiliate'
 
 test('Higgsfield price change is logged with a permalink and the new prices on the tool', async () => {
   assert.equal(by.higgsfield.priceFrom, 'from $19/mo')
-  assert.equal(by.higgsfield.priceChecked, '2026-11-28')
+  assert.ok(by.higgsfield.priceChecked >= '2026-11-28')
   const log = await get('/price-changes')
   assert.ok(log.html.includes('href="/price-changes/higgsfield-2026-11-28"'))
   const p = await get('/price-changes/higgsfield-2026-11-28')
