@@ -381,6 +381,12 @@ const SECTION_DATES = {
 // entry then shows Took effect. When false, date is the day we first confirmed the new price on the
 // official page, and the entry shows First seen. Set it on every new entry.
 const PRICE_CHANGES = [
+  { date: '2026-12-08', slug: 'sudowrite', tool: 'Sudowrite', dateStated: true,
+    item: 'Max plan and monthly credits',
+    oldPrice: 'Max $44 a month; Hobby and Student $10 a month with 225,000 credits',
+    newPrice: 'New Max plan $75 a month billed yearly ($900 a year) or $100 a month, with 6,000,000 credits a month; Hobby and Student stays $10 a month billed yearly with 300,000 credits',
+    note: 'Sudowrite announced these plans on December 8, 2026. Existing Max subscriptions became Max (Legacy). Our December 8 check still recorded the earlier prices; we found the change on December 30, 2026.',
+    source: 'https://feedback.sudowrite.com/changelog/plan-updates-more-credits-for-all-plus-rollover-for-pro' },
   { date: '2026-12-29', slug: 'captions', tool: 'Captions', dateStated: false,
     item: 'Free plan starting credits',
     oldPrice: 'Free to sign up with basic editing tools and no AI credits',
@@ -570,9 +576,10 @@ const GSC_META = {
     description: 'Vapi charges $0.05 a minute for hosting plus pass-through model, transcriber, voice, and phone costs; Vapi says typical calls run about $0.08 to $0.13 a minute.',
   },
   // Weekly check 2026-12-16 (90 days to Dec 15): average position about 8 to 21 with real impressions.
+  // Weekly check 2026-12-30: most queries name Copilot Studio itself.
   'copilot-studio': {
-    title: 'Microsoft Copilot Studio pricing: 25,000 credits for $200 a month',
-    description: 'Copilot Studio is $200 a month for a tenant pack of 25,000 Copilot Credits, or pay as you go at $0.01 per Copilot Credit through Azure; prepaid plans save up to 20%.',
+    title: 'Microsoft Copilot Studio: AI agents, workflows and pricing',
+    description: "Copilot Studio is Microsoft's no-code builder for agents, workflows, and apps. A pack of 25,000 Copilot Credits is $200 a month, or pay as you go through Azure.",
   },
   tidio: {
     title: 'Tidio pricing: free plan, Starter $33 and Growth $63 a month',
@@ -1941,6 +1948,24 @@ app.get('/categories', (c) => {
   }))
 })
 
+// Daily improvement 2026-12-30: dated price summary on the indexable category pages.
+function categoryPriceSummary(cat, list) {
+  const checked = list.filter((t) => t.priceChecked && t.pricingUrl)
+  const rows = checked.slice(0, 5)
+  if (!rows.length) return ''
+  const latest = maxDate(checked.map((t) => t.priceChecked))
+  const body = rows.map((t) => '<tr><th scope="row"><a href="/tool/' + esc(t.slug) + '">' + esc(t.name) + '</a></th><td>' +
+    (hasFreePlan(t) ? 'Yes' : 'None listed') + '</td><td>' + esc(t.priceFrom || 'See pricing') + '</td><td>' +
+    pricingLink(t, t.name + ' pricing') + '</td><td>' + esc(fmtDate(t.priceChecked)) + '</td></tr>').join('')
+  return '<section class="section" id="category-prices"><h2>' + esc(cat.label) + ' AI tools: top prices compared</h2>' +
+    '<div class="panel prose" style="overflow-x:auto"><p>' + checked.length + ' of the ' + list.length + ' ' +
+    esc(cat.label.toLowerCase()) + ' tools have prices checked on the maker\'s site. This table shows the ' + rows.length +
+    ' highest ranked of those tools. Latest price check in this category: ' + esc(fmtDate(latest)) + '.</p>' +
+    '<table class="plans"><thead><tr><th scope="col">Tool</th><th scope="col">Free plan</th><th scope="col">Starts at</th>' +
+    '<th scope="col">Official source</th><th scope="col">Price checked</th></tr></thead><tbody>' + body +
+    '</tbody></table></div></section>'
+}
+
 app.get('/category/:slug', (c) => {
   const slug = c.req.param('slug')
   const cat = CATEGORIES[slug]
@@ -1971,6 +1996,7 @@ app.get('/category/:slug', (c) => {
     ${altPages().some((p) => p.t.category === slug) ? `<p class="muted">Switching tools? See the ${listNames(altPages().filter((p) => p.t.category === slug).map((p) => `<a href="${p.path}">${esc(p.t.name)} alternatives</a>`))}, or <a href="/alternatives">all alternatives pages</a>.</p>` : ''}
     <p class="muted">On a budget? See the <a href="/best/free-ai-tools#${slug === 'agents' ? 'automation' : esc(slug)}">best free AI tools for ${esc(cat.label.toLowerCase())}</a>${categoryFreeList(slug) ? `, or the <a href="${priceListPath(categoryFreeList(slug))}">${esc(categoryFreeList(slug).name)}, prices checked</a>` : ''}.</p>
   </section>
+  ${(slug === 'writing' || slug === 'agents') ? categoryPriceSummary(cat, list) : ''}
   <h2 class="cathead">All ${list.length} ${esc(cat.label.toLowerCase())} tools, ranked</h2>
   <div class="rows catrows">${list.map((t, i) => toolCardAt(t, i + 1, 'cat')).join('')}</div>
   ${subscribePanel(`category-${slug}`)}`
@@ -3331,10 +3357,14 @@ app.get('/vs/:pair', (c) => {
   const faq = vsFaq(a, b)
   const priceTable = vsHasPriceTable(a, b)
   const cd = priceTable ? vsCheckedDate(a, b) : ''
-  const title = cd
+  const title = path === '/vs/lovable-vs-bolt' && cd
+    ? 'Lovable vs Bolt.new pricing: ' + (a.priceFrom === b.priceFrom ? 'both paid plans ' + a.priceFrom : a.name + ' ' + a.priceFrom + ', ' + b.name + ' ' + b.priceFrom) + ' | ' + NAME
+    : cd
     ? `${a.name} vs ${b.name} Pricing: Free Plans, Starting Prices | ${NAME}`
     : `${a.name} vs ${b.name}: Ranks, Pricing, Which to Pick | ${NAME}`
-  const description = cd
+  const description = path === '/vs/lovable-vs-bolt' && cd
+    ? 'Bolt.new vs Lovable pricing: Lovable Free has 5 build credits a day (up to 30 a month); Bolt.new Free has 1M tokens a month. Both paid plans start at $25 a month.'
+    : cd
     ? `${a.name} vs ${b.name} pricing, checked against official pages on ${fmtDate(cd)}: ${a.name} ${a.priceFrom || 'see pricing'}, ${b.name} ${b.priceFrom || 'see pricing'}. ${hi.name} ranks #${hi.rank} and ${lo.name} #${lo.rank} on ${NAME}.`
     : `${a.name} vs ${b.name}: ${hi.name} ranks #${hi.rank} and ${lo.name} #${lo.rank} on ${NAME}. Compare free plans, starting prices, strengths, and downsides. Updated ${fmtDate(PD)}.`
   const vsPricePart = (t) => `${esc(t.name)} ${esc(t.priceFrom || 'see pricing')}${hasFreePlan(t) ? ' (free plan)' : ''}${t.pricingUrl ? ` (${pricingLink(t, 'official pricing')})` : ''}`

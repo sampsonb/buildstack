@@ -2293,7 +2293,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-05",
+    "updated": "2026-12-30",
     "added": "2026-12-05",
     "byoModel": false,
     "category": "images",
@@ -2307,13 +2307,13 @@
     "pricingUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
     "priceChecked": "2026-12-21",
     "tagline": "Open-weight image generation and editing model from the Alibaba Qwen team",
-    "description": "Qwen-Image 2.1 is the Qwen team open-weight model for text to image and image editing, released in September 2026. Its image generator has 7 billion parameters; it makes regular or transparent (RGBA) images, edits with up to 10 reference images and masks or painted annotations, and has improved typography. It runs with Hugging Face Diffusers, and a demo is on Hugging Face Spaces.",
+    "description": "Qwen-Image 2.1 is the Qwen team open-weight model for text to image and image editing, released in September 2026. Its image generator has 7 billion parameters; it makes regular or transparent (RGBA) images, edits with up to 10 reference images and masks or painted annotations, and has improved typography. It runs with Hugging Face Diffusers, and a demo is on Hugging Face Spaces. On December 30, 2026, Qwen released Qwen-Image-3.5, a newer hosted model for text to image, image to image, and multi-turn editing through Alibaba Cloud Model Studio. Alibaba Cloud says it supports up to 10 reference images, transparent RGBA output, and consistency across more than 100 rounds of editing.",
     "bestFor": [
       "running an image model on your own GPU",
       "transparent PNG assets and layer edits",
       "images with readable text"
     ],
-    "pricingNote": "Free to download and run yourself under the Qwen Research License, which allows non-commercial research and evaluation use only; commercial use needs a separate license from the Qwen team; the earlier Qwen-Image-2512 weights are Apache 2.0",
+    "pricingNote": "Free to download and run yourself under the Qwen Research License, which allows non-commercial research and evaluation use only; commercial use needs a separate license from the Qwen team; the earlier Qwen-Image-2512 weights are Apache 2.0; the newer hosted Qwen-Image-3.5 is priced separately on Alibaba Cloud Model Studio (International) at $0.008 per input image, $0.012 per 1K output image, and $0.024 per 2K output image",
     "strength": "A compact open image model with transparent output, multi-reference editing, and good text rendering.",
     "watchOut": "The 2.1 weights are licensed for non-commercial use only, and you need your own GPU to run them.",
     "rank": 87
@@ -4130,7 +4130,7 @@
     "freePlan": true,
     "priceFrom": "from $19.90/mo",
     "pricingUrl": "https://www.operaneon.com/subscription",
-    "priceChecked": "2026-12-08",
+    "priceChecked": "2026-12-30",
     "tagline": "Opera's AI browser with free basic chat and paid agents that act on websites",
     "description": "Opera Neon is Opera's AI browser for Windows and macOS. The free plan includes the browser, a built-in ad blocker and VPN, basic AI chat that can summarize pages, and an MCP connector so you can attach tools you already use. The Standard plan adds Neon's own agents that act on websites, deeper research, image and video generation, and a choice of models from major providers.",
     "bestFor": [
@@ -4258,10 +4258,10 @@
     "rank": 163,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-29",
+    "updated": "2026-12-30",
     "added": "2026-10-27",
     "tagline": "Moonshot AI's open-weight model for coding and long agent tasks",
-    "description": "Kimi K3.1 Pro is Moonshot AI's flagship open-weight model, released October 23, 2026, with a 1M-token context window. Moonshot highlights coding, 3D creation, financial research, and long-running agentic work, and offers a Highspeed variant that runs two to three times faster. It is available on kimi.ai, the Kimi apps, the Kimi Work desktop app, Kimi Code, and the Kimi API, and Moonshot says full model weights will be published by November 4, 2026. On December 22, 2026, Moonshot AI released Kimi K3.2 Flash, a smaller, faster companion model with a 1M-token context window and native image and video inputs designed for high-volume everyday work and parallel subagent execution alongside K3.1 Pro (which Moonshot says remains stronger on demanding tasks). Kimi K3.2 Flash is live on kimi.ai, Kimi Work, Kimi Code, and the Kimi app (Free $0, Plus $19/mo or $15/mo billed yearly, Pro $39/mo, Max $99/mo, Ultra $199/mo), On December 28, 2026, Moonshot announced that Kimi K3.2 Flash (kimi-k3.2-flash) is live on the Kimi API at $0.30 per 1M input tokens, $1.20 per 1M output tokens, and $0.006 per 1M cached input tokens.",
+    "description": "Kimi K3.1 Pro is Moonshot AI's flagship open-weight model, released October 23, 2026, with a 1M-token context window. Moonshot highlights coding, 3D creation, financial research, and long-running agentic work, and offers a Highspeed variant that runs two to three times faster. It is available on kimi.ai, the Kimi apps, the Kimi Work desktop app, Kimi Code, and the Kimi API, and Moonshot says full model weights will be published by November 4, 2026. On December 22, 2026, Moonshot AI released Kimi K3.2 Flash, a smaller, faster companion model with a 1M-token context window and native image and video inputs designed for high-volume everyday work and parallel subagent execution alongside K3.1 Pro (which Moonshot says remains stronger on demanding tasks). Kimi K3.2 Flash is live on kimi.ai, Kimi Work, Kimi Code, and the Kimi app (Free $0, Plus $19/mo or $15/mo billed yearly, Pro $39/mo, Max $99/mo, Ultra $199/mo). On December 28, 2026, Moonshot announced that Kimi K3.2 Flash (kimi-k3.2-flash) is live on the Kimi API at $0.30 per 1M input tokens, $1.20 per 1M output tokens, and $0.006 per 1M cached input tokens. Moonshot announced the Kimi Life Science Plugin in its December 30, 2026 update: available in Kimi Work and on Kimi.ai, it includes 20 scientific skills and connectors to more than 10 biomedical databases for tasks such as target assessment, protein design, and manuscript drafting.",
     "bestFor": [
       "long multi-step agent tasks",
       "coding with a 1M-token context",
@@ -4535,7 +4535,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-25",
+    "updated": "2026-12-30",
     "added": "2026-11-25",
     "category": "agents",
     "slug": "dify",
@@ -4545,7 +4545,7 @@
     "freePlan": true,
     "priceFrom": "from $590/yr",
     "pricingUrl": "https://dify.ai/pricing",
-    "priceChecked": "2026-12-08",
+    "priceChecked": "2026-12-30",
     "tagline": "Open-source platform for building AI agents, workflows, and knowledge bases",
     "description": "Dify is a platform for building AI agents and apps with a visual workflow studio, knowledge pipelines for searchable document bases, and a marketplace of tools, models, and integrations. You can use Dify Cloud, self-host the open-source Community Edition, or buy Dify Enterprise for private deployment with SSO and multiple workspaces. Cloud plans include message credits for models from OpenAI, Anthropic, Gemini, xAI, and Tongyi, and you can switch to your own API keys.",
     "bestFor": [
@@ -4553,9 +4553,9 @@
       "visual workflows that connect models, tools, and data",
       "self-hosting an open-source agent platform"
     ],
-    "pricingNote": "Cloud Sandbox is free with 200 message credits; Professional is $590 per workspace a year with 5,000 message credits a month and 3 members; Team is $1590 per workspace a year with 10,000 message credits and 50 members; annual billing saves 17% over monthly; the self-hosted Community Edition is free; Enterprise is custom",
+    "pricingNote": "Cloud Sandbox is free with 200 one-time AI credits; Professional is $590 per workspace a year with 5,000 AI credits a month and 3 members; Team is $1590 per workspace a year with 10,000 AI credits and 50 members; annual billing saves 17% over monthly; the self-hosted Community Edition is free; Enterprise is custom",
     "strength": "Covers agents, workflows, and knowledge bases in one open-source platform, in the cloud or self-hosted.",
-    "watchOut": "Cloud message credits run out on heavy use (then you bring your own API keys), and the listed paid prices are per workspace billed yearly.",
+    "watchOut": "Cloud AI credits run out on heavy use (then you bring your own API keys), and the listed paid prices are per workspace billed yearly.",
     "rank": 174
   },
   {
@@ -4673,7 +4673,7 @@
     "rank": 179,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-14",
+    "updated": "2026-12-30",
     "added": "2026-11-12",
     "tagline": "Open-source, self-hostable workspace for AI coworkers that uses the models and agents you choose",
     "description": "OpenBot is an agent workspace from CopilotKit; version 1.0 launched on November 10, 2026. You create Bots for specific jobs, each with its own instructions, tools, and a conversation you can come back to, and keep them personal or share them with a team. Bots can use models from OpenAI, Anthropic, Google, or xAI, any OpenAI-compatible endpoint, or a local model in Ollama or vLLM, and you can connect agents your engineers already built with LangGraph, Google ADK, or the Claude Agent SDK through the AG-UI protocol. Tools connect through MCP, with Notion, Google Drive, and web search plugins plus hundreds of apps through Composio and Arcade, and Bots also get a browser, files, and a shell; you can watch the browser and take over to sign in yourself. You can allow, require approval for, or deny each action, and activity is kept in an audit trail. The desktop app runs on Mac and Windows, and OpenBot for Business deploys on infrastructure your organization runs.",
@@ -4682,13 +4682,13 @@
       "bringing your own models and existing agents into one app",
       "agents with per-action approvals and an audit trail"
     ],
-    "pricingNote": "Desktop app for Mac and Windows is free for personal use; the OpenBot application template is open source under the MIT license; OpenBot for Business is pay as you go at up to $29 per active user a month, a rate that falls as the team grows, with monthly card billing and no commitment; your model provider charges separately for usage",
+    "pricingNote": "Desktop app for Mac and Windows is free for personal use; the OpenBot application template is open source under the MIT license; OpenBot Team is $5 per active user a month for the first 5 active users and up to $29 per added user a month from the sixth user, plus 5% of monthly model spend above $5,000, with monthly card billing and no commitment; your model provider charges separately for usage; custom annual plans are available for organizations",
     "strength": "Open-source, self-hostable workspace for AI coworkers that uses the models and agents you choose.",
-    "watchOut": "The desktop app is free for personal use, but OpenBot for Business costs up to $29 per active user a month, and model usage is billed separately by your provider.",
+    "watchOut": "The desktop app is free for personal use, but OpenBot Team costs up to $29 per added active user a month, and model usage is billed separately by your provider.",
     "freeTier": true,
     "priceFrom": "Free",
     "pricingUrl": "https://open.bot/pricing",
-    "priceChecked": "2026-12-08"
+    "priceChecked": "2026-12-30"
   },
   {
     "slug": "lumo-desktop",
@@ -4835,7 +4835,7 @@
     "freePlan": false,
     "priceFrom": "from $0.14/min",
     "pricingUrl": "https://bland.ai/pricing",
-    "priceChecked": "2026-12-08",
+    "priceChecked": "2026-12-30",
     "tagline": "AI phone assistants with a single per-minute rate that includes the model and speech",
     "description": "Bland AI is a platform for AI phone assistants that make and take calls. The per-minute rate covers the language model, transcription, and speech, with no separate token charges; phone carriage is billed separately. The Start plan has no platform fee and bills $0.14 per minute. Build is $299 a month plus $0.12 per minute, and Enterprise is custom.",
     "bestFor": [
@@ -5547,7 +5547,7 @@
     "freeTier": true,
     "priceFrom": "from $8.17/mo",
     "pricingUrl": "https://www.notta.ai/en/pricing",
-    "priceChecked": "2026-12-08",
+    "priceChecked": "2026-12-30",
     "tagline": "Meeting transcription with a free plan and a low-cost Pro plan",
     "description": "Notta transcribes meetings and recordings, with speaker identification and AI summaries. The Free plan is $0 and does not need a credit card. Pro is the first paid plan and is billed annually at the listed starting price.",
     "bestFor": [
@@ -5674,7 +5674,7 @@
     "freePlan": true,
     "priceFrom": "from $5/mo",
     "pricingUrl": "https://typecast.ai/pricing/",
-    "priceChecked": "2026-12-08",
+    "priceChecked": "2026-12-30",
     "tagline": "AI voice actors with emotion controls for videos and voiceovers",
     "description": "Typecast is a text to speech studio with a large library of AI voice actors. You type a script, pick a voice, and adjust emotion, speed, and intonation; higher plans add Smart Emotion, instant and professional voice cloning, and video exports with watermark-free output. Voice generation and playback are free on every plan, and credits are used when you download audio.",
     "bestFor": [
@@ -5797,7 +5797,7 @@
     "updated": "2026-11-23",
     "added": "2026-11-23",
     "category": "voice",
-    "priceChecked": "2026-12-08",
+    "priceChecked": "2026-12-30",
     "slug": "cartesia",
     "name": "Cartesia",
     "url": "https://cartesia.ai",
@@ -6158,7 +6158,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-21",
+    "updated": "2026-12-30",
     "added": "2026-11-19",
     "slug": "gamma",
     "name": "Gamma",
@@ -6173,7 +6173,7 @@
       "turning a document or outline into a presentation",
       "quick web pages and one-pagers"
     ],
-    "pricingNote": "Free plan with 400 credits at signup that do not refill and up to 10 slides per prompt; Plus is $9 a month and Pro is $18 a month, both billed annually ($108 and $216 a year); Ultra is $90 a month billed annually; Business and Enterprise plans are for teams",
+    "pricingNote": "Free plan with 400 credits at signup that do not refill and up to 10 slides per prompt; Plus is $9 a month and Pro is $18 a month, both billed annually ($108 and $216 a year); Ultra is $90 a month billed annually ($1,080 a year); paid plans charge per seat, and Gamma also lists Team and Business plans",
     "strength": "Fast AI presentations and documents with PowerPoint import and export, and a free plan to try it.",
     "watchOut": "Free credits run out and do not refill, free decks carry Gamma branding, and content on personal plans may train Gamma AI features unless you opt out.",
     "rank": 236,
@@ -6181,7 +6181,9 @@
       "slide deck",
       "pitch deck",
       "presentation"
-    ]
+    ],
+    "pricingUrl": "https://gamma.app/pricing",
+    "priceChecked": "2026-12-30"
   },
   {
     "slug": "grammarly",
@@ -6705,7 +6707,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-22",
+    "updated": "2026-12-30",
     "added": "2026-11-22",
     "slug": "sudowrite",
     "name": "Sudowrite",
@@ -6714,7 +6716,7 @@
     "freeTier": false,
     "priceFrom": "from $10/mo",
     "pricingUrl": "https://sudowrite.com/pricing",
-    "priceChecked": "2026-12-08",
+    "priceChecked": "2026-12-30",
     "tagline": "AI writing assistant for fiction, novels, and screenplays",
     "description": "Sudowrite is an AI writing tool aimed at fiction writers. Hobby and Student is the starting paid plan, with Professional and Max above it for longer work. Plans start with a free trial and no credit card. A lasting free plan is not listed on the pricing page.",
     "bestFor": [
@@ -6722,7 +6724,7 @@
       "a student or hobby plan for shorter work",
       "longer novel or screenplay drafts on Professional"
     ],
-    "pricingNote": "Hobby and Student is $10 a month with 225,000 credits. Professional is $22 a month. Max is $44 a month. Each plan starts with a free trial and no credit card. A lasting free plan is not listed.",
+    "pricingNote": "Billed yearly, Hobby and Student is $10 a month ($19 monthly) with 300,000 credits a month. Professional is $22 a month ($29 monthly) with 1,500,000 credits. Max is $75 a month ($100 monthly) with 6,000,000 credits. Each plan starts with a free trial and no credit card. A lasting free plan is not listed.",
     "strength": "A fiction-focused writing assistant with a published starting price of $10 a month.",
     "watchOut": "There is no lasting free plan, only a trial, and credit caps may be tight on longer novels.",
     "rank": 257

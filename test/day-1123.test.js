@@ -38,7 +38,9 @@ test('price corrections: Topaz Studio yearly and OpenBot for Business', () => {
   // 2026-12-08: the limited-time sale ended; regular prices are back (Studio $79 a month or $499 a year).
   assert.match(by['topaz-labs'].pricingNote, /Studio with every app is \$79 a month or \$499 a year/)
   assert.ok(!by['topaz-labs'].pricingNote.includes('$399'))
-  assert.match(by.openbot.pricingNote, /up to \$29 per active user a month/)
+  // 2026-12-30: OpenBot now lists $5 for the first 5 active users and up to $29 for added users.
+  assert.match(by.openbot.pricingNote, /\$5 per active user a month for the first 5 active users/)
+  assert.match(by.openbot.pricingNote, /up to \$29 per added user a month/)
 })
 
 test('vs pages with a smaller tool lead with a dated price table', async () => {
