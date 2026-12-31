@@ -594,7 +594,7 @@
     "rankReason": "Gives what your AI builds a live link, hosting, and a database with no setup. Works with Next.js, Astro, TanStack Start, and PHP.",
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-21",
+    "updated": "2026-12-31",
     "added": "2026-11-10",
     "tagline": "Automattic's publishing home for apps and sites your AI builds, with a live link in the chat",
     "description": "Spacefast is a new company from Automattic, the team behind WordPress.com, launched on November 9, 2026. It is not an AI builder itself: you keep working in Claude, ChatGPT, Cursor, Claude Code, Codex, or another agent, and Spacefast gives that agent building instructions, a database, and hosting, then returns a live link right in the chat. Each project gets its own Space that is private by default, saves a version with every change so you can roll back, and supports comments pinned on the page that your AI can turn into fixes. Spaces also include file uploads and built-in visitor stats. You can publish without an account, or use the drop.fast drag-and-drop page, Git pushes, or the npx spacefast CLI. It supports Next.js, TanStack Start, Astro, and PHP projects, and Automattic says app authentication, transactional email, and shared team knowledge are coming in the next few weeks.",
@@ -603,13 +603,13 @@
       "sharing private drafts and collecting comments on the page",
       "small apps that need a ready database"
     ],
-    "pricingNote": "Free to start with no card; Personal plans include $1 a month of usage, custom domains, and a database; Go is $5 a month; Pro is $15 a month with 5 members included, then $15 per extra member; Enterprise is custom",
+    "pricingNote": "Personal is free with no card and includes $1 a month of usage, 20 Spaces, 20 custom domains, and a database; Go is $5 a month; Pro is $15 a month with 5 members included, then $15 per extra member; Enterprise is custom",
     "strength": "Automattic's publishing home for apps and sites your AI builds, with a live link in the chat.",
-    "watchOut": "Personal plans include only $1 a month of usage, plus custom domains and a database. Pro includes 5 members, then $15 per extra member.",
+    "watchOut": "The free Personal plan includes only $1 a month of usage; new builds and Workers pause when it runs out, though existing Spaces stay online. Pro includes 5 members, then $15 per extra member.",
     "freeTier": true,
-    "priceFrom": "from $1/mo",
+    "priceFrom": "Free",
     "pricingUrl": "https://spacefast.com/pricing/",
-    "priceChecked": "2026-12-08",
+    "priceChecked": "2026-12-31",
     "freePlan": true,
     "byoModel": true
   },
@@ -637,7 +637,7 @@
     "freeTier": true,
     "priceFrom": "from $20/mo",
     "pricingUrl": "https://devin.ai/pricing",
-    "priceChecked": "2026-12-08",
+    "priceChecked": "2026-12-31",
     "freePlan": true,
     "byoModel": false
   },
@@ -1054,7 +1054,7 @@
     "added": "2026-11-29",
     "byoModel": false,
     "category": "research",
-    "priceChecked": "2026-12-08",
+    "priceChecked": "2026-12-31",
     "slug": "kagi",
     "name": "Kagi",
     "url": "https://kagi.com",
@@ -1265,7 +1265,7 @@
     "added": "2026-11-29",
     "byoModel": false,
     "category": "research",
-    "priceChecked": "2026-12-07",
+    "priceChecked": "2026-12-31",
     "slug": "connected-papers",
     "name": "Connected Papers",
     "url": "https://www.connectedpapers.com",
@@ -1346,7 +1346,7 @@
     "freeTier": true,
     "priceFrom": "Free",
     "pricingUrl": "https://www.undermind.ai/#pricing",
-    "priceChecked": "2026-12-08",
+    "priceChecked": "2026-12-31",
     "tagline": "AI deep search agent that finds and ranks scientific papers for a plain-language question",
     "description": "Undermind is an AI co-researcher for the scientific literature, started by two MIT quantum physics PhDs and backed by Y Combinator. You describe what you are looking for in plain language, and its deep search reads and ranks papers by how well they match, taking a few minutes per search; you can then chat about the results, write reports, and keep shared workspaces and paper libraries. Undermind says it finds twice as many relevant papers as AI web search. You can also connect it to agents such as Claude and ChatGPT.",
     "bestFor": [
@@ -1958,7 +1958,7 @@
     "freeTier": true,
     "priceFrom": "from $12/mo",
     "pricingUrl": "https://playgroundai.com/design/pricing",
-    "priceChecked": "2026-12-08",
+    "priceChecked": "2026-12-31",
     "tagline": "AI image generator with a free plan and a design editor",
     "description": "Playground AI is an AI image generator and design tool. The free plan lets you create up to 5 images every 3 hours, with 6 monthly credits and a commercial license. Pro raises the cap to 75 images every 3 hours and 1,500 monthly credits. Pro Plus is for heavier use.",
     "bestFor": [
@@ -2326,7 +2326,7 @@
     "rank": 88,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-16",
+    "updated": "2026-12-31",
     "added": "2026-11-16",
     "tagline": "World model that turns photos or a rough layout into explorable 3D worlds, images, and video",
     "description": "Atlas is the world model from World Labs, first introduced on September 1, 2026 and opened to everyone on November 12, 2026, together with its apps and the developer API endpoints behind them. Viewfinder turns photos or generated images into an explorable world: it can generate a world from a single image or reconstruct a real place from up to 64 photos, then lets you move the camera, plot camera paths, and render images and video. Chisel lets you block out a scene first (grayboxing) and see every camera view update as you move things. Splats to Mesh converts 3D Gaussian splats into meshes for games and interactive environments, and Relight changes the lighting of splats. The developer API and integrations, including Blender, bring Atlas into your own apps and 3D tools.",
@@ -2335,11 +2335,13 @@
       "blocking out scenes for film, games, or architecture",
       "exporting worlds as splats or meshes"
     ],
-    "pricingNote": "No pricing is published on the World Labs site yet",
+    "pricingNote": "Credit based: 1,000 credits per US dollar, and purchased credits do not expire; a Frameboy session of up to a minute costs 500 credits ($0.50); prompt enhancement costs 20 credits ($0.02), an image edit 125 credits ($0.125), and an image upscale 10 credits ($0.01); Developer API task rates are shown in the platform and can change",
     "strength": "Generates or reconstructs whole 3D worlds from images and exports them as images, video, splats, or meshes.",
-    "watchOut": "No published pricing, and a world model is a different workflow from a plain text-to-image app.",
+    "watchOut": "Developer API task rates can change, so check the current rate card in the platform; a world model is also a different workflow from a plain text-to-image app.",
     "freeTier": false,
-    "priceFrom": "See site"
+    "priceFrom": "See pricing",
+    "pricingUrl": "https://docs.atlas.worldlabs.ai/billing",
+    "priceChecked": "2026-12-31"
   },
   {
     "slug": "kling",
@@ -2706,7 +2708,7 @@
     "freeTier": false,
     "priceFrom": "from $4.7/mo",
     "pricingUrl": "https://www.d-id.com/pricing/studio/",
-    "priceChecked": "2026-12-07",
+    "priceChecked": "2026-12-31",
     "tagline": "AI avatar videos and interactive visual agents from a script, photo, or document",
     "description": "D-ID makes AI avatar videos and real-time interactive avatars. Its Video Studio turns scripts, briefs, decks, or documents into presenter videos with stock or personal avatars in 120+ languages, its Agentic Videos embed an AI agent that answers viewer questions, and its V4 Expressive Visual Agents hold real-time conversations. An API lets developers create avatars and videos or stream avatars in their own apps.",
     "bestFor": [
@@ -4035,7 +4037,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-19",
+    "updated": "2026-12-31",
     "added": "2026-11-22",
     "slug": "muse-from-meta",
     "name": "Muse from Meta",
@@ -4053,7 +4055,9 @@
     "pricingNote": "Free with a usage limit that refreshes; Power plan $20 a month (500M Muse tokens a week, 10 phone calls a day); Maximum plan $100 a month (3B Muse tokens a week, 20 phone calls a day); Meta says Muse and its subscriptions are in limited testing and not available in all locations",
     "strength": "A personal agent from Meta that acts across your connected apps and your own Chrome tabs, and checks with you before sensitive actions.",
     "watchOut": "It is only in the US, Canada, and Australia, Meta does not publish the size of the free limit, and the Chrome extension acts in your signed-in browser, so sign out of accounts you want kept off-limits.",
-    "rank": 155
+    "rank": 155,
+    "pricingUrl": "https://www.meta.com/help/subscriptions/1021145227643680/",
+    "priceChecked": "2026-12-31"
   },
   {
     "featured": false,
@@ -4571,7 +4575,7 @@
     "freePlan": true,
     "priceFrom": "Free",
     "pricingUrl": "https://www.crewai.com/pricing",
-    "priceChecked": "2026-12-07",
+    "priceChecked": "2026-12-31",
     "tagline": "Framework and platform for teams of AI agents that run business workflows",
     "description": "CrewAI is an open-source (MIT) framework for building crews of AI agents that split up and carry out a task, plus a hosted platform with a visual editor, an AI copilot, tracing, guardrails, human-in-the-loop input, and deployment on CrewAI cloud, your own VPC, or your own infrastructure. Workflows can be exported as MCP servers or UI components and triggered from Slack or Teams.",
     "bestFor": [
@@ -5778,7 +5782,7 @@
     "freePlan": true,
     "priceFrom": "API from $0.16/hr",
     "pricingUrl": "https://www.speechmatics.com/pricing",
-    "priceChecked": "2026-12-07",
+    "priceChecked": "2026-12-31",
     "tagline": "Speech to text API for recorded and real-time audio in 55+ languages",
     "description": "Speechmatics is a speech recognition API for developers. It transcribes recorded files and live audio, with a multilingual model (Melia 1) that handles 55+ languages and switches language mid-sentence, a medical model for clinical terms, and a real-time model built for voice agents with turn detection. Add-ons cover translation, summaries, sentiment, topics, and PII redaction.",
     "bestFor": [
@@ -6208,7 +6212,7 @@
     "freeTier": true,
     "priceFrom": "from $12/mo",
     "pricingUrl": "https://www.grammarly.com/plans",
-    "priceChecked": "2026-12-07"
+    "priceChecked": "2026-12-31"
   },
   {
     "featured": false,
@@ -6476,7 +6480,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-22",
+    "updated": "2026-12-31",
     "added": "2026-11-22",
     "slug": "writesonic",
     "name": "Writesonic",
@@ -6485,17 +6489,17 @@
     "freeTier": false,
     "priceFrom": "from $79/mo",
     "pricingUrl": "https://writesonic.com/pricing",
-    "priceChecked": "2026-12-07",
+    "priceChecked": "2026-12-31",
     "tagline": "AI writing and AI-search visibility for content and SEO",
-    "description": "Writesonic combines AI article writing with tools that track how your brand shows up in ChatGPT, Gemini, and Google AI Overviews. Starter is the first paid plan and is billed annually. Plans start with a free trial. A lasting free plan is not clearly listed on the pricing page.",
+    "description": "Writesonic combines AI article writing with tools that track how your brand shows up in ChatGPT, Gemini, and Google AI Overviews. Essentials is the first paid plan and is billed annually, with unlimited team members. Plans start with a 7-day free trial. A lasting free plan is not clearly listed on the pricing page.",
     "bestFor": [
       "AI articles plus site audits",
       "tracking brand mentions in AI search",
-      "a starting plan for one user and one project"
+      "tracking one project across three AI platforms"
     ],
-    "pricingNote": "Starter is $79 a month, billed annually, with 15 AI articles a month, 10 site audits, and one user. Basic is $199 a month, billed annually. Plans start with a free trial. A lasting free plan is not clearly listed.",
-    "strength": "Combines AI article writing with official AI-search visibility tracking, at a published Starter price of $79 a month billed annually.",
-    "watchOut": "There is no clearly listed lasting free plan, and the Starter price is billed annually.",
+    "pricingNote": "Essentials is $79 a month, billed annually, with 50 prompts across 3 AI platforms, 1 project, and 5 SEO technical audits. Pro is $199 a month and Scale is $399 a month, both billed annually. All three include unlimited team members and start with a 7-day free trial. Enterprise is custom. A lasting free plan is not clearly listed.",
+    "strength": "Combines AI article writing with official AI-search visibility tracking, at a published Essentials price of $79 a month billed annually.",
+    "watchOut": "There is no clearly listed lasting free plan, and the Essentials price is billed annually.",
     "rank": 248
   },
   {
@@ -6689,7 +6693,7 @@
     "rank": 256,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-10",
+    "updated": "2026-12-31",
     "added": "2026-11-10",
     "tagline": "Medium's private writing notebook with an AI assistant you call mid-sentence with @TK",
     "description": "TK is a private, agentic notebook for writing and thinking from Medium, launched on November 9, 2026. You can call its AI assistant without leaving the page by typing @TK mid-sentence, for example to check a fact or pull in a paragraph you wrote earlier. It ships with AI skills for editorial and headline feedback, can match a draft to the style guides of Medium publications, and turns any search, topic, tag, or library into a wiki-style summary page that links back to your notes. It imports your Medium archive plus vaults from Bear and Obsidian, imports and exports Markdown, and includes an MCP server and a Claude skill so your own agent can read what you have written. Medium says no AI company trains on your writing without your permission. Shared social libraries let you get human feedback on drafts.",
@@ -6698,11 +6702,13 @@
       "turning scattered notes into organized ideas",
       "giving your AI agent access to your own notes and drafts"
     ],
-    "pricingNote": "Free with a Medium account on the web, iOS, and Android; Medium says a native desktop app is on the roadmap",
+    "pricingNote": "Free with a Medium account on the web, iOS, and Android; optional TK Pro is $12 a month with 5x more AI usage, custom skills, and early access to new features, and is included in Medium's Friend of Medium plan at $15 a month; Medium says a native desktop app is on the roadmap",
     "strength": "Medium's private writing notebook with an AI assistant you call mid-sentence with @TK.",
-    "watchOut": "It is free with a Medium account on web, iOS, and Android; Medium says a native desktop app is on the roadmap, not available yet.",
+    "watchOut": "The free version needs only a Medium account; TK Pro costs $12 a month on its own or comes with Friend of Medium; Medium says a native desktop app is not available yet.",
     "freeTier": true,
-    "priceFrom": "Free"
+    "priceFrom": "Free",
+    "pricingUrl": "https://medium.com/plans",
+    "priceChecked": "2026-12-31"
   },
   {
     "featured": false,

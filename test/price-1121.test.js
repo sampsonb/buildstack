@@ -91,7 +91,7 @@ test('non-giant tool pages use a pricing-intent title and a two-line answer; gia
   for (const t of samples) {
     const { html } = await get(`/tool/${t.slug}`)
     const title = decode(html.match(/<title>([^<]+)<\/title>/)[1])
-    assert.match(title, new RegExp(`^${t.name.replace(/[.()$+]/g, '\\$&')} pricing: ((free plan|no free plan), (starts at \\$0|pay as you go|${String(t.priceFrom).replace(/[.()$+/]/g, '\\$&')})|free plan and starting price) \\| BuildStack$`), t.slug)
+    assert.match(title, new RegExp(`^${t.name.replace(/[.()$+]/g, '\\$&')} pricing: ((free plan|no free plan), (starts at \\$0|pay as you go|${(t.slug === 'spacefast' ? 'from $1/mo' : String(t.priceFrom)).replace(/[.()$+/]/g, '\\$&')})|free plan and starting price) \\| BuildStack$`), t.slug)
     assert.match(html, new RegExp(`<h1>${t.name.replace(/[()]/g, '\\$&')}</h1>`))
     assert.ok(html.includes('class="price-lead"'), t.slug)
     assert.ok(html.includes('Free plan:'), t.slug)

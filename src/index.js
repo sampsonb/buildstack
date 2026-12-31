@@ -344,7 +344,7 @@ const SECTION_DATES = {
   '/alternatives/cursor': '2026-10-30',
   '/best/ai-coding-agent-for-beginners': '2026-11-21',
   '/best/ai-research-assistant': '2026-11-23',
-  '/best/free-ai-tools': '2026-11-25',
+  '/best/free-ai-tools': '2026-12-31',
   '/best/ai-voice-generator': '2026-12-16',
   '/best/ai-coding-assistant': '2026-11-21',
   '/best/ai-agent-builder': '2026-12-14',
@@ -624,6 +624,10 @@ const FROZEN_TITLES = {
   'reso-ai': 'ReSO AI pricing: free plan and starting price',
   'elorian-glimpse': 'Elorian Glimpse pricing: free plan and starting price',
   'hume': 'Hume AI pricing: free plan and starting price',
+  // 2026-12-31: page body now lists the free Personal plan correctly.
+  'spacefast': 'Spacefast pricing: free plan, from $1/mo',
+  'muse-from-meta': 'Muse from Meta pricing: free plan and starting price',
+  'tk-medium': 'TK by Medium pricing: free plan and starting price',
 }
 function toolPageTitle(t) {
   if (FROZEN_TITLES[t.slug]) return FROZEN_TITLES[t.slug] + ' | ' + NAME
@@ -4250,10 +4254,11 @@ function freeFaq(d) {
 
 app.get(FREE_PATH, (c) => {
   const PD = pageDate(FREE_PATH)
-  const SD = SECTION_DATES[FREE_PATH] || PD
   const d = freeData()
   const { find, picks, byRank } = d
   if (!picks.length) return c.notFound()
+  const freeChecked = byRank.filter((p) => p.t.priceChecked)
+  const freeLatest = maxDate(freeChecked.map((p) => p.t.priceChecked))
   const faq = freeFaq(d)
   const link = (t) => `<a href="/tool/${esc(t.slug)}">${esc(t.name)}</a>`
   const rl = (s) => { const t = find(s); return t ? `${link(t)} (#${t.rank})` : '' }
@@ -4276,7 +4281,7 @@ app.get(FREE_PATH, (c) => {
       <h3 style="margin-top:0;color:var(--text)">${esc(p.t.name)} (#${p.t.rank}, ${catLink(p.t)})</h3>
       <p>${link(p.t)}: ${esc(p.t.tagline)}. BuildStack lists it as best for ${esc(listNames(p.t.bestFor || []))}.</p>
       <p style="margin-bottom:.4rem"><strong>${esc(kindLabel(p))}:</strong> ${esc(p.free)}.</p>
-      <p class="muted" style="margin-bottom:0">Pricing note: ${esc((p.t.pricingNote || 'See official site').replace(/\.$/, ''))}.</p>
+      <p class="muted" style="margin-bottom:0">Pricing note: ${esc((p.t.pricingNote || 'See official site').replace(/\.$/, ''))}. ${p.t.pricingUrl ? pricingLink(p.t, 'Official pricing') + '. ' : ''}${p.t.priceChecked ? 'Price checked ' + esc(fmtDate(p.t.priceChecked)) + '.' : 'Price not yet checked.'}</p>
     </div>`).join('')}
   </section>`
   }
@@ -4285,15 +4290,15 @@ app.get(FREE_PATH, (c) => {
     <div class="meta"><span class="tag">Guide</span><span class="tag">Free</span></div>
     <h1>${esc(FREE_H1)}</h1>
     <p><strong>Short answer:</strong> ${shortHtml}.</p>
-    <p class="muted">Last updated: ${fmtDate(PD)} · Free plans checked on ${fmtDate(SD)} · ${picks.length} free picks · <a href="/methodology">How we rank</a> · Edited by <a href="/about">Sampson Brueher</a></p>
+    <p class="muted">Last updated: ${fmtDate(PD)} · ${freeChecked.length} of ${picks.length} picks with checked prices${freeLatest ? ', latest check ' + fmtDate(freeLatest) : ''} · <a href="/methodology">How we rank</a> · Edited by <a href="/about">Sampson Brueher</a></p>
   </section>
   ${glanceSection(picks)}
   <section class="section">
     <h2>Free AI tools at a glance</h2>
     <div class="panel" style="overflow-x:auto;padding:.5rem">
       <table class="cmp">
-        <thead><tr><th>Tool</th><th>Rank</th><th>Category</th><th>Type of free</th><th>What you get free</th></tr></thead>
-        <tbody>${byRank.map((p) => `<tr><td>${link(p.t)}</td><td>#${p.t.rank}</td><td>${catLink(p.t)}</td><td>${esc(kindLabel(p))}</td><td>${esc(p.free)}</td></tr>`).join('')}</tbody>
+        <thead><tr><th>Tool</th><th>Rank</th><th>Category</th><th>Type of free</th><th>What you get free</th><th>Official source and price check</th></tr></thead>
+        <tbody>${byRank.map((p) => `<tr><td>${link(p.t)}</td><td>#${p.t.rank}</td><td>${catLink(p.t)}</td><td>${esc(kindLabel(p))}</td><td>${esc(p.free)}</td><td>${p.t.pricingUrl ? pricingLink(p.t, p.t.name + ' pricing') + '<br>' : ''}${p.t.priceChecked ? 'Checked <time datetime="' + esc(p.t.priceChecked) + '">' + esc(fmtDate(p.t.priceChecked)) + '</time>' : 'Not yet checked'}</td></tr>`).join('')}</tbody>
       </table>
     </div>
     <p class="muted" style="font-size:.88rem">${guidePriceText(byRank)} Free limits change often, so check the official site before you rely on one.</p>

@@ -38,15 +38,15 @@ test('2026-11-22 note corrections: Otter Business yearly and Kino Editor plan', 
   assert.ok(by.kino.priceChecked >= '2026-11-22')
 })
 
-test('Muse from Meta: agents, free with usage limit, no unverified pricing link', () => {
+test('Muse from Meta: agents, free with usage limit, official pricing link', () => {
   const t = by['muse-from-meta']
   assert.ok(t)
   assert.equal(t.category, 'agents')
   assert.equal(t.rank, by.genspark.rank + 1)
   assert.equal(t.freeTier, true)
   assert.equal(t.priceFrom, 'Free')
-  assert.equal(t.pricingUrl, undefined)
-  assert.equal(t.priceChecked, undefined)
+  assert.equal(t.pricingUrl, 'https://www.meta.com/help/subscriptions/1021145227643680/')
+  assert.ok(t.priceChecked >= '2026-12-31')
   assert.match(t.pricingNote, /Power plan \$20 a month .*Maximum plan \$100 a month/)
 })
 

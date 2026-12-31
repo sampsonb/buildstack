@@ -119,12 +119,12 @@ test('2026-11-22 added tools sit in the intended bands, with neighbors in order'
   assert.equal(by.kudonovel.rank, by.sudowrite.rank + 1)
 })
 
-test('Muse from Meta still points at Meta official muse.ai, with prices unchecked', () => {
+test('Muse from Meta still points at Meta official muse.ai, with prices checked', () => {
   const t = by['muse-from-meta']
   assert.equal(t.url, 'https://muse.ai')
   assert.equal(t.category, 'agents')
-  assert.equal(t.pricingUrl, undefined)
-  assert.equal(t.priceChecked, undefined)
+  assert.equal(t.pricingUrl, 'https://www.meta.com/help/subscriptions/1021145227643680/')
+  assert.ok(t.priceChecked >= '2026-12-31')
   assert.equal(t.priceFrom, 'Free')
   assert.match(t.pricingNote, /Power plan \$20 a month .*Maximum plan \$100 a month/)
 })
