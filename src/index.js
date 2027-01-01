@@ -349,11 +349,11 @@ const SECTION_DATES = {
   '/best/ai-coding-assistant': '2026-11-21',
   '/best/ai-agent-builder': '2026-12-14',
   '/best/ai-tools-for-small-business': '2026-12-14',
-  '/best/ai-transcription-tool': '2026-11-21',
-  '/best/ai-writing-tool': '2026-11-21',
+  '/best/ai-transcription-tool': '2027-01-01',
+  '/best/ai-writing-tool': '2027-01-01',
   '/best/ai-image-generator': '2026-11-21',
-  '/best/ai-video-editor-for-youtube': '2026-11-25',
-  '/best/ai-video-generator': '2026-11-25',
+  '/best/ai-video-editor-for-youtube': '2027-01-01',
+  '/best/ai-video-generator': '2027-01-01',
   '/best/ai-ugc-video-generator': '2026-12-08',
   '/guides/how-celebrity-deepfakes-are-made': '2026-11-13',
   '/submit': '2026-11-21',
@@ -624,6 +624,8 @@ const FROZEN_TITLES = {
   'reso-ai': 'ReSO AI pricing: free plan and starting price',
   'elorian-glimpse': 'Elorian Glimpse pricing: free plan and starting price',
   'hume': 'Hume AI pricing: free plan and starting price',
+  // 2027-01-01: page body now lists BytePlus token pack pricing.
+  'seedance-2-5': 'Seedance 2.5 pricing: free plan and starting price',
   // 2026-12-31: page body now lists the free Personal plan correctly.
   'spacefast': 'Spacefast pricing: free plan, from $1/mo',
   'muse-from-meta': 'Muse from Meta pricing: free plan and starting price',
@@ -1368,6 +1370,24 @@ function pricingSourceLine(t) {
   return t.priceChecked
     ? `${pricingLink(t)}, price checked ${esc(fmtDate(t.priceChecked))}`
     : pricingLink(t)
+}
+
+function guidePricingAnswer(list, slug) {
+  const unique = [...new Map(list.map((p) => [p.t.slug, p.t])).values()]
+  if (!unique.length) return ''
+  const lead = unique.find((t) => t.slug === slug) || unique[0]
+  const price = String(lead.priceFrom || '')
+  let answer
+  if (price.startsWith('from ')) answer = esc(lead.name) + ' starts at ' + esc(price.slice(5))
+  else if (price === 'Free') answer = esc(lead.name) + ' is free to use'
+  else answer = esc(lead.name) + ': ' + esc(price || 'see the official pricing')
+  if (lead.freeTier && price !== 'Free') answer += ', and it has a free tier'
+  else if (lead.freeTier === false) answer += ', with no free tier listed'
+  const source = lead.pricingUrl ? ' (' + pricingLink(lead, lead.name + ' official pricing') + (lead.priceChecked ? ', checked ' + esc(fmtDate(lead.priceChecked)) : '') + ')' : ''
+  const checked = unique.filter((t) => t.priceChecked)
+  const latest = maxDate(checked.map((t) => t.priceChecked))
+  const free = unique.filter((t) => t.freeTier).length
+  return '<p class="guide-price"><strong>Pricing:</strong> ' + answer + source + '. ' + free + ' of the ' + unique.length + ' tools in this guide have a free tier; ' + checked.length + ' of ' + unique.length + ' have checked prices' + (latest ? ', latest check ' + esc(fmtDate(latest)) : '') + '.</p>'
 }
 
 // Price tag (redesign phase 2). A "from $20/mo" price splits into amount and unit; anything
@@ -2270,6 +2290,7 @@ app.get('/tool/:slug', (c) => {
     <section class="tsec prose" id="what-it-is">
         <h2>What it is</h2>
         <p>${esc(t.description)}</p>
+        ${t.slug === 'grok' ? '<p><strong>Sources:</strong> <a href="https://x.ai/news/grok-5" rel="noopener noreferrer" target="_blank">Grok 5 announcement</a> and <a href="https://docs.x.ai/docs/models" rel="noopener noreferrer" target="_blank">official Grok API pricing</a>.</p>' : ''}
         ${t.slug === 'cursor' ? '<p><strong>Compare.</strong> See the <a href="/alternatives/cursor">best Cursor alternatives, sorted by how you code</a>.</p>' : ''}
         ${altPageFor(t.slug) ? `<p><strong>Compare.</strong> See the <a href="/alternatives/${esc(t.slug)}">best ${esc(t.name)} alternatives, ranked</a>.</p>` : ''}
         ${(() => { const g = []; if (t.slug !== 'cursor' && CURSOR_ALT_GROUPS.some((x) => x.slugs.includes(t.slug))) g.push('<a href="/alternatives/cursor">Best Cursor alternatives</a>'); if (BEGINNER_PICKS.some((x) => x.slug === t.slug) || BEGINNER_GROW.includes(t.slug) || BEGINNER_PUBLISH.includes(t.slug)) g.push('<a href="/best/ai-coding-agent-for-beginners">Best AI coding agents for beginners</a>'); if (RESEARCH_PICKS.some((x) => x.slug === t.slug)) g.push('<a href="/best/ai-research-assistant">Best AI research assistants</a>'); if (FREE_PICKS.some((x) => x.slug === t.slug)) g.push('<a href="/best/free-ai-tools">Best free AI tools</a>'); if (VOICE_PICKS.some((x) => x.slug === t.slug)) g.push('<a href="/best/ai-voice-generator">Best AI voice generators</a>'); if (t.category === 'coding') g.push('<a href="/best/ai-coding-assistant">Best AI coding assistants</a>'); if (t.category === 'agents') g.push('<a href="/best/ai-agent-builder">Best AI agent builders</a>'); if (SMB_STACK.some((x) => x.slug === t.slug) || SMB_SECTIONS.some((x) => x.items.some((it) => it.slug === t.slug))) g.push('<a href="/best/ai-tools-for-small-business">Best AI tools for small business</a>'); if (TRANS_PICKS.some((x) => x.slug === t.slug)) g.push('<a href="/best/ai-transcription-tool">Best AI transcription tools</a>'); if (WRITE_PICKS.some((x) => x.slug === t.slug) || WRITE_WORKFLOW.some((x) => x.slug === t.slug)) g.push('<a href="/best/ai-writing-tool">Best AI writing tools</a>'); if (IMAGE_PICKS.some((x) => x.slug === t.slug)) g.push('<a href="/best/ai-image-generator">Best AI image generators</a>'); if (VIDEO_PICKS.some((x) => x.slug === t.slug)) g.push('<a href="/best/ai-video-editor-for-youtube">Best AI video editors for YouTube</a>'); if (VIDEOGEN_PICKS.some((x) => x.slug === t.slug)) g.push('<a href="/best/ai-video-generator">Best AI video generators</a>'); if (UGC_PICKS.some((x) => x.slug === t.slug)) g.push('<a href="/best/ai-ugc-video-generator">Best AI UGC video generators</a>'); return g.length ? `<p class="muted">Listed in: ${g.join(' · ')}</p>` : '' })()}
@@ -5189,7 +5210,8 @@ app.get(TRANS_PATH, (c) => {
     <div class="meta"><span class="tag">Guide</span><span class="tag">Voice</span></div>
     <h1>${esc(TRANS_H1)}</h1>
     <p><strong>Short answer:</strong> ${shortHtml}.</p>
-    <p class="muted">Last updated: ${fmtDate(PD)} · Pricing from official pages, most rechecked on ${fmtDate(SD)} · ${picks.length} picks · <a href="/methodology">How we rank</a> · Edited by <a href="/about">Sampson Brueher</a></p>
+    ${guidePricingAnswer(byRank, 'descript')}
+    <p class="muted">Last updated: ${fmtDate(PD)} · Pricing from official pages · ${picks.length} picks · <a href="/methodology">How we rank</a> · Edited by <a href="/about">Sampson Brueher</a></p>
   </section>
   ${glanceSection(picks)}
   <section class="section">
@@ -5197,7 +5219,7 @@ app.get(TRANS_PATH, (c) => {
     <div class="panel" style="overflow-x:auto;padding:.5rem">
       <table class="cmp">
         <thead><tr><th>Tool</th><th>Rank</th><th>App or model</th><th>Best for</th><th>Pricing</th></tr></thead>
-        <tbody>${byRank.map((p) => `<tr><td>${link(p.t)}</td><td>#${p.t.rank}</td><td>${esc(TRANS_TYPES[p.type])}</td><td>${esc(listNames(p.t.bestFor || []))}</td><td>${esc(p.t.pricingNote)}</td></tr>`).join('')}</tbody>
+        <tbody>${byRank.map((p) => `<tr><td>${link(p.t)}</td><td>#${p.t.rank}</td><td>${esc(TRANS_TYPES[p.type])}</td><td>${esc(listNames(p.t.bestFor || []))}</td><td>${esc(p.t.pricingNote)}<span class="muted" style="display:block;font-size:.85rem;margin-top:.35rem">${p.t.pricingUrl ? pricingLink(p.t, p.t.name + ' official pricing') + ' · ' : ''}${p.t.priceChecked ? 'Checked <time datetime="' + esc(p.t.priceChecked) + '">' + esc(fmtDate(p.t.priceChecked)) + '</time>' : 'Price not yet checked'}</span></td></tr>`).join('')}</tbody>
       </table>
     </div>
     <p class="muted" style="font-size:.88rem">${guidePriceText(byRank)} Transcription pricing changes often, so check the official site before you buy.</p>
@@ -5347,6 +5369,7 @@ app.get(WRITE_PATH, (c) => {
     <div class="meta"><span class="tag">Guide</span><span class="tag">Writing</span></div>
     <h1>${esc(WRITE_H1)}</h1>
     <p><strong>Short answer:</strong> ${shortHtml}.</p>
+    ${guidePricingAnswer(byRank, 'claude')}
     <p class="muted">Last updated: ${fmtDate(PD)} · Pricing from official pages · ${picks.length} picks · <a href="/methodology">How we rank</a> · Edited by <a href="/about">Sampson Brueher</a></p>
   </section>
   ${glanceSection(picks)}
@@ -5355,7 +5378,7 @@ app.get(WRITE_PATH, (c) => {
     <div class="panel" style="overflow-x:auto;padding:.5rem">
       <table class="cmp">
         <thead><tr><th>Tool</th><th>Rank</th><th>Our pick for</th><th>Best for</th><th>Pricing</th></tr></thead>
-        <tbody>${byRank.map((p) => `<tr><td>${link(p.t)}</td><td>#${p.t.rank}</td><td>${esc(p.role)}</td><td>${esc(listNames(p.t.bestFor || []))}</td><td>${esc(p.t.pricingNote)}</td></tr>`).join('')}</tbody>
+        <tbody>${byRank.map((p) => `<tr><td>${link(p.t)}</td><td>#${p.t.rank}</td><td>${esc(p.role)}</td><td>${esc(listNames(p.t.bestFor || []))}</td><td>${esc(p.t.pricingNote)}<span class="muted" style="display:block;font-size:.85rem;margin-top:.35rem">${p.t.pricingUrl ? pricingLink(p.t, p.t.name + ' official pricing') + ' · ' : ''}${p.t.priceChecked ? 'Checked <time datetime="' + esc(p.t.priceChecked) + '">' + esc(fmtDate(p.t.priceChecked)) + '</time>' : 'Price not yet checked'}</span></td></tr>`).join('')}</tbody>
       </table>
     </div>
     <p class="muted" style="font-size:.88rem">${guidePriceText(byRank)} AI pricing changes often, so check the official site before you buy.</p>
@@ -5671,6 +5694,7 @@ app.get(VIDEO_PATH, (c) => {
     <div class="meta"><span class="tag">Guide</span><span class="tag">Video</span></div>
     <h1>${esc(VIDEO_H1)}</h1>
     <p><strong>Short answer:</strong> ${shortHtml}.</p>
+    ${guidePricingAnswer(byRank, 'descript')}
     <p class="muted">Last updated: ${fmtDate(PD)} · Pricing from official pages · ${picks.length} picks · <a href="/methodology">How we rank</a> · Edited by <a href="/about">Sampson Brueher</a></p>
   </section>
   ${glanceSection(picks)}
@@ -5679,7 +5703,7 @@ app.get(VIDEO_PATH, (c) => {
     <div class="panel" style="overflow-x:auto;padding:.5rem">
       <table class="cmp">
         <thead><tr><th>Tool</th><th>Rank</th><th>Our pick for</th><th>Best for</th><th>Pricing</th></tr></thead>
-        <tbody>${byRank.map((p) => `<tr><td>${link(p.t)}</td><td>#${p.t.rank}</td><td>${esc(p.role)}</td><td>${esc(listNames(p.t.bestFor || []))}</td><td>${esc(p.t.pricingNote)}</td></tr>`).join('')}</tbody>
+        <tbody>${byRank.map((p) => `<tr><td>${link(p.t)}</td><td>#${p.t.rank}</td><td>${esc(p.role)}</td><td>${esc(listNames(p.t.bestFor || []))}</td><td>${esc(p.t.pricingNote)}<span class="muted" style="display:block;font-size:.85rem;margin-top:.35rem">${p.t.pricingUrl ? pricingLink(p.t, p.t.name + ' official pricing') + ' · ' : ''}${p.t.priceChecked ? 'Checked <time datetime="' + esc(p.t.priceChecked) + '">' + esc(fmtDate(p.t.priceChecked)) + '</time>' : 'Price not yet checked'}</span></td></tr>`).join('')}</tbody>
       </table>
     </div>
     <p class="muted" style="font-size:.88rem">${guidePriceText(byRank)} AI pricing changes often, so check the official site before you buy.</p>
@@ -5826,6 +5850,7 @@ app.get(VIDEOGEN_PATH, (c) => {
     <div class="meta"><span class="tag">Guide</span><span class="tag">Video</span></div>
     <h1>${esc(VIDEOGEN_H1)}</h1>
     <p><strong>Short answer:</strong> ${shortHtml}.</p>
+    ${guidePricingAnswer(byRank, 'runway')}
     <p class="muted">Last updated: ${fmtDate(PD)} · Pricing from official pages · ${picks.length} picks · <a href="/methodology">How we rank</a> · Edited by <a href="/about">Sampson Brueher</a></p>
   </section>
   ${glanceSection(picks)}
@@ -5834,7 +5859,7 @@ app.get(VIDEOGEN_PATH, (c) => {
     <div class="panel" style="overflow-x:auto;padding:.5rem">
       <table class="cmp">
         <thead><tr><th>Tool</th><th>Rank</th><th>Text-to-video or image-to-video</th><th>Best for</th><th>Pricing</th></tr></thead>
-        <tbody>${byRank.map((p) => `<tr><td>${link(p.t)}</td><td>#${p.t.rank}</td><td>${esc(p.mode)}</td><td>${esc(p.role)}</td><td>${esc(p.t.pricingNote)}</td></tr>`).join('')}</tbody>
+        <tbody>${byRank.map((p) => `<tr><td>${link(p.t)}</td><td>#${p.t.rank}</td><td>${esc(p.mode)}</td><td>${esc(p.role)}</td><td>${esc(p.t.pricingNote)}<span class="muted" style="display:block;font-size:.85rem;margin-top:.35rem">${p.t.pricingUrl ? pricingLink(p.t, p.t.name + ' official pricing') + ' · ' : ''}${p.t.priceChecked ? 'Checked <time datetime="' + esc(p.t.priceChecked) + '">' + esc(fmtDate(p.t.priceChecked)) + '</time>' : 'Price not yet checked'}</span></td></tr>`).join('')}</tbody>
       </table>
     </div>
     <p class="muted" style="font-size:.88rem">${guidePriceText(byRank)} AI pricing changes often, so check the official site before you buy. OpenAI Sora is listed for context but is discontinued.</p>

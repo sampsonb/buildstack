@@ -91,6 +91,6 @@ test('price lists are linked from sitemap, home, price log and llms.txt; re-chec
     assert.ok(log.includes(`href="${p}"`), p)
     assert.ok(llms.includes(`https://buildstack.tier11.com${p}`), p)
   }
-  assert.match(log, /The latest batch, on (Nov|Dec) \d{1,2}, 2026, matched the prices in our notes with \d+ official pricing pages/)
+  assert.match(log, /The latest batch, on (Nov|Dec|Jan) \d{1,2}, (2026|2027), matched the prices in our notes with \d+ official pricing pages/)
   assert.ok(llms.includes('Tools: 266'))
 })

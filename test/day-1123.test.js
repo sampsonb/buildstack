@@ -91,5 +91,5 @@ test('Granola note: older notes stored, Business billed monthly, Enterprise from
 
 test('price re-check of Nov 26 is reflected on the log', async () => {
   const { html } = await get('/price-changes')
-  assert.match(html, /Latest price check: (Nov|Dec) \d{1,2}, 2026/)
+  assert.match(html, /Latest price check: (Nov|Dec|Jan) \d{1,2}, (2026|2027)/)
 })

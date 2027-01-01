@@ -23,7 +23,7 @@ test('Nov 25 adds: agents coverage and MAGI-2 are placed honestly and never read
     assert.equal(by[s].featured, false, s)
   }
   assert.equal(by['magi-2'].category, 'video')
-  assert.equal(by['magi-2'].priceChecked, undefined)
+  assert.ok(by['magi-2'].priceChecked >= '2027-01-01')
   assert.ok(!/[\u2013\u2014]/.test(JSON.stringify(tools)))
 })
 

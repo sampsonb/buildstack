@@ -235,7 +235,7 @@
     "freeTier": false,
     "priceFrom": "from $10/mo",
     "pricingUrl": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
-    "priceChecked": "2026-12-07"
+    "priceChecked": "2027-01-01"
   },
   {
     "slug": "perplexity",
@@ -405,10 +405,10 @@
     "rankReason": "The xAI assistant for live news and real-time answers from X and the web.",
     "featured": false,
     "affiliate": false,
-    "updated": "2026-11-23",
+    "updated": "2027-01-01",
     "added": "2026-10-15",
     "tagline": "xAI assistant for live news and real-time answers from X",
-    "description": "Grok is xAI's assistant on x.ai and X, made for live news, latest news, and real-time information from X and the web, plus everyday questions.",
+    "description": "Grok is xAI's assistant on x.ai and X, made for live news, latest news, and real-time information from X and the web, plus everyday questions. On December 31, 2026, Grok 5 launched in beta for coding, engineering, and knowledge work. The Grok 5 Beta API (grok-5-beta) is limited to selected enterprise teams, with a 576k-token context window; its list price is $2 per 1M input tokens and $6 per 1M output tokens, currently 50% off during the beta at $1 and $3. The maker's docs still recommend Grok 4.7 for code and chat when a team does not have beta access.",
     "bestFor": [
       "live news",
       "real-time news from X",
@@ -525,7 +525,7 @@
     "freeTier": true,
     "priceFrom": "from $30/mo",
     "pricingUrl": "https://v0.app/pricing",
-    "priceChecked": "2026-12-08",
+    "priceChecked": "2027-01-01",
     "freePlan": true,
     "byoModel": false
   },
@@ -1382,7 +1382,7 @@
     "freeTier": true,
     "priceFrom": "See pricing",
     "pricingUrl": "https://www.scholarcy.com/pricing",
-    "priceChecked": "2026-12-07"
+    "priceChecked": "2027-01-01"
   },
   {
     "featured": false,
@@ -1675,7 +1675,7 @@
     "rank": 63,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-18",
+    "updated": "2027-01-01",
     "added": "2026-10-15",
     "tagline": "Black Forest Labs image models for generation and editing",
     "description": "FLUX is the Black Forest Labs family of image models for text to image and image editing, available in BFL Image Studio, the BFL API, and through partners. FLUX 3.1 Image, released December 3, 2026, generates or edits a 1-megapixel image in about 3 seconds and up to 16 megapixels in under 15 seconds, adds mask-based editing and hex color control, and keeps people and products consistent across multiple reference images. Companies can also license the weights to fine-tune and self-host.",
@@ -1684,13 +1684,13 @@
       "API image generation",
       "product visuals"
     ],
-    "pricingNote": "Pay as you go with no subscriptions or seat fees, priced per image by model and resolution: FLUX 3.1 Image Fast from $0.015 and Quality from $0.03 per image at 1K (25% off until December 31, 2026, after the 50% launch discount ended December 17), FLUX 3 Image from $0.041 at 768 x 768, and FLUX 3 Image Klein from $0.008; licenses for self-hosting the open weights are sold separately",
+    "pricingNote": "Pay as you go with no subscriptions or seat fees, priced per image by model and resolution: FLUX 3.1 Image Fast from $0.015 and Quality from $0.03 per image at 1K (the 25% image discount ended December 31, 2026), FLUX 3 Image from $0.041 at 768 x 768, and FLUX 3 Image Klein from $0.008; licenses for self-hosting the open weights are sold separately",
     "strength": "Black Forest Labs image models with the same pay-as-you-go price in the API and the Playground, and no seat fees.",
     "watchOut": "Price is per image by model and resolution; licenses for self-hosting the open weights are sold separately.",
     "freeTier": false,
     "priceFrom": "from $0.008/img",
     "pricingUrl": "https://bfl.ai/pricing",
-    "priceChecked": "2026-12-18"
+    "priceChecked": "2027-01-01"
   },
   {
     "featured": false,
@@ -2376,21 +2376,22 @@
     "rank": 90,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-10-28",
+    "updated": "2027-01-01",
     "added": "2026-10-28",
     "tagline": "Google DeepMind's video model with native sound and dialogue",
-    "description": "Veo 3.1 is Google DeepMind's leading video generation model, first released in October 2025 and added to BuildStack to fill a gap in the video list. It generates sound effects, ambient noise, and dialogue together with the picture, follows reference images of a character, object, or style, extends a clip from its last second, and builds transitions between a first and last frame, with camera controls and output in 1080p or 4K. Videos made with Veo carry a SynthID watermark. You can use it in Google Flow, which offers Veo 3.1 Lite, Fast, and Quality modes, and developers can build with it on Google's Gemini Enterprise Agent Platform.",
+    "description": "Veo 3.1 is Google DeepMind's leading video generation model, first released in October 2025 and added to BuildStack to fill a gap in the video list. It generates sound effects, ambient noise, and dialogue together with the picture, follows reference images of a character, object, or style, extends a clip from its last second, and builds transitions between a first and last frame, with camera controls and output in 1080p or 4K. Videos made with Veo carry a SynthID watermark. You can use Veo 3.1 Lite in Google Flow, and developers can build with it on Google's Gemini Enterprise Agent Platform.",
     "bestFor": [
       "short video clips with sound and dialogue",
       "keeping a character consistent across shots",
       "image-to-video with first and last frames"
     ],
-    "pricingNote": "Every Google Flow account gets 50 free credits a day: a Veo 3.1 Lite video uses 10 credits, Fast 20, and Quality 100 (Lite and Fast cost half on Ultra); Google AI Plus, Pro, and Ultra add monthly credits, and free users may be unable to generate video at peak hours",
+    "pricingNote": "Every Google Flow account gets 50 free credits a day: a Veo 3.1 Lite video of 4, 6, or 8 seconds in 720p uses 10 credits, or 5 on Google AI Ultra (Google's Flow credit list now shows only Veo 3.1 Lite among the Veo 3.1 modes); Google AI Plus, Pro, and Ultra add monthly credits, and free users may be unable to generate video at peak hours",
     "strength": "Google DeepMind video model that generates sound, dialogue, and picture together, with character consistency and 1080p or 4K output.",
-    "watchOut": "A Quality render uses 100 credits, so 50 free daily credits do not cover one Quality video; free users may be unable to generate at peak hours.",
+    "watchOut": "Google's Flow help now lists only Veo 3.1 Lite among the Veo 3.1 modes, in 720p; the 50 free daily credits cover five Lite videos, and free users may be unable to generate at peak hours.",
     "freeTier": true,
     "priceFrom": "See pricing",
-    "pricingUrl": "https://aistudio.google.com/docs/pricing"
+    "pricingUrl": "https://support.google.com/flow/answer/16526234?hl=en",
+    "priceChecked": "2027-01-01"
   },
   {
     "slug": "gemini-omni-flash",
@@ -2500,7 +2501,7 @@
     "rank": 95,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-18",
+    "updated": "2027-01-01",
     "added": "2026-10-23",
     "tagline": "ByteDance Seed video model with audio and 30-second takes",
     "description": "Seedance 2.5 is the video creation model from ByteDance's Seed team. It generates audio and video together in clips of up to 30 seconds per pass, supports multiple rounds of extension for multi-minute stories, takes up to 30 images, 10 video clips, and 10 audio clips as references in one pass, and offers timestamp-level editing plus green screen and camera perspective edits. It is available in Jimeng AI and Doubao, with API access through BytePlus ModelArk. ByteDance has since released Seedance 2.6 (dreamina-seedance-2-6-261215) on BytePlus ModelArk and Runway, supporting text, image, video, and audio inputs for clips up to 30 seconds at 720p, 1080p, or 4K with improved fast-paced action and prompt following.",
@@ -2509,12 +2510,13 @@
       "reference-driven shots and characters",
       "editing specific moments in a clip"
     ],
-    "pricingNote": "Available in Jimeng AI and Doubao apps; API via BytePlus ModelArk; see official site",
+    "pricingNote": "BytePlus sells prepaid Seedance 2.5 token packs valid for 3 months: Light is $32 for 5 million tokens, Production $64 for 10 million, and Premium $640 for 100 million; the packs cover 480p and 720p video; available in Jimeng AI and Doubao apps, with API access via BytePlus ModelArk",
     "strength": "ByteDance Seed video model with synced audio, 30-second takes, and timestamp-level editing.",
-    "watchOut": "Pricing is not listed here; it is available in Jimeng AI and Doubao apps, with API access through BytePlus ModelArk.",
+    "watchOut": "BytePlus token packs expire after 3 months and cover 480p and 720p video; the resolution and input mode affect how many tokens a video uses.",
     "freeTier": false,
-    "priceFrom": "See pricing",
-    "pricingUrl": "https://www.byteplus.com/en/product/seedance"
+    "priceFrom": "from $32 per 5M tokens",
+    "pricingUrl": "https://www.byteplus.com/en/product/seedance",
+    "priceChecked": "2027-01-01"
   },
   {
     "featured": false,
@@ -2538,7 +2540,8 @@
     "pricingNote": "Higgsfield lists MAGI-2 at 2.5 credits per second of video; credits come with Higgsfield plans. Downloadable weights are free for non-commercial use under the MAGI Model Community License; commercial use of those weights needs a separate written license from Sand.ai",
     "strength": "Long 1080p clips with native synchronized sound and up to 20 references, ranked second on the Higgsfield Video Arena at launch.",
     "watchOut": "The downloadable weights are for non-commercial use only without a separate license, and the standard bf16 setup needs 8 GPUs with about 240 GB of memory each; arena and benchmark results are company figures.",
-    "rank": 96
+    "rank": 96,
+    "priceChecked": "2027-01-01"
   },
   {
     "featured": false,
@@ -2778,7 +2781,7 @@
   {
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-29",
+    "updated": "2027-01-01",
     "added": "2026-12-08",
     "byoModel": false,
     "category": "video",
@@ -2789,7 +2792,7 @@
     "freePlan": true,
     "priceFrom": "from $10/mo",
     "pricingUrl": "https://creatify.ai/pricing",
-    "priceChecked": "2026-12-29",
+    "priceChecked": "2027-01-01",
     "tagline": "AI video ads from a product link, with AI actors and an ad agent",
     "description": "Creatify makes video and image ads for marketers. Paste a product link or describe the product and it writes scripts and builds ads with 300+ AI actors (avatars), 200+ ad templates, its own Aurora avatar and Boreal video models, and third-party models such as Seedance, Kling, and Veo. Its Ad Agent can connect to your ad accounts and suggest the next ads, and it offers an API and MCP access.",
     "bestFor": [
@@ -2797,7 +2800,7 @@
       "turning a product page into ad variations",
       "AI avatar ads for TikTok and Meta"
     ],
-    "pricingNote": "Free plan with 10 credits a month (up to 2 video ads or 20 image ads, 300 AI actors, watermarked exports); Standard $15 a month or $10 billed yearly with 55 credits; Pro $55 or $27 billed yearly with 280 credits (holiday sale for new subscriptions through December 31, 2026; previously listed at $38 billed yearly); Ultra $95 or $47 billed yearly with 730 credits (holiday sale for new subscriptions through December 31, 2026; previously listed at $66 billed yearly); Business $195 or $136 a month billed yearly with 1,500 credits in a shared pool; Enterprise is custom; Self-serve API billing is pay as you go with no subscription and a $25 minimum top-up, each top-up valid for 365 days; unused credits roll over for one extra month",
+    "pricingNote": "Free plan with 10 credits a month (up to 2 video ads or 20 image ads, 300 AI actors, watermarked exports); Standard $15 a month or $10 billed yearly with 55 credits; Pro $55 or $38 billed yearly with 280 credits; Ultra $95 or $66 billed yearly with 730 credits; Business $195 or $136 a month billed yearly with 1,500 credits in a shared pool; Enterprise is custom; Self-serve API billing is pay as you go with no subscription and a $25 minimum top-up, each top-up valid for 365 days; unused credits roll over for one extra month",
     "strength": "A real free plan plus low entry pricing for AI avatar and product-link video ads.",
     "watchOut": "Free exports are watermarked, credits go fast on premium video models, and the lowest prices need yearly billing.",
     "rank": 106
@@ -4021,7 +4024,7 @@
     "freeTier": true,
     "priceFrom": "Free",
     "pricingUrl": "https://www.genspark.ai/business/pricing",
-    "priceChecked": "2026-12-08",
+    "priceChecked": "2027-01-01",
     "tagline": "All-in-one AI workspace with agents for slides, docs, sheets, research, and a browser",
     "description": "Genspark is an all-in-one AI workspace that runs agents for chat, slides, docs, sheets, images, video, coding, and a Super Agent that can handle mixed tasks. It also includes an agentic browser, meeting notes, and an AI Drive for files. A free plan gives daily credits; Plus and Pro add monthly credits and a weekly Free Quota for standard-mode tasks. Genspark says it draws on 70+ models.",
     "bestFor": [
@@ -4102,7 +4105,7 @@
     "freePlan": false,
     "priceFrom": "from $10/mo",
     "pricingUrl": "https://www.diabrowser.com/plans",
-    "priceChecked": "2026-12-08",
+    "priceChecked": "2027-01-01",
     "tagline": "AI browser from The Browser Company, now part of Atlassian",
     "description": "Dia is an AI browser from The Browser Company, now part of Atlassian. On paid plans, you can ask Dia to find, summarize, draft, or build from the pages and tools you connect, and a Morning Brief can start your day. The free plan is a browser with profiles, tab groups, and a tracker blocker, but it does not include AI features. New users get a 14-day trial of the top paid plan, with no card required.",
     "bestFor": [
@@ -4190,7 +4193,7 @@
     "freeTier": true,
     "priceFrom": "Free",
     "pricingUrl": "https://hermes-agent.nousresearch.com",
-    "priceChecked": "2026-12-08",
+    "priceChecked": "2027-01-01",
     "tagline": "Open-source personal agent that remembers your work and turns it into reusable skills",
     "description": "Hermes Agent from Nous Research is a free, MIT-licensed agent with persistent memory that turns approaches that worked into reusable skills. It runs from a desktop app on Mac and Windows, the terminal, or the cloud, connects to Telegram, Discord, Slack, WhatsApp, Signal, and email, schedules unattended tasks, delegates to subagents, and works with your own model provider or Nous Portal. On November 18, 2026, Nous announced Hermes Enterprise, which brings it to Microsoft Teams, the Microsoft Store, and Azure, including your own Azure tenant.",
     "bestFor": [
@@ -4287,7 +4290,7 @@
     "rank": 164,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-24",
+    "updated": "2027-01-01",
     "added": "2026-11-04",
     "tagline": "Tencent's open-source model for agents, coding, and computer use",
     "description": "Hy4 is Tencent's flagship open-weight model family for agents, coding, and computer use. Tencent launched Hy4 on November 4, 2026, followed by Hy4 flash on November 16 and Hy4.1 flash (plus an INT4 quantized variant) on December 24, 2026 on GitHub and Hugging Face. Hy4.1 flash is a 220B-parameter MoE model (12B active per token) with native text and image input and a 1M-token context window; Tencent reports a 74.9% task success rate on OSWorld 2.1 in WorkBuddy, up 6.8 points from Hy4 flash. Available via Tencent Cloud TokenHub, WorkBuddy, CodeBuddy, Yuanbao, and OpenRouter.",
@@ -4296,9 +4299,9 @@
       "agentic coding at a low token price",
       "teams building on Tencent Cloud"
     ],
-    "pricingNote": "Hy4.1 flash and Hy4 flash API are $0.070 per 1M input tokens, $0.281 per 1M output, and $0.003 per 1M cached input (OpenRouter currently lists a 50% promo at $0.035/$0.1405); flagship Hy4 API is $0.834 per 1M input, $2.501 per 1M output, and $0.042 per 1M cached input (50% off on Tencent Cloud TokenHub through December 31, 2026). Hy4.1 flash and Hy4 flash open weights are free under the Tencent Hy License.",
+    "pricingNote": "Hy4.1 flash and Hy4 flash API are $0.070 per 1M input tokens, $0.281 per 1M output, and $0.003 per 1M cached input (OpenRouter currently lists Hy4.1 flash at half price, $0.035/$0.1405); flagship Hy4 API is $0.834 per 1M input, $2.501 per 1M output, and $0.042 per 1M cached input (50% off on Tencent Cloud TokenHub, extended through March 31, 2027, Beijing time). Hy4.1 flash and Hy4 flash open weights are free under the Tencent Hy License.",
     "strength": "Open-weight multimodal agent and computer-use family with a 1M-token context and low-cost Hy4.1 flash API.",
-    "watchOut": "Open weights use the custom Tencent Hy License rather than Apache 2.0; TokenHub's 50% promo runs through December 31, 2026.",
+    "watchOut": "Open weights use the custom Tencent Hy License rather than Apache 2.0; TokenHub's 50% promo for Hy4 was extended through March 31, 2027, Beijing time.",
     "freeTier": true,
     "priceFrom": "API from $0.07/1M in",
     "priceChecked": "2026-12-24",
@@ -4981,7 +4984,7 @@
     "freePlan": true,
     "priceFrom": "from $33/mo",
     "pricingUrl": "https://www.tidio.com/pricing/",
-    "priceChecked": "2026-12-08",
+    "priceChecked": "2027-01-01",
     "tagline": "Live chat and helpdesk with the Lyro AI agent for website support",
     "description": "Tidio is a live chat and helpdesk for websites, with Lyro, an AI agent that answers from your site, FAQ, or catalog and hands off to your team. It also covers email and social channels such as WhatsApp, Instagram, and Messenger, and can recommend products in the chat. A free plan is available; paid plans with Lyro are priced by the number of conversations Lyro and your team handle.",
     "bestFor": [
@@ -6226,7 +6229,7 @@
     "freeTier": true,
     "priceFrom": "Free",
     "pricingUrl": "https://www.deepl.com/en/pro",
-    "priceChecked": "2026-12-07",
+    "priceChecked": "2027-01-01",
     "tagline": "Text and document translator for PDFs, Word, and PowerPoint, with a free plan",
     "description": "DeepL Translator turns text and files (PDF, Word, and PowerPoint) into another language while trying to keep the original layout. A free plan covers everyday text and a small number of files. DeepL Pro adds more file volume, glossaries, and a promise that texts are not used to train models. DeepL also sells Write and Voice as separate products; this listing is for the translator.",
     "bestFor": [

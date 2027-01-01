@@ -56,7 +56,7 @@ test('counts and dates agree on every page that states them', async () => {
 test('checked means a date and an official pricing link, and the top-50 checks stay verified', () => {
   for (const t of tools) {
     if (t.priceChecked) assert.ok(t.pricingUrl, `${t.slug} has a check date but no pricing link`)
-    if (t.priceChecked) assert.match(t.priceChecked, /^2026-\d\d-\d\d$/, t.slug)
+    if (t.priceChecked) assert.match(t.priceChecked, /^202[67]-\d\d-\d\d$/, t.slug)
   }
   const top50 = byRank.slice(0, 50).filter((t) => t.priceChecked && t.pricingUrl).length
   assert.ok(top50 >= 34, `top 50 checked: ${top50}`)

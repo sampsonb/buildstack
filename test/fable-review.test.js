@@ -128,7 +128,7 @@ test('homepage copy: headline, live count, placeholder, task pills to /best, 1-2
   assert.equal((best.match(/href="\/best\//g) || []).length, 8)
   assert.equal(/ first in [A-Z][a-z]+ \(#\d+ overall\)/.test(html), false)
   assert.match(html, /<ol class="top3"><li><a href="\/tool\/[^"]+">/)
-  assert.match(html, /Last updated: [A-Z][a-z]{2} \d{1,2}, 2026/)
+  assert.match(html, /Last updated: [A-Z][a-z]{2} \d{1,2}, 202[67]/)
 })
 
 test('trust cleanup across pages: no real AI tools, no unshipped promises, no ISO dates in visible copy, no em dash', async () => {
