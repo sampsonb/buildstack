@@ -45,7 +45,7 @@ test('sitemap is unchanged at 112 URLs and still has no dates in titles', async 
 
 test('Dec 9 price re-check facts', () => {
   for (const s of ['vapi', 'recraft', 'stable-diffusion', 'writer', 'paperpal', 'quillbot', 'lumo-desktop', 'mintlify-autopilot', 'voiceflow']) {
-    assert.equal(by[s].priceChecked, '2026-12-09', s)
+    assert.equal(by[s].priceChecked, s === 'lumo-desktop' ? '2027-01-02' : '2026-12-09', s)
     assert.ok(by[s].pricingUrl, s)
   }
   assert.equal(by.paperpal.priceFrom, 'from $25/mo')

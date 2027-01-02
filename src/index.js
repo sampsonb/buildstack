@@ -130,7 +130,7 @@ const CAT_WHY = {
   // Dec 14
   'inkling-2-small': 'Built for long agentic coding and knowledge work, with image input and fine-tuning on Tinker; inference is $0.30 per 1M input tokens in beta, the weights are still closed, and it is less tuned for chat.',
   openbot: 'Lets a team build shared Bots on the models and agents it already uses, with allow, ask, or deny rules for each action; the desktop app is free for personal use, and Business is up to $29 per active user a month.',
-  'lumo-desktop': 'Turns Proton\'s private Lumo assistant into a desktop agent with connectors, schedules, and skills; there is a free plan and Lumo Plus is $12.99 a month, but connector actions auto-approve by default.',
+  'lumo-desktop': 'Turns Proton\'s private Lumo assistant into a desktop agent with connectors, schedules, and skills; there is a free plan and paid plans start at $12.99 a month with Lumo Basic, but connector actions auto-approve by default.',
   'copilot-studio': 'The natural fit for teams already on Microsoft 365, with more than 1,500 connectors and publishing to Teams and SharePoint; pay as you go is $0.01 per Copilot Credit and needs an Azure subscription.',
   'constant-contact-catalyst': 'Plans, creates, and publishes weekly marketing across email, SMS, social, and ads for small businesses, and nothing goes live until you approve the plan; it is still early access with a waitlist and no published pricing.',
   // Dec 15
@@ -343,15 +343,15 @@ const SECTION_DATES = {
   '/privacy-policy': '2026-12-08',
   '/alternatives/cursor': '2026-10-30',
   '/best/ai-coding-agent-for-beginners': '2026-11-21',
-  '/best/ai-research-assistant': '2026-11-23',
+  '/best/ai-research-assistant': '2027-01-02',
   '/best/free-ai-tools': '2026-12-31',
-  '/best/ai-voice-generator': '2026-12-16',
+  '/best/ai-voice-generator': '2027-01-02',
   '/best/ai-coding-assistant': '2026-11-21',
   '/best/ai-agent-builder': '2026-12-14',
   '/best/ai-tools-for-small-business': '2026-12-14',
   '/best/ai-transcription-tool': '2027-01-01',
   '/best/ai-writing-tool': '2027-01-01',
-  '/best/ai-image-generator': '2026-11-21',
+  '/best/ai-image-generator': '2027-01-02',
   '/best/ai-video-editor-for-youtube': '2027-01-01',
   '/best/ai-video-generator': '2027-01-01',
   '/best/ai-ugc-video-generator': '2026-12-08',
@@ -381,6 +381,12 @@ const SECTION_DATES = {
 // entry then shows Took effect. When false, date is the day we first confirmed the new price on the
 // official page, and the entry shows First seen. Set it on every new entry.
 const PRICE_CHANGES = [
+  { date: '2026-12-10', slug: 'lumo-desktop', tool: 'Lumo Desktop by Proton', dateStated: true,
+    item: 'Personal plans: Basic, Plus, and Ultra',
+    oldPrice: 'Free plan; Lumo Plus $12.99 a month or $9.99 a month billed yearly ($119.88)',
+    newPrice: 'Free plan; Lumo Basic $12.99 a month or $9.99 billed yearly ($119.88); Lumo Plus $24.99 a month or $19.99 billed yearly ($239.88); Lumo Ultra $49.99 a month or $39.99 billed yearly ($479.88)',
+    note: 'Proton introduced these plans on December 10, 2026 alongside Lumo Code and the Lumo API. Proton says existing Lumo Plus users stay on the same plan and keep their current price. Our December 9 check recorded the earlier prices; we found the change on January 2, 2027.',
+    source: 'https://proton.me/blog/lumo-code-api' },
   { date: '2026-12-08', slug: 'sudowrite', tool: 'Sudowrite', dateStated: true,
     item: 'Max plan and monthly credits',
     oldPrice: 'Max $44 a month; Hobby and Student $10 a month with 225,000 credits',
@@ -604,9 +610,10 @@ const GSC_META = {
     description: 'AI Assistant is included with Acrobat Studio, listed at $24.99 a month on annual billing, and sold as an add-on for some Acrobat plans; Standard and Pro lack it alone.',
   },
   // Weekly check 2026-12-23 (90 days to Dec 22): non-giant indexable pages at average position 8 to 12 with real impressions.
+  // Freeze hold (2027-01-02): keep the title until Jan 20, 2027; the page body shows current prices.
   'lumo-desktop': {
     title: 'Lumo Desktop by Proton pricing: free plan, Plus $12.99 a month',
-    description: 'Lumo Desktop by Proton has a free plan with usage limits and Lumo Plus at $12.99 a month ($9.99 billed yearly) for more Max model usage and unlimited projects.',
+    description: 'Lumo Desktop by Proton has a free plan with usage limits. Lumo Basic is $12.99 a month ($9.99 billed yearly); Plus and Ultra offer higher usage.',
   },
   kudonovel: {
     title: 'KudoNovel pricing: free sign-up, credit packs from $3.50',
@@ -4064,6 +4071,7 @@ app.get(RESEARCH_PATH, (c) => {
     <div class="meta"><a class="tag" href="/category/research">Research</a><span class="tag">Guide</span></div>
     <h1>${esc(RESEARCH_H1)}</h1>
     <p><strong>Short answer:</strong> ${shortHtml}.</p>
+    ${guidePricingAnswer(byRank, 'claude')}
     <p class="muted">Last updated: ${fmtDate(PD)} · ${picks.length} research picks · <a href="/methodology">How we rank</a> · Edited by <a href="/about">Sampson Brueher</a></p>
   </section>
   ${glanceSection(picks)}
@@ -4072,7 +4080,7 @@ app.get(RESEARCH_PATH, (c) => {
     <div class="panel" style="overflow-x:auto;padding:.5rem">
       <table class="cmp">
         <thead><tr><th>Tool</th><th>Rank</th><th>Best for</th><th>Sources it uses</th><th>Pricing note</th></tr></thead>
-        <tbody>${byRank.map((p) => `<tr><td>${link(p.t)}</td><td>#${p.t.rank}</td><td>${esc(p.best)}</td><td>${esc(p.sources)}</td><td>${esc(p.t.pricingNote || 'See official site')}</td></tr>`).join('')}</tbody>
+        <tbody>${byRank.map((p) => `<tr><td>${link(p.t)}</td><td>#${p.t.rank}</td><td>${esc(p.best)}</td><td>${esc(p.sources)}</td><td>${esc(p.t.pricingNote || 'See official site')}<span class="muted" style="display:block;font-size:.85rem;margin-top:.35rem">${p.t.pricingUrl ? pricingLink(p.t, p.t.name + ' official pricing') + ' · ' : ''}${p.t.priceChecked ? 'Checked <time datetime="' + esc(p.t.priceChecked) + '">' + esc(fmtDate(p.t.priceChecked)) + '</time>' : 'Price not yet checked'}</span></td></tr>`).join('')}</tbody>
       </table>
     </div>
     <p class="muted" style="font-size:.88rem">${guidePriceText(byRank)} Prices and limits change, so check the official site before you pay.</p>
@@ -4474,7 +4482,8 @@ app.get(VOICE_PATH, (c) => {
     <div class="meta"><span class="tag">Guide</span><span class="tag">Voice</span></div>
     <h1>${esc(VOICE_H1)}</h1>
     <p><strong>Short answer:</strong> ${shortHtml}.</p>
-    <p class="muted">Last updated: ${fmtDate(PD)} · Pricing checked on ${fmtDate(SD)} · ${picks.length} picks · <a href="/methodology">How we rank</a> · Edited by <a href="/about">Sampson Brueher</a></p>
+    ${guidePricingAnswer(byRank, 'elevenlabs')}
+    <p class="muted">Last updated: ${fmtDate(PD)} · Pricing from official pages · ${picks.length} picks · <a href="/methodology">How we rank</a> · Edited by <a href="/about">Sampson Brueher</a></p>
   </section>
   ${glanceSection(picks)}
   <section class="section">
@@ -4482,7 +4491,7 @@ app.get(VOICE_PATH, (c) => {
     <div class="panel" style="overflow-x:auto;padding:.5rem">
       <table class="cmp">
         <thead><tr><th>Tool</th><th>Rank</th><th>Type</th><th>Best for</th><th>Pricing</th></tr></thead>
-        <tbody>${byRank.map((p) => `<tr><td>${link(p.t)}</td><td>#${p.t.rank}</td><td>${esc(VOICE_TYPES[p.type])}</td><td>${esc(listNames(p.t.bestFor || []))}</td><td>${esc(p.price)}</td></tr>`).join('')}</tbody>
+        <tbody>${byRank.map((p) => `<tr><td>${link(p.t)}</td><td>#${p.t.rank}</td><td>${esc(VOICE_TYPES[p.type])}</td><td>${esc(listNames(p.t.bestFor || []))}</td><td>${esc(p.t.pricingNote || 'See official site')}<span class="muted" style="display:block;font-size:.85rem;margin-top:.35rem">${p.t.pricingUrl ? pricingLink(p.t, p.t.name + ' official pricing') + ' · ' : ''}${p.t.priceChecked ? 'Checked <time datetime="' + esc(p.t.priceChecked) + '">' + esc(fmtDate(p.t.priceChecked)) + '</time>' : 'Price not yet checked'}</span></td></tr>`).join('')}</tbody>
       </table>
     </div>
     <p class="muted" style="font-size:.88rem">${guidePriceText(byRank)} Voice pricing changes often, so check the official site before you buy.</p>
@@ -4493,7 +4502,7 @@ app.get(VOICE_PATH, (c) => {
       <h3 style="margin-top:0;color:var(--text)">${link(p.t)} (#${p.t.rank} overall)</h3>
       <p>${esc(p.t.tagline)}. ${esc(p.why)}</p>
       <p><strong>Best for:</strong> ${esc(listNames(p.t.bestFor || []))}.</p>
-      <p><strong>Pricing:</strong> ${esc(p.price)}.</p>
+      <p><strong>Pricing:</strong> ${esc((p.t.pricingNote || 'See official site').replace(/[.]+$/, ''))}.</p>
       <p class="muted" style="margin-bottom:0"><strong>Watch out:</strong> ${esc(p.watch)}</p>
     </div>
   </section>`).join('')}
@@ -5540,6 +5549,7 @@ app.get(IMAGE_PATH, (c) => {
     <div class="meta"><span class="tag">Guide</span><span class="tag">Images</span></div>
     <h1>${esc(IMAGE_H1)}</h1>
     <p><strong>Short answer:</strong> ${shortHtml}.</p>
+    ${guidePricingAnswer(byRank, 'nano-banana')}
     <p class="muted">Last updated: ${fmtDate(PD)} · Pricing from official pages · ${picks.length} picks · <a href="/methodology">How we rank</a> · Edited by <a href="/about">Sampson Brueher</a></p>
   </section>
   ${glanceSection(picks)}
@@ -5548,7 +5558,7 @@ app.get(IMAGE_PATH, (c) => {
     <div class="panel" style="overflow-x:auto;padding:.5rem">
       <table class="cmp">
         <thead><tr><th>Tool</th><th>Rank</th><th>Our pick for</th><th>Best for</th><th>Pricing</th></tr></thead>
-        <tbody>${byRank.map((p) => `<tr><td>${link(p.t)}</td><td>#${p.t.rank}</td><td>${esc(p.role)}</td><td>${esc(listNames(p.t.bestFor || []))}</td><td>${esc(p.t.pricingNote)}</td></tr>`).join('')}</tbody>
+        <tbody>${byRank.map((p) => `<tr><td>${link(p.t)}</td><td>#${p.t.rank}</td><td>${esc(p.role)}</td><td>${esc(listNames(p.t.bestFor || []))}</td><td>${esc(p.t.pricingNote || 'See official site')}<span class="muted" style="display:block;font-size:.85rem;margin-top:.35rem">${p.t.pricingUrl ? pricingLink(p.t, p.t.name + ' official pricing') + ' · ' : ''}${p.t.priceChecked ? 'Checked <time datetime="' + esc(p.t.priceChecked) + '">' + esc(fmtDate(p.t.priceChecked)) + '</time>' : 'Price not yet checked'}</span></td></tr>`).join('')}</tbody>
       </table>
     </div>
     <p class="muted" style="font-size:.88rem">${guidePriceText(byRank)} AI pricing changes often, so check the official site before you buy.</p>

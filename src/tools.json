@@ -895,7 +895,7 @@
     "category": "coding",
     "freeTier": true,
     "priceFrom": "from $10/mo",
-    "priceChecked": "2026-12-08",
+    "priceChecked": "2027-01-02",
     "pricingUrl": "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html",
     "tagline": "JetBrains' coding agent, now part of JetBrains Air; the standalone plugin was due to stop Dec 3, 2026",
     "description": "Junie is JetBrains' AI coding agent, now retired as a standalone plugin and living on as the coding agent in JetBrains Air. The Junie plugin was already off in 2026.3 and was due to stop working Dec 3, 2026 on 2026.2. Junie CLI runs in your terminal and Junie Local runs inside JetBrains IDEs, and it is built on the IntelliJ IDEA engine. JetBrains says it works with 10+ models through bring-your-own-key, keeps you in control by letting you review and approve changes, and has a top result on the SWE-Rebench benchmark. Junie uses the JetBrains AI subscription for its quota.",
@@ -1858,7 +1858,7 @@
     "freePlan": true,
     "priceFrom": "Free",
     "pricingUrl": "https://comfy.org/pricing",
-    "priceChecked": "2026-12-08",
+    "priceChecked": "2027-01-02",
     "tagline": "Open-source node editor for running image and video models yourself",
     "description": "ComfyUI is an open-source app for building image, video, and audio generation pipelines as a graph of nodes. It runs open models such as Stable Diffusion, Flux, and Wan on your own GPU, supports custom nodes from a large community, and can be used as an API and backend. Comfy Cloud runs the same workflows on hosted GPUs for people without a strong graphics card.",
     "bestFor": [
@@ -2277,7 +2277,7 @@
     "freePlan": false,
     "priceFrom": "from $9/mo",
     "pricingUrl": "https://letsenhance.io/pricing",
-    "priceChecked": "2026-12-08",
+    "priceChecked": "2027-01-02",
     "tagline": "AI image upscaler and enhancer in the browser",
     "description": "Let's Enhance is a web app that upscales and enhances images with AI, up to 512 megapixels on its largest personal plan. Paid plans also include AI image generation and more editing tools, and a separate API serves businesses that process images in bulk.",
     "bestFor": [
@@ -2907,7 +2907,7 @@
     "freeTier": true,
     "priceFrom": "from $16/mo",
     "pricingUrl": "https://www.descript.com/pricing",
-    "priceChecked": "2026-12-08"
+    "priceChecked": "2027-01-02"
   },
   {
     "featured": false,
@@ -3009,7 +3009,7 @@
     "freeTier": true,
     "priceFrom": "from $15/mo",
     "pricingUrl": "https://www.opus.pro/pricing",
-    "priceChecked": "2026-12-08"
+    "priceChecked": "2027-01-02"
   },
   {
     "featured": false,
@@ -4705,7 +4705,7 @@
     "rank": 180,
     "featured": false,
     "affiliate": false,
-    "updated": "2026-12-14",
+    "updated": "2027-01-02",
     "added": "2026-11-17",
     "tagline": "Proton's private AI assistant as a desktop agent with Connectors, Schedules, and Skills",
     "description": "Lumo Desktop is the Windows, macOS, and Linux app for Proton's privacy-focused Lumo assistant, released on November 17, 2026. It adds three features that turn Lumo into an agent. Connectors let it find information and take action in local tools (filesystem access, shell execution, and browser content fetching), Proton Mail through Proton Mail Bridge, services such as Google Drive, Dropbox, Slack, Jira, and Confluence, and your own local or remote MCP servers. For each connector you choose which actions run automatically, which ask first, and which are blocked. Schedules run a task once or on a recurring basis, such as a weekly inbox summary, and Skills save reusable instructions, templates, and reference files (Custom Lumos are migrated to Skills automatically). Proton says chats and connectors are covered by zero-access encryption and never used to train models, and it publishes the desktop source code.",
@@ -4714,13 +4714,13 @@
       "an assistant that asks before it sends or deletes",
       "connecting a desktop AI to your own MCP servers"
     ],
-    "pricingNote": "Free plan with usage limits on chats, uploads, images, and projects; Lumo Plus is $12.99 a month, or $9.99 a month billed yearly ($119.88), with more Max model usage, more messages and chat history, more image generations, and unlimited projects; Lumo for Business is available through Lumo Professional or Proton Workspace",
+    "pricingNote": "Free plan with usage limits on messages, chat history, images, skills, projects, and scheduled tasks; Lumo Basic is $12.99 a month or $9.99 a month billed yearly ($119.88); Lumo Plus is $24.99 a month or $19.99 a month billed yearly ($239.88), with twice Basic usage; Lumo Ultra is $49.99 a month or $39.99 a month billed yearly ($479.88), with API access and $50 a month in API credit; Lumo Professional is available with Proton Business plans",
     "strength": "Desktop agent with per-action permissions for every connector, plus schedules and reusable skills, from a privacy-first provider.",
     "watchOut": "Connector actions are set to auto-approve by default, so tighten permissions before connecting mail or shell access.",
     "freeTier": true,
     "priceFrom": "from $12.99/mo",
     "pricingUrl": "https://proton.me/lumo/pricing",
-    "priceChecked": "2026-12-09"
+    "priceChecked": "2027-01-02"
   },
   {
     "slug": "joveo-tandem",
@@ -5377,7 +5377,7 @@
     "freeTier": true,
     "priceFrom": "Free",
     "pricingUrl": "https://www.fathom.ai/pricing",
-    "priceChecked": "2026-12-08",
+    "priceChecked": "2027-01-02",
     "tagline": "AI meeting notetaker with instant summaries, now also bot-free",
     "description": "Fathom records meetings and produces transcripts, AI summaries, and action items so you can stay in the conversation. It works with Google Meet, Zoom, and Microsoft Teams, and offers bot-free capture (in beta on Mac) as well as a bot that joins the call. Teams get a shared workspace, CRM updates, and Ask Fathom search across calls. Fathom says it is used at 500,000+ companies and is SOC 2 Type II, GDPR, and HIPAA capable.",
     "bestFor": [
@@ -5523,7 +5523,7 @@
     "updated": "2026-11-23",
     "added": "2026-11-23",
     "category": "voice",
-    "priceChecked": "2026-12-08",
+    "priceChecked": "2027-01-02",
     "slug": "read-ai",
     "name": "Read AI",
     "url": "https://www.read.ai",
@@ -5573,7 +5573,7 @@
     "updated": "2026-11-23",
     "added": "2026-11-23",
     "category": "voice",
-    "priceChecked": "2026-12-08",
+    "priceChecked": "2027-01-02",
     "slug": "rev",
     "name": "Rev",
     "url": "https://www.rev.com",
@@ -6760,7 +6760,7 @@
     "watchOut": "Runs on credits, and the free tier is a single credit; KudoNovel says it adds no content filter of its own.",
     "freeTier": true,
     "priceFrom": "Credits from $3.50",
-    "priceChecked": "2026-12-10",
+    "priceChecked": "2027-01-02",
     "pricingUrl": "https://kudonovel.com/pricing"
   },
   {
